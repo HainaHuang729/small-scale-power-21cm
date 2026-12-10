@@ -92,7 +92,8 @@ class FixedSigma8Norm:
         x = k_int * 8.0
         w2 = (3.0 * (np.sin(x) - x * np.cos(x)) / (x ** 3)) ** 2
         base_integrand = (k_int ** 2) * t2 * (k_int ** NS_PL) * w2
-        self.i_pl = float(np.trapezoid(base_integrand, k_int))
+        trap = getattr(np, "trapezoid", None) or np.trapz
+        self.i_pl = float(trap(base_integrand, k_int))
 
         self.lkp_grid = np.linspace(0.0, np.log10(30.0), n_kp)
         self.ms_grid = np.linspace(0.5, 4.0, n_ms)

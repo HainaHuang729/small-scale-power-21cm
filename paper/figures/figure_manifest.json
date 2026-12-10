@@ -97,6 +97,18 @@
       "qa_pass": true,
       "png": "figures/fig8_supp_systematics.png",
       "png_sha256": "ec48750274acd4e2d3c1a3ab831aff38b3ae54095e1568f886e16aa0fef9a119"
+    },
+    {
+      "figure_number": "Fig. 9",
+      "name": "fig9_10d_horizon_8pt",
+      "pdf": "figures/fig9_10d_horizon_8pt.pdf",
+      "pdf_sha256": "792888653a4ceb3636002473eb6e4e5e6026caf1f24485d36d02fef3ccb5ad4e",
+      "description": "Eight-benchmark 10D HERA-272 marginalized detection horizon and fixed-sigma8 k=30 h/Mpc power recovery",
+      "min_font_pt": 7.0,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig9_10d_horizon_8pt.png",
+      "png_sha256": "46fb09fcf3227aade179b7720356306db1ef8b7d7d4cb5c18812e0751519d670"
     }
   ]
 }
