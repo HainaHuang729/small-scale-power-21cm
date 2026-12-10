@@ -85,6 +85,7 @@ def main() -> None:
     # Representative 10D benchmarks mapped onto the grid
     bench_pts = [
         (3.0, 2.0, BT_COL, "o", 4.6),
+        (10.0, 1.8, BT_COL, "o", 4.6),
         (10.0, 2.5, BT_COL, "o", 4.6),
         (15.0, 2.5, BT_COL, "o", 4.6),
         (20.0, 3.0, THRESH_COL, "D", 4.4),

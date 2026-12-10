@@ -1,4 +1,4 @@
-"""QA audit and provenance manifest generator for all 9 streamlined PRD figures."""
+"""QA audit and provenance manifest generator for all 8 streamlined PRD figures."""
 from __future__ import annotations
 
 import hashlib
@@ -22,7 +22,6 @@ FIG_SPECS = [
     ("fig6_atlas_and_ps", "Fig. 6", "55-run global evolution, orthogonal trough plane, and k=0.24 Mpc^-1 21-cm PS redshift evolution", True),
     ("fig7_10d_kpms_and_pk", "Fig. 7", "Full 10D HERA-272 (k_p, m_s) dual-prior posteriors and reconstructed P_lin(k)/P_PL(k)", True),
     ("fig8_supp_systematics", "Fig. 8", "103-box CHPC systematics, resolution/volume convergence, k_max UV cutoff, and deep blind-spot horizon", True),
-    ("fig9_10d_horizon_8pt", "Fig. 9", "Full 10D marginalized detection horizon across 8 benchmarks and k=30 h Mpc^-1 power reconstruction", True),
 ]
 
 
@@ -40,7 +39,7 @@ def main() -> None:
 
     manifest_items = []
     qa_lines = [
-        "# Streamlined 9-Figure PRD Manuscript QA Report",
+        "# Streamlined 8-Figure PRD Manuscript QA Report",
         "",
         f"- **PyMuPDF (`fitz`) installed locally**: `{pymupdf_available}`",
         "",

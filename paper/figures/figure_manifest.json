@@ -30,13 +30,13 @@
       "figure_number": "Fig. 3",
       "name": "fig3_3tier_attribution",
       "pdf": "figures/fig3_3tier_attribution.pdf",
-      "pdf_sha256": "adf90472b73f42e65f140ebf63cf94ead5a4da1d59aaba1ed641705fecee39dd",
+      "pdf_sha256": "b169312db4744f94b74ee032b7e8a8c9d761b6ce7e522e9f102a2fbd70c5c6f5",
       "description": "Unified three-tier 10x10 (k_p, m_s) attribution across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D) [Palette A]",
       "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig3_3tier_attribution.png",
-      "png_sha256": "2905da77d4726f93cc540852a3e808055f9787b5fcec6f1f9b8ce8a40b083937"
+      "png_sha256": "984cff2fd43b419c35a58d8ca3287d9a686c18a66215cad5f974e4eb1ca7ff29"
     },
     {
       "figure_number": "Fig. 4",
@@ -97,18 +97,6 @@
       "qa_pass": true,
       "png": "figures/fig8_supp_systematics.png",
       "png_sha256": "ec48750274acd4e2d3c1a3ab831aff38b3ae54095e1568f886e16aa0fef9a119"
-    },
-    {
-      "figure_number": "Fig. 9",
-      "name": "fig9_10d_horizon_8pt",
-      "pdf": "figures/fig9_10d_horizon_8pt.pdf",
-      "pdf_sha256": "792888653a4ceb3636002473eb6e4e5e6026caf1f24485d36d02fef3ccb5ad4e",
-      "description": "Full 10D marginalized detection horizon across 8 benchmarks and k=30 h Mpc^-1 power reconstruction",
-      "min_font_pt": 7.0,
-      "pdf_audit_status": "PASS",
-      "qa_pass": true,
-      "png": "figures/fig9_10d_horizon_8pt.png",
-      "png_sha256": "46fb09fcf3227aade179b7720356306db1ef8b7d7d4cb5c18812e0751519d670"
     }
   ]
 }
