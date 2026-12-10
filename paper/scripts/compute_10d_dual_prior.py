@@ -90,6 +90,8 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
             }
         p_gt_pl = float(np.sum(weights[ms > NS_PL]) / np.sum(weights))
         p_gt_1p5 = float(np.sum(weights[ms > 1.5]) / np.sum(weights))
+        p_prior_gt = (4.0 - NS_PL) / (4.0 - 0.5)
+        bf_bt_vs_pl = (p_gt_pl / max(1.0 - p_gt_pl, 1e-12)) / (p_prior_gt / (1.0 - p_prior_gt))
 
         corrs = {
             "log10_kp_vs_ms": round(weighted_corr(lkp, ms, weights), 4),
@@ -128,6 +130,7 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
             "ess_weight_only": round(ess, 1),
             "p_ms_gt_0p968": round(p_gt_pl, 6),
             "p_ms_gt_1p5": round(p_gt_1p5, 6),
+            "bf_bt_vs_pl": round(bf_bt_vs_pl, 3),
             "correlations": corrs,
             "params": out_params,
             "pk_at_k": pk_at_k,
@@ -152,9 +155,9 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     specs = [
-        ("pl_10d", "mf10d_hera272_pl_160k_chain.npz", 10.0, 0.968),
-        ("bt10_10d", "mf10d_hera272_bt10_160k_chain.npz", 10.0, 2.5),
-        ("bt3_10d", "mf10d_hera272_bt3_160k_chain.npz", 3.0, 2.0),
+        ("pl_10d", "chain_mf10d_pl_v3.npz", 10.0, 0.968),
+        ("bt10_10d", "chain_mf10d_bt10_v3.npz", 10.0, 2.5),
+        ("bt3_10d", "chain_mf10d_bt3_v3.npz", 3.0, 2.0),
     ]
     res = {}
     for key, fname, tkp, tms in specs:

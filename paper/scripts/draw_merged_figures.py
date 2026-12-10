@@ -46,13 +46,12 @@ QA_DIR = BASE / "output/merged_ab_prd_manuscript/qa"
 ARCHIVE_DIR = BASE / "output/ps_models_and_chains_20261126"
 JOINT_VAL_JSON = BASE / "output/park_figure_examples/joint_sampling_validation.json"
 A3_JSON = BASE / "output/park_figure_examples/review_blockers_20261121/a3_summary.json"
-MF10D_BENCH_JSON = ARCHIVE_DIR / "reports/mf10d_model_benchmark_v2.json"
-MF10D_AUDIT_JSON = ARCHIVE_DIR / "reports/mf10d_posterior_audit_24.json"
+BLIND_V3_JSON = ARCHIVE_DIR / "reports/blind_test_240_v3_report.json"
 PHYSICS_JSON = QA_DIR / "mf10d_physics_summary.json"
 
-PL_10D_CHAIN = ARCHIVE_DIR / "chains/mf10d_hera272_pl_160k_chain.npz"
-BT10_10D_CHAIN = ARCHIVE_DIR / "chains/mf10d_hera272_bt10_160k_chain.npz"
-BT3_10D_CHAIN = ARCHIVE_DIR / "chains/mf10d_hera272_bt3_160k_chain.npz"
+PL_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_pl_v3.npz"
+BT10_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt10_v3.npz"
+BT3_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt3_v3.npz"
 
 # Distinct colorblind-safe accent for BT10_10D (deep teal-green, clearly separated from Navy and Amber)
 BT10_COL = "#1b7f6e"
@@ -63,16 +62,12 @@ AMBER_FILL_95 = "#f7e3d2"
 
 
 def draw_fig8_validation_summary() -> dict[str, str]:
-    """Fig. 8 (168 mm): A3 posterior direct-21cmFAST validation + 10D psx_8seed_ft & native closed-loop audit."""
+    """Fig. 1 (168 mm): A3 posterior direct-21cmFAST validation + 264-box (132 2-IC families) blind & closed-loop audit."""
     jval = json.loads(JOINT_VAL_JSON.read_text())["validation"]["100000_matched"]["joint_history_logL"]
     a3 = json.loads(A3_JSON.read_text())
-    bench = json.loads(MF10D_BENCH_JSON.read_text())
-    audit = json.loads(MF10D_AUDIT_JSON.read_text())
-
-    sc = bench["scores"]
-    b_base = sc["baseline_psx8"]
-    b_ft = sc["psx_8seed_ft"]
-    ic_flr = float(bench["ic_floor_unseen_viable_p90"])
+    b3 = json.loads(BLIND_V3_JSON.read_text())
+    sv2 = b3["strata_metrics_v2"]
+    sv3 = b3["strata_metrics_v3"]
 
     fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 82.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
@@ -138,21 +133,19 @@ def draw_fig8_validation_summary() -> dict[str, str]:
         labelspacing=0.20,
     )
 
-    # Panel (b): 10D psx_8seed_ft HERA-272 accuracy & 24-draw native closed-loop audit (all 3 models)
+    # Panel (b): 10D zero-overlap 120-family (240-box) blind test + 12-family (24-box) PL_10D_V3 closed-loop audit
     rows_b = [
-        ("Unseen: viable phys", float(b_base["teA_viable_phys_L2_p90"]), float(b_ft["teA_viable_phys_L2_p90"]), ic_flr),
-        ("Unseen: all global", float(b_base["teA_global_L2_p90"]), float(b_ft["teA_global_L2_p90"]), None),
-        ("Anchor: PL (10, 0.968)", float(b_base["teB_pl_L2_p90"]), float(b_ft["teB_pl_L2_p90"]), None),
-        ("Anchor: BT (10, 2.5)", float(b_base["teB_bt10_L2_p90"]), float(b_ft["teB_bt10_L2_p90"]), None),
-        ("Anchor: BT (3, 2.0)", float(b_base["teB_bt3_L2_p90"]), float(b_ft["teB_bt3_L2_p90"]), None),
-        ("Native audit: all 24", None, float(audit["all_24"]["L2_p90"]), None),
-        ("Native audit: PL 10D", None, float(audit["pl_10d_8"]["L2_p90"]), None),
-        ("Native audit: BT10 10D", None, float(audit["bt10_10d_8"]["L2_p90"]), None),
-        ("Native audit: BT3 10D", None, float(audit["bt3_10d_8"]["L2_p90"]), None),
+        ("Blind: All 120 (2-IC)", float(sv2["all_120_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_120_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_120_2ic"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Blind: Unseen (48$\times$2)", float(sv2["unseen_viable_48"]["hera272_L2"]["L2_p90"]), float(sv3["unseen_viable_48"]["hera272_L2"]["L2_p90"]), float(sv3["unseen_viable_48"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Blind: PL 10D (24$\times$2)", float(sv2["post_pl_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_24"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Blind: BT10 (24$\times$2)", float(sv2["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Blind: BT3 (24$\times$2)", float(sv2["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Closed: PL v3 (12$\times$2)", float(sv2["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["ic_floor_p90"])),
+        ("Combined: All 132 (2-IC)", None, float(sv3["all_132_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_132_2ic"]["hera272_L2"]["ic_floor_p90"])),
     ]
     y_b = np.arange(len(rows_b), dtype=float)
     ax_b.axvline(0.20, color=TEAL_SLATE, ls=":", lw=1.05, zorder=1.5)
-    ax_b.axhspan(4.5, 8.55, color=EXTRAP_TINT, lw=0, zorder=0.5)
+    ax_b.axhspan(4.5, 6.55, color=EXTRAP_TINT, lw=0, zorder=0.5)
     ax_b.axhline(4.5, color=INNER_SPINE, ls="-", lw=0.75, zorder=1.0)
 
     for yi, (_, v_base, v_ft, v_flr) in zip(y_b, rows_b):
@@ -167,22 +160,22 @@ def draw_fig8_validation_summary() -> dict[str, str]:
 
     ax_b.set_xscale("log")
     ax_b.set(
-        xlim=(0.04, 1.35),
+        xlim=(0.016, 0.90),
         ylim=(-0.55, len(rows_b) - 0.45),
         yticks=y_b,
         yticklabels=[r[0] for r in rows_b],
     )
     ax_b.invert_yaxis()
-    ax_b.xaxis.set_major_locator(FixedLocator([0.05, 0.1, 0.2, 0.5, 1.0]))
+    ax_b.xaxis.set_major_locator(FixedLocator([0.02, 0.05, 0.1, 0.2, 0.5]))
     ax_b.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:g}"))
     ax_b.set_xlabel(r"Normalized HERA-272 $L_2\ p_{90}$ residual", labelpad=3)
-    panel_header(ax_b, "(b)", "10D surrogate & native audit")
+    panel_header(ax_b, "(b)", "10D blind & closed-loop audit")
     format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
 
     ax_b.legend(
         handles=[
-            Line2D([], [], ls="none", marker="o", ms=4.3, mfc="white", mec=AMBER, mew=1.1, label="Frozen PSX base"),
-            Line2D([], [], ls="none", marker="D", ms=4.2, mfc=NAVY, mec="white", mew=0.5, label="Fine-tuned 10D"),
+            Line2D([], [], ls="none", marker="o", ms=4.3, mfc="white", mec=AMBER, mew=1.1, label="v2 surrogate"),
+            Line2D([], [], ls="none", marker="D", ms=4.2, mfc=NAVY, mec="white", mew=0.5, label="v3 surrogate"),
             Line2D([], [], ls="none", marker="o", ms=4.0, mfc="white", mec=INK, mew=1.0, label="2-IC floor"),
         ],
         loc="lower center",

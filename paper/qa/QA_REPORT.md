@@ -1,4 +1,4 @@
-# Streamlined 7-Figure PRD Manuscript QA Report
+# Streamlined 8-Figure PRD Manuscript QA Report
 
 - **PyMuPDF (`fitz`) installed locally**: `False`
 
@@ -11,5 +11,6 @@
 | Fig. 5 | `fig5_atlas_5field_slices.pdf` | PASS (`PASS`) | 0 | 0 | 5.04 | PASS | **PASS** |
 | Fig. 6 | `fig6_atlas_and_ps.pdf` | PASS (`PASS`) | 0 | 0 | 5.11 | PASS | **PASS** |
 | Fig. 7 | `fig7_10d_kpms_and_pk.pdf` | PASS (`PASS`) | 0 | 0 | 5.11 | PASS | **PASS** |
+| Fig. 8 | `fig8_supp_systematics.pdf` | PASS (`PASS`) | 0 | 0 | 6.16 | PASS | **PASS** |
 
 **QA_OVERALL_PASS**: `True`

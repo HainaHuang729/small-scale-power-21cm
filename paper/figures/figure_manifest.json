@@ -1,20 +1,102 @@
 {
-  "updated": "2026-11-28",
-  "style_unified": true,
-  "palette": {
-    "PL": "#173a5e",
-    "BT(10,2.5)": "#1b7f6e",
-    "BT(3,2.0)": "#b95817",
-    "BT_extreme": "#b44332",
-    "prior": "#5c6873"
-  },
-  "figures": {
-    "fig1_emulation_validation.pdf": "d88b72042fe844f6eb5972f6db9b77ccea6829bc5360f53653826dd9039fc245",
-    "fig2_lf.pdf": "1da61d3e4afb6642f3bf0287c361aa2478ee268b2688812d385be0fdeff97d33",
-    "fig3_attribution.pdf": "ddfb92b16670c62e6483d5b6a99089dfdbb0b68ca0152e437b54a000a65be0eb",
-    "fig4_park_corner.pdf": "090780a0d02a82e2b2ece81b0ea6e459113ab27d338b5295a8f4b67a30bd3e77",
-    "fig5_atlas_5field_slices.pdf": "dd2071ce85935da81ca8d5d479d5e62c6118463439dc60ee6761df6fd6629fec",
-    "fig6_atlas_and_ps.pdf": "b9146dd6bf786137e8ad84f016ce8490c7f28cf6a57dc7de7d160e40fc0dc3ee",
-    "fig7_10d_kpms_and_pk.pdf": "0c8352ce011dfd22805c347cc2ad90a3a232121bbc33d3860491d87e62df72f4"
-  }
+  "qa_overall_pass": true,
+  "pymupdf_available": false,
+  "figures": [
+    {
+      "figure_number": "Fig. 1",
+      "name": "fig1_emulation_validation",
+      "pdf": "figures/fig1_emulation_validation.pdf",
+      "pdf_sha256": "9720234ca9a14b3893145cf8ec071d56cbeee67a56cfa58b052fe92057db49df",
+      "description": "A3 56-run posterior direct validation and 10D psx_8seed_ft 24-draw native closed-loop audit",
+      "min_font_pt": 5.04,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig1_emulation_validation.png",
+      "png_sha256": "0056ddd8800f6af2704d47240c13b82daa6e86cc609c12b7ebfbb8f8a0e64618"
+    },
+    {
+      "figure_number": "Fig. 2",
+      "name": "fig2_lf",
+      "pdf": "figures/fig2_lf.pdf",
+      "pdf_sha256": "1da61d3e4afb6642f3bf0287c361aa2478ee268b2688812d385be0fdeff97d33",
+      "description": "Observed z=6-10 UV luminosity functions and benchmark BT fits (unified palette)",
+      "min_font_pt": 5.04,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig2_lf.png",
+      "png_sha256": "21675004c964628d5f5ba7df56b9a8eb541623fa9ceb86bd36e302b1162f97df"
+    },
+    {
+      "figure_number": "Fig. 3",
+      "name": "fig3_attribution",
+      "pdf": "figures/fig3_attribution.pdf",
+      "pdf_sha256": "ddfb92b16670c62e6483d5b6a99089dfdbb0b68ca0152e437b54a000a65be0eb",
+      "description": "10x10 (k_p, m_s) galaxy refitting vs fixed-galaxy attribution (unified palette)",
+      "min_font_pt": 5.04,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig3_attribution.png",
+      "png_sha256": "0d8c9c7d6e3e4c3887b8626959755637ac27a45e838af96e83a633c30a635729"
+    },
+    {
+      "figure_number": "Fig. 4",
+      "name": "fig4_park_corner",
+      "pdf": "figures/fig4_park_corner.pdf",
+      "pdf_sha256": "090780a0d02a82e2b2ece81b0ea6e459113ab27d338b5295a8f4b67a30bd3e77",
+      "description": "Park+19-style 6D corner (UV LF -> +tau+xHI -> +HERA-272 PS) with UV LF, xHI, and z=10 PS quartet",
+      "min_font_pt": 5.04,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig4_park_corner.png",
+      "png_sha256": "fce639699e254ea826b6d830ed591cbad06c9558dd9d5589154ff4d92f03b3c4"
+    },
+    {
+      "figure_number": "Fig. 5",
+      "name": "fig5_atlas_5field_slices",
+      "pdf": "figures/fig5_atlas_5field_slices.pdf",
+      "pdf_sha256": "dd2071ce85935da81ca8d5d479d5e62c6118463439dc60ee6761df6fd6629fec",
+      "description": "21cmFAST-beta 5-field 256x256 2D spatial slices (Matched PL vs BT10 vs BT10_4 at z=14.35 & z=8.17)",
+      "min_font_pt": 5.04,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig5_atlas_5field_slices.png",
+      "png_sha256": "3063fccc25c70b12df42193abe9de4456a800fc855d16274013050ba7d2e427e"
+    },
+    {
+      "figure_number": "Fig. 6",
+      "name": "fig6_atlas_and_ps",
+      "pdf": "figures/fig6_atlas_and_ps.pdf",
+      "pdf_sha256": "b9146dd6bf786137e8ad84f016ce8490c7f28cf6a57dc7de7d160e40fc0dc3ee",
+      "description": "55-run global evolution, orthogonal trough plane, and k=0.24 Mpc^-1 21-cm PS redshift evolution",
+      "min_font_pt": 5.11,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig6_atlas_and_ps.png",
+      "png_sha256": "639a72e62be13e0076d311360ab643e98beb1d2c093f89f516246a579dd9c3c3"
+    },
+    {
+      "figure_number": "Fig. 7",
+      "name": "fig7_10d_kpms_and_pk",
+      "pdf": "figures/fig7_10d_kpms_and_pk.pdf",
+      "pdf_sha256": "0ed704d40623d2fd59ac9e2f1eb6f577a607283653a45a8849cd5bf3a3c5bc67",
+      "description": "Full 10D HERA-272 (k_p, m_s) dual-prior posteriors and reconstructed P_lin(k)/P_PL(k)",
+      "min_font_pt": 5.11,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig7_10d_kpms_and_pk.png",
+      "png_sha256": "abab47479b0f007c6defebf79aaeeacaafac90d0df3e560bbda8d70b3730e800"
+    },
+    {
+      "figure_number": "Fig. 8",
+      "name": "fig8_supp_systematics",
+      "pdf": "figures/fig8_supp_systematics.pdf",
+      "pdf_sha256": "e8a94e7650026ed78bb9bc5e36452c63d34f3bb8f25a059aff71c66b0e7b62ce",
+      "description": "103-box CHPC systematics, resolution/volume convergence, k_max UV cutoff, and deep blind-spot horizon",
+      "min_font_pt": 6.16,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig8_supp_systematics.png",
+      "png_sha256": "13b3cbef8bcc82a46cb1f6534ebaf701c01e5ce7af74a3a11a25dc50aed8ba05"
+    }
+  ]
 }
