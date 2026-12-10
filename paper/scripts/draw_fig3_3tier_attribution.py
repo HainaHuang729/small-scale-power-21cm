@@ -1,4 +1,5 @@
-"""Generate Fig. 10 (168 mm): Three-tier 10x10 (k_p, m_s) attribution grids:
+"""Generate Fig. 3 (168 mm): Unified three-tier 10x10 (k_p, m_s) attribution grids
+on the 34-point HST+JWST z=6-10 UV LF + 10D emulator prior box (Palette A: RdBu-refined):
   (a) UV LF (4D astro refit)
   (b) + tau_e + x_HI(5.9) (6D astro refit)
   (c) + HERA-272 (8D astro refit, fixed-PL covariance)
@@ -15,13 +16,8 @@ from matplotlib.ticker import FixedLocator, NullFormatter, StrMethodFormatter
 import numpy as np
 
 from style_prd import (
-    AMBER,
-    BAND_68,
-    BAND_95,
     DOUBLE_COL_MM,
-    INK,
     MM_TO_IN,
-    NAVY,
     SLATE,
     SPINE,
     apply_prd_style,
@@ -33,10 +29,15 @@ from style_prd import (
 BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
 MANUSCRIPT_DIR = BASE / "output/merged_ab_prd_manuscript"
 OUT_DIR = MANUSCRIPT_DIR / "figures"
-DATA_JSON = MANUSCRIPT_DIR / "qa/prd_3tier_attribution_10x10.json"
+DATA_JSON = MANUSCRIPT_DIR / "qa/prd_3tier_attribution_10x10_jwst34.json"
 
-BT_COL = "#1b7f6e"
-CRIMSON = "#b44332"
+# Palette A: Classic Crimson-Ivory-Steel Blue (RdBu-refined)
+RESID_CONTOUR = "#102a43"
+FIXED_CONTOUR = "#222222"
+BT_COL = "#0f766e"
+THRESH_COL = "#d97706"
+SUB_COL = "#475569"
+CRIMSON = "#991b1b"
 
 
 def _log_edges(centers: np.ndarray) -> np.ndarray:
@@ -63,32 +64,32 @@ def main() -> None:
     ms_edges = _lin_edges(ms_vals)
 
     cmap = LinearSegmentedColormap.from_list(
-        "prd_resid",
+        "prd_resid_A",
         [
-            (0.00, "#753508"),
-            (0.25, "#b55d15"),
-            (0.43, "#e3b587"),
-            (0.50, "#f5f7f9"),
-            (0.70, BAND_95),
-            (1.00, BAND_68),
+            (0.00, "#67001f"),
+            (0.24, "#b2182b"),
+            (0.43, "#e69a83"),
+            (0.50, "#f7f7f7"),
+            (0.72, "#a4cbe3"),
+            (1.00, "#2466a8"),
         ],
     )
     norm = TwoSlopeNorm(vmin=-30.0, vcenter=-2.0, vmax=3.0)
 
     tier_specs = [
-        ("lf",               "(a)", "UV LF (4D)"),
-        ("lf_reion",         "(b)", r"$+\,\tau_e + x_{\mathrm{HI}}$ (6D)"),
+        ("lf", "(a)", "UV LF (4D)"),
+        ("lf_reion", "(b)", r"$+\,\tau_e + x_{\mathrm{HI}}$ (6D)"),
         ("lf_reion_hera272", "(c)", r"$+\,\mathrm{HERA}$-272 (8D)"),
     ]
 
     # Representative 10D benchmarks mapped onto the grid
     bench_pts = [
-        (3.0,  2.0, BT_COL,  "o", 4.6),
-        (10.0, 2.5, BT_COL,  "o", 4.6),
-        (15.0, 2.5, BT_COL,  "o", 4.6),
-        (20.0, 3.0, AMBER,   "D", 4.4),
-        (20.0, 2.5, SLATE,   "s", 4.3),
-        (5.0,  0.5, CRIMSON, "v", 4.7),
+        (3.0, 2.0, BT_COL, "o", 4.6),
+        (10.0, 2.5, BT_COL, "o", 4.6),
+        (15.0, 2.5, BT_COL, "o", 4.6),
+        (20.0, 3.0, THRESH_COL, "D", 4.4),
+        (20.0, 2.5, SUB_COL, "s", 4.3),
+        (5.0, 0.5, CRIMSON, "v", 4.7),
     ]
 
     fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 89.0 * MM_TO_IN))
@@ -104,11 +105,18 @@ def main() -> None:
         fixed = np.array([r["delta_lnL_fixed_vs_PL"] for r in t["grid"]], dtype=float).reshape(len(ms_vals), len(kp_vals))
 
         pcm = ax.pcolormesh(
-            kp_edges, ms_edges, np.clip(resid, -30.0, 3.0),
-            cmap=cmap, norm=norm, shading="flat", edgecolors="#ffffff", linewidth=0.35, zorder=1.0,
+            kp_edges,
+            ms_edges,
+            np.clip(resid, -30.0, 3.0),
+            cmap=cmap,
+            norm=norm,
+            shading="flat",
+            edgecolors="#ffffff",
+            linewidth=0.35,
+            zorder=1.0,
         )
-        ax.contour(kp_vals, ms_vals, resid, levels=[-2.0], colors=[NAVY], linestyles=["solid"], linewidths=1.30, zorder=3.2)
-        ax.contour(kp_vals, ms_vals, fixed, levels=[-100.0], colors=[INK], linestyles=["dashed"], linewidths=1.05, zorder=3.4)
+        ax.contour(kp_vals, ms_vals, resid, levels=[-2.0], colors=[RESID_CONTOUR], linestyles=["solid"], linewidths=1.35, zorder=3.2)
+        ax.contour(kp_vals, ms_vals, fixed, levels=[-100.0], colors=[FIXED_CONTOUR], linestyles=["dashed"], linewidths=1.10, zorder=3.4)
         ax.axhline(0.968, color=SLATE, ls=":", lw=0.90, zorder=2.8)
         ax.axvline(10.0, color=SLATE, ls=":", lw=0.85, zorder=2.8)
 
@@ -118,9 +126,15 @@ def main() -> None:
         n_viab = int(t["n_viable_delta_gt_m2"])
         n_resc = int(t["n_rescued_gt_m2"])
         ax.text(
-            0.955, 0.045,
-            f"{n_viab}/100 viable\n({n_resc} rescued)",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6, color=INK, zorder=5.0,
+            0.955,
+            0.045,
+            "%d/100 viable\n(%d rescued)" % (n_viab, n_resc),
+            transform=ax.transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=7.6,
+            color="#111111",
+            zorder=5.0,
             bbox={"boxstyle": "round,pad=0.18", "fc": "white", "ec": SPINE, "lw": 0.55, "alpha": 0.90},
         )
 
@@ -140,17 +154,17 @@ def main() -> None:
     cbar = fig.colorbar(pcm, cax=cbar_ax, extend="min", ticks=[-30, -16, -2, 0, 3])
     cbar.outline.set_edgecolor(SPINE)
     cbar.outline.set_linewidth(0.65)
-    cbar.ax.tick_params(labelsize=8.0, length=2.0, width=0.55, color=INK, pad=2.0)
+    cbar.ax.tick_params(labelsize=8.0, length=2.0, width=0.55, color="#111111", pad=2.0)
     cbar.set_label(r"$\Delta\ln\mathcal{L}_{\mathrm{resid}}$", fontsize=10.0, labelpad=3.0)
 
-    # Top unified legend (fontsize=10.0 so all math sub/superscripts stay >= 7.00 pt)
+    # Top unified legend (fontsize=10.0 so math sub/superscripts stay >= 7.00 pt)
     handles = [
-        Line2D([], [], color=NAVY, lw=1.30, ls="-", label=r"$\Delta\ln\mathcal{L}_{\mathrm{resid}}=-2$"),
-        Line2D([], [], color=INK, lw=1.05, ls="--", label=r"Fixed $\Delta\ln\mathcal{L}=-100$"),
+        Line2D([], [], color=RESID_CONTOUR, lw=1.35, ls="-", label=r"$\Delta\ln\mathcal{L}_{\mathrm{resid}}=-2$"),
+        Line2D([], [], color=FIXED_CONTOUR, lw=1.10, ls="--", label=r"Fixed $\Delta\ln\mathcal{L}=-100$"),
         Line2D([], [], color=SLATE, lw=0.90, ls=":", label=r"$m_s=0.968$ / $k_p=10$"),
         Line2D([], [], marker="o", ms=4.8, color="none", mfc=BT_COL, mec="white", label=r"Strong BT ($\mathrm{BF}>25$)"),
-        Line2D([], [], marker="D", ms=4.5, color="none", mfc=AMBER, mec="white", label=r"Threshold ($\mathrm{BF}=3.1$)"),
-        Line2D([], [], marker="s", ms=4.4, color="none", mfc=SLATE, mec="white", label=r"Sub-horizon"),
+        Line2D([], [], marker="D", ms=4.5, color="none", mfc=THRESH_COL, mec="white", label=r"Threshold ($\mathrm{BF}=3.1$)"),
+        Line2D([], [], marker="s", ms=4.4, color="none", mfc=SUB_COL, mec="white", label=r"Sub-horizon"),
         Line2D([], [], marker="v", ms=4.8, color="none", mfc=CRIMSON, mec="white", label=r"Red tilt ($\mathrm{BF}_{\mathrm{RT}}=10.2$)"),
     ]
     fig.legend(
@@ -169,10 +183,10 @@ def main() -> None:
     res = export_prd_figure(
         fig,
         OUT_DIR,
-        "fig10_3tier_attribution_10x10",
+        "fig3_3tier_attribution",
         alignment_kwargs={"exclude_axes": [cbar_ax]},
     )
-    print("EXPORTED fig10_3tier_attribution_10x10:", res)
+    print("EXPORTED fig3_3tier_attribution:", res)
 
 
 if __name__ == "__main__":
