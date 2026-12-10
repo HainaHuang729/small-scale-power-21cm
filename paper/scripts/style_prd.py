@@ -27,15 +27,17 @@ APPENDIX_COL_MM = 150.0
 MM_TO_IN = 1.0 / 25.4
 
 # Typography: uniform normal weight everywhere; bold reserved only for panel letters (a, b, c, ...)
-PANEL_LETTER_SIZE = 9.0
-LABEL_SIZE = 8.8
-LEGEND_SIZE = 8.2
-PANEL_TITLE_SIZE = 8.2
-TICK_SIZE = 7.8
-COMPACT_LABEL_SIZE = 8.2
-COMPACT_TICK_SIZE = 7.5
-INSET_LABEL_SIZE = 7.8
-INSET_TITLE_SIZE = 7.8
+# Subscripts/superscripts scale by Matplotlib's 0.7x factor, so strings containing math sub/superscripts
+# use >= 10.0 pt to keep every rendered PDF glyph >= 7.00 pt for APS/PRD print legibility.
+PANEL_LETTER_SIZE = 10.5
+LABEL_SIZE = 10.0
+LEGEND_SIZE = 10.0
+PANEL_TITLE_SIZE = 10.0
+TICK_SIZE = 8.4
+COMPACT_LABEL_SIZE = 10.0
+COMPACT_TICK_SIZE = 7.6
+INSET_LABEL_SIZE = 10.0
+INSET_TITLE_SIZE = 10.0
 INSET_TICK_SIZE = 7.5
 
 # Restrained modern PRD color palette (colorblind-safe & grayscale-distinguishable)

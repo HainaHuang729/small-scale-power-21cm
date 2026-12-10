@@ -51,14 +51,14 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
         ("BT (3, 2.0)", ATLAS_DIR / "runs/run_3c8b696679a6.json", AMBER, "-.", 1.35),
     ]
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 78.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 86.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
         2, 3,
         figure=fig,
         height_ratios=[1.35, 0.75],
         width_ratios=[1.05, 1.05, 1.05],
-        left=0.072, right=0.985, top=0.765, bottom=0.140,
-        wspace=0.34, hspace=0.09,
+        left=0.075, right=0.985, top=0.735, bottom=0.135,
+        wspace=0.35, hspace=0.09,
     )
     ax_tb = fig.add_subplot(gs[0, 0])
     ax_xh = fig.add_subplot(gs[1, 0], sharex=ax_tb)
@@ -85,7 +85,7 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_tb.xaxis.grid(True, color=GRID_FAINT, lw=0.5)
     ax_tb.yaxis.grid(True, color=GRID_FAINT, lw=0.5)
     panel_header(ax_tb, "(a)", "Global 21-cm evolution")
-    format_box_axes(ax_tb, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.0)
+    format_box_axes(ax_tb, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.0)
     plt.setp(ax_tb.get_xticklabels(), visible=False)
 
     ax_xh.set(xlim=(6.0, 31.0), ylim=(-0.05, 1.08), xticks=[10, 20, 30], yticks=[0.0, 0.5, 1.0])
@@ -93,7 +93,7 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_xh.set_ylabel(r"$\bar{x}_{\mathrm{HII}}$", labelpad=2.5)
     ax_xh.xaxis.grid(True, color=GRID_FAINT, lw=0.5)
     ax_xh.yaxis.grid(True, color=GRID_FAINT, lw=0.5)
-    format_box_axes(ax_xh, top_ticks=False, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.0)
+    format_box_axes(ax_xh, top_ticks=False, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.0)
 
     # Panel (b): 55-run orthogonal trough plane
     kp_groups: dict[float, list[tuple[float, float, float]]] = {}
@@ -143,7 +143,7 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_b.xaxis.grid(True, color=GRID_FAINT, lw=0.5)
     ax_b.yaxis.grid(True, color=GRID_FAINT, lw=0.5)
     panel_header(ax_b, "(b)", "55-run trough plane")
-    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.0)
+    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.0)
 
     # Panel (c): 21-cm PS redshift evolution Delta^2_21(z) at k ~ 0.244 Mpc^-1 with HERA-272 1-sigma error bars
     ps = json.loads(PS_JSON.read_text())
@@ -172,9 +172,15 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_c.plot(zz, np.maximum(y_b10, flr), color=BT10_COL, lw=1.45, marker="s", ms=2.6, ls="-", zorder=3.5)
     ax_c.plot(zz, np.maximum(y_b3, flr), color=AMBER, lw=1.35, marker="^", ms=2.8, ls="-.", zorder=3.6)
 
+    mk_z10 = np.isclose(z272, 10.0)
+    err_z10_pl = np.hypot(sig272[mk_z10], 0.20 * pl_ps[mk_z10])
+    snr_z10_bt10 = float(np.sqrt(np.sum(((b10_ps[mk_z10] - pl_ps[mk_z10]) / err_z10_pl) ** 2)))
+    snr_z10_bt3 = float(np.sqrt(np.sum(((b3_ps[mk_z10] - pl_ps[mk_z10]) / err_z10_pl) ** 2)))
+    print(f"Z10_FULL_SLICE_24BIN_SNR: BT10={snr_z10_bt10:.3f}, BT3={snr_z10_bt3:.3f} | single_k0.24_SNR: BT10={abs(y_b10[zz==10.0][0]-y_pl[zz==10.0][0])/err_pl[zz==10.0][0]:.3f}, BT3={abs(y_b3[zz==10.0][0]-y_pl[zz==10.0][0])/err_pl[zz==10.0][0]:.3f}")
+
     ax_c.text(
         0.04, 0.94, r"$k \simeq 0.24\,\mathrm{Mpc}^{-1}$",
-        transform=ax_c.transAxes, fontsize=7.3, color=INK, ha="left", va="top",
+        transform=ax_c.transAxes, fontsize=10.0, color=INK, ha="left", va="top",
         bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.82),
     )
     ax_c.set_yscale("log")
@@ -189,8 +195,8 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_c.yaxis.grid(True, color=GRID_FAINT, lw=0.5)
     ax_c.set_xlabel(r"Redshift $z$", labelpad=3)
     ax_c.set_ylabel(r"$\Delta^2_{21}(z)\ (\mathrm{mK}^2)$", labelpad=2.5)
-    panel_header(ax_c, "(c)", "21-cm PS redshift evolution")
-    format_box_axes(ax_c, top_ticks=True, right_ticks=True, minor_x=False, minor_y=True, tick_size=7.0)
+    panel_header(ax_c, "(c)", "21-cm PS evolution", title_size=9.2)
+    format_box_axes(ax_c, top_ticks=True, right_ticks=True, minor_x=False, minor_y=True, tick_size=8.0)
 
     handles = [
         Line2D([], [], color=NAVY, lw=1.45, marker="*", ms=5.8, label="PL (10, 0.968) ± 1σ"),
@@ -206,8 +212,8 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
         loc="upper center",
         bbox_to_anchor=(0.52, 0.992),
         ncol=4,
-        fontsize=7.3,
-        columnspacing=0.90,
+        fontsize=10.0,
+        columnspacing=0.80,
         handletextpad=0.35,
         labelspacing=0.22,
     )

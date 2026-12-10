@@ -49,9 +49,9 @@ A3_JSON = BASE / "output/park_figure_examples/review_blockers_20261121/a3_summar
 BLIND_V3_JSON = ARCHIVE_DIR / "reports/blind_test_240_v3_report.json"
 PHYSICS_JSON = QA_DIR / "mf10d_physics_summary.json"
 
-PL_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_pl_v3.npz"
-BT10_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt10_v3.npz"
-BT3_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt3_v3.npz"
+PL_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_pl_v3_norm.npz"
+BT10_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt10_v3_norm.npz"
+BT3_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt3_v3_norm.npz"
 
 # Distinct colorblind-safe accent for BT10_10D (deep teal-green, clearly separated from Navy and Amber)
 BT10_COL = "#1b7f6e"
@@ -69,12 +69,12 @@ def draw_fig8_validation_summary() -> dict[str, str]:
     sv2 = b3["strata_metrics_v2"]
     sv3 = b3["strata_metrics_v3"]
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 82.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 94.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
         1, 2,
         figure=fig,
-        left=0.170, right=0.985, top=0.775, bottom=0.140,
-        wspace=0.52,
+        left=0.195, right=0.985, top=0.725, bottom=0.130,
+        wspace=0.62,
     )
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -112,10 +112,12 @@ def draw_fig8_validation_summary() -> dict[str, str]:
         yticklabels=[r[0] for r in rows_a],
     )
     ax_a.invert_yaxis()
-    ax_a.xaxis.set_major_locator(FixedLocator([1e-2, 1e-1, 1e0]))
+    ax_a.xaxis.set_major_locator(FixedLocator([0.01, 0.1, 1.0]))
+    ax_a.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:g}"))
     ax_a.set_xlabel(r"Log-likelihood offset $|\Delta\ell|$ (log scale)", labelpad=3)
     panel_header(ax_a, "(a)", "Posterior direct validation (A3)")
-    format_box_axes(ax_a, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_a, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
+    ax_a.tick_params(axis="y", which="major", labelsize=10.0)
 
     ax_a.legend(
         handles=[
@@ -125,9 +127,9 @@ def draw_fig8_validation_summary() -> dict[str, str]:
             Line2D([], [], color=TEAL_SLATE, mfc="white", mec=TEAL_SLATE, marker="D", ls="none", ms=4.2, label="4-IC max"),
         ],
         loc="lower center",
-        bbox_to_anchor=(0.48, 1.11),
+        bbox_to_anchor=(0.48, 1.13),
         ncol=2,
-        fontsize=7.3,
+        fontsize=10.0,
         columnspacing=1.0,
         handletextpad=0.30,
         labelspacing=0.20,
@@ -141,7 +143,7 @@ def draw_fig8_validation_summary() -> dict[str, str]:
         (r"Blind: BT10 (24$\times$2)", float(sv2["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["ic_floor_p90"])),
         (r"Blind: BT3 (24$\times$2)", float(sv2["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["ic_floor_p90"])),
         (r"Closed: PL v3 (12$\times$2)", float(sv2["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["ic_floor_p90"])),
-        ("Combined: All 132 (2-IC)", None, float(sv3["all_132_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_132_2ic"]["hera272_L2"]["ic_floor_p90"])),
+        ("All 132 (2-IC)", None, float(sv3["all_132_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_132_2ic"]["hera272_L2"]["ic_floor_p90"])),
     ]
     y_b = np.arange(len(rows_b), dtype=float)
     ax_b.axvline(0.20, color=TEAL_SLATE, ls=":", lw=1.05, zorder=1.5)
@@ -170,7 +172,8 @@ def draw_fig8_validation_summary() -> dict[str, str]:
     ax_b.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:g}"))
     ax_b.set_xlabel(r"Normalized HERA-272 $L_2\ p_{90}$ residual", labelpad=3)
     panel_header(ax_b, "(b)", "10D blind & closed-loop audit")
-    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
+    ax_b.tick_params(axis="y", which="major", labelsize=8.4)
 
     ax_b.legend(
         handles=[
@@ -179,9 +182,9 @@ def draw_fig8_validation_summary() -> dict[str, str]:
             Line2D([], [], ls="none", marker="o", ms=4.0, mfc="white", mec=INK, mew=1.0, label="2-IC floor"),
         ],
         loc="lower center",
-        bbox_to_anchor=(0.48, 1.11),
+        bbox_to_anchor=(0.48, 1.13),
         ncol=2,
-        fontsize=7.3,
+        fontsize=8.6,
         columnspacing=0.95,
         handletextpad=0.30,
         labelspacing=0.20,
@@ -196,15 +199,16 @@ def draw_fig8_validation_summary() -> dict[str, str]:
 
 
 def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
-    """Fig. 9 (168 mm): Full 10D Joint HERA-272 (k_p, m_s) contours + reconstructed P_lin(k)/P_PL(k)."""
+    """Fig. 7 (168 mm): Full 10D Joint HERA-272 (k_p, m_s) contours + fixed-sigma8 P_lin(k)/P_PL(k)."""
+    from compute_10d_dual_prior import NORM_CALC
     phys = json.loads(PHYSICS_JSON.read_text())
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 88.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 98.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
         1, 2,
         figure=fig,
-        left=0.078, right=0.985, top=0.770, bottom=0.135,
-        wspace=0.27,
+        left=0.088, right=0.985, top=0.720, bottom=0.125,
+        wspace=0.28,
     )
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -255,7 +259,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     ax_a.set_xlabel(r"Break wavenumber $k_p\ (h\,\mathrm{Mpc}^{-1})$", labelpad=3)
     ax_a.set_ylabel(r"Small-scale slope $m_s$", labelpad=3)
     panel_header(ax_a, "(a)", r"10D joint $(k_p, m_s)$ posteriors")
-    format_box_axes(ax_a, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_a, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
 
     # Panel (b): Reconstructed physical matter power ratio log10[P_lin(k)/P_PL(k)]
     ax_b.axvspan(1.0, 3.0, color="#edf1f5", lw=0, zorder=0.4)
@@ -270,14 +274,15 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
         q16 = np.asarray(pc["q16"], dtype=float)
         q50 = np.asarray(pc["q50"], dtype=float)
         q84 = np.asarray(pc["q84"], dtype=float)
-        truth_curve = (truth_ms - 0.968) * np.log10(np.maximum(kk / truth_kp, 1.0))
+        truth_amp = float(NORM_CALC.log10_amp_ratio(np.array([truth_kp]), np.array([truth_ms]))[0])
+        truth_curve = truth_amp + (truth_ms - 0.968) * np.log10(np.maximum(kk / truth_kp, 1.0))
 
         ax_b.fill_between(kk, q16, q84, color=fill68, alpha=0.42, lw=0, zorder=2.0)
         ax_b.plot(kk, q50, color=col, lw=1.40, ls="-", zorder=3.0)
         ax_b.plot(kk, truth_curve, color=col, lw=1.15, ls="--", zorder=3.6)
 
-    ax_b.text(1.65, 1.33, r"Ly$\alpha$", fontsize=7.0, color=SLATE, ha="center", va="top")
-    ax_b.text(7.1, 1.33, "UV LF", fontsize=7.0, color=SLATE, ha="center", va="top")
+    ax_b.text(1.65, 1.33, r"Ly$\alpha$", fontsize=8.4, color=SLATE, ha="center", va="top")
+    ax_b.text(7.1, 1.33, "UV LF", fontsize=8.4, color=SLATE, ha="center", va="top")
     ax_b.set_xscale("log")
     ax_b.set(
         xlim=(1.0, 30.0),
@@ -291,7 +296,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     ax_b.set_xlabel(r"Wavenumber $k\ (h\,\mathrm{Mpc}^{-1})$", labelpad=3)
     ax_b.set_ylabel(r"$\log_{10}[P_{\mathrm{lin}}(k)/P_{\mathrm{PL}}(k)]$", labelpad=3)
     panel_header(ax_b, "(b)", r"Reconstructed small-scale $P_{\mathrm{lin}}(k)$")
-    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
 
     handles = [
         Line2D([], [], ls="-", lw=1.4, marker="*", ms=5.8, color=NAVY, label="PL (10, 0.968)"),
@@ -305,9 +310,9 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
         handles=handles,
         loc="upper center",
         bbox_to_anchor=(0.53, 0.992),
-        ncol=3,
-        fontsize=7.3,
-        columnspacing=1.15,
+        ncol=2,
+        fontsize=10.0,
+        columnspacing=1.20,
         handletextpad=0.35,
         labelspacing=0.22,
     )

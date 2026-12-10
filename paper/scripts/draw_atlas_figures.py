@@ -89,14 +89,14 @@ def draw_fig7_atlas_5field_slices() -> dict[str, str]:
         ("bt10", iz8, "BT (10, 2.5)\n($z=8.17$)"),
     ]
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 168.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 182.0 * MM_TO_IN))
     # Outer layout: top colorbar row, 3 rows for z=14.35, small gap, 2 rows for z=8.17
     gs = gridspec.GridSpec(
         7, 5,
         figure=fig,
-        height_ratios=[0.11, 1.0, 1.0, 1.0, 0.17, 1.0, 1.0],
-        left=0.115, right=0.985, top=0.942, bottom=0.046,
-        wspace=0.125, hspace=0.085,
+        height_ratios=[0.11, 1.0, 1.0, 1.0, 0.22, 1.0, 1.0],
+        left=0.138, right=0.985, top=0.922, bottom=0.052,
+        wspace=0.145, hspace=0.095,
     )
 
     grid_rows = [1, 2, 3, 5, 6]
@@ -127,14 +127,14 @@ def draw_fig7_atlas_5field_slices() -> dict[str, str]:
             ax.set_xticks([0, 125, 250])
             ax.set_yticks([0, 125, 250])
             if col_idx == 0:
-                ax.set_ylabel(rlabel, fontsize=7.0, labelpad=3)
-                ax.set_yticklabels(["0", "125", "250"] if r_i in (2, 4) else ["", "125", "250"], fontsize=6.0)
+                ax.set_ylabel(rlabel, fontsize=8.4, labelpad=3)
+                ax.set_yticklabels(["0", "125", "250"] if r_i in (2, 4) else ["", "125", "250"], fontsize=7.4)
             else:
                 ax.set_yticklabels([])
             if r_i == len(row_specs) - 1:
-                ax.set_xticklabels(["0", "125", "250"] if col_idx == 0 else ["", "125", "250"], fontsize=6.0)
+                ax.set_xticklabels(["0", "125", "250"] if col_idx == 0 else ["", "125", "250"], fontsize=7.4)
                 if col_idx == 2:
-                    ax.set_xlabel("Comoving transverse coordinate (cMpc)", fontsize=7.2, labelpad=3.0)
+                    ax.set_xlabel("Comoving transverse coordinate (cMpc)", fontsize=8.6, labelpad=3.0)
             else:
                 ax.set_xticklabels([])
             ax.tick_params(direction="out", length=2.2, width=0.6, pad=1.5)
@@ -153,7 +153,7 @@ def draw_fig7_atlas_5field_slices() -> dict[str, str]:
                 ax.text(
                     0.04, 0.06, val_str,
                     transform=ax.transAxes,
-                    fontsize=5.8,
+                    fontsize=7.4,
                     color=INK,
                     ha="left", va="bottom",
                     bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.80),
@@ -164,8 +164,8 @@ def draw_fig7_atlas_5field_slices() -> dict[str, str]:
         cb = fig.colorbar(im_ref, cax=cax, orientation="horizontal")
         cb.ax.xaxis.set_ticks_position("top")
         cb.ax.xaxis.set_label_position("top")
-        cb.set_label(label, fontsize=7.2, labelpad=3)
-        cb.ax.tick_params(labelsize=6.0, length=2.0, width=0.6, pad=1.2)
+        cb.set_label(label, fontsize=10.0, labelpad=6.0)
+        cb.ax.tick_params(labelsize=7.5, length=2.0, width=0.6, pad=1.8)
         if fname == "dtb":
             cb.set_ticks([-90, -30, 30])
         elif fname == "xhii":
@@ -183,10 +183,10 @@ def draw_fig7_atlas_5field_slices() -> dict[str, str]:
     ax_sep.axis("off")
     ax_sep.axhline(0.55, color=INNER_SPINE, lw=0.8, ls="--")
     ax_sep.text(
-        0.5, 0.12,
+        0.5, 0.14,
         r"Mid-reionization epoch ($z = 8.17$, matched seed; BT (10, 4.0) already $x_{\mathrm{HII}}=1.00$)",
         transform=ax_sep.transAxes,
-        ha="center", va="center", fontsize=7.3, color=SLATE, style="italic",
+        ha="center", va="center", fontsize=10.0, color=SLATE, style="italic",
     )
 
     return export_prd_figure(

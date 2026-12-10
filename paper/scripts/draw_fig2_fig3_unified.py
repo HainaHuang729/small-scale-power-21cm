@@ -61,8 +61,8 @@ def draw_fig2_lf() -> dict[str, str]:
     curves = [rec[fam] for rec, (_, _, fam, *_) in zip(records, LF_SPECS)]
     obs = records[0]["observations"]
 
-    fig = plt.figure(figsize=(SINGLE_COL_MM * MM_TO_IN, 108.0 * MM_TO_IN))
-    gs = fig.add_gridspec(3, 2, left=0.215, right=0.975, bottom=0.105, top=0.948, wspace=0.14, hspace=0.28)
+    fig = plt.figure(figsize=(SINGLE_COL_MM * MM_TO_IN, 120.0 * MM_TO_IN))
+    gs = fig.add_gridspec(3, 2, left=0.235, right=0.975, bottom=0.110, top=0.945, wspace=0.14, hspace=0.30)
 
     floor = 3.0e-5
     axes_grid = np.empty((3, 2), dtype=object)
@@ -91,7 +91,8 @@ def draw_fig2_lf() -> dict[str, str]:
         ax.xaxis.grid(True, color=GRID_FAINT, lw=0.45)
         ax.yaxis.grid(True, color=GRID_FAINT, lw=0.45)
         panel_header(ax, f"({'abcde'[i]})", rf"$z={z}$")
-        format_box_axes(ax, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=7.2)
+        format_box_axes(ax, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=8.0)
+        ax.tick_params(axis="y", which="major", labelsize=10.0)
         ax.tick_params(labelleft=(c_idx == 0), labelbottom=(i in (3, 4)))
 
     leg_ax = fig.add_subplot(gs[2, 1])
@@ -105,19 +106,19 @@ def draw_fig2_lf() -> dict[str, str]:
     leg_ax.legend(
         handles=handles,
         loc="upper left",
-        bbox_to_anchor=(0.02, 1.00),
-        fontsize=7.3,
-        handlelength=2.0,
-        labelspacing=0.30,
+        bbox_to_anchor=(0.01, 1.00),
+        fontsize=8.2,
+        handlelength=1.8,
+        labelspacing=0.26,
         borderaxespad=0.0,
     )
     leg_ax.text(
-        0.04, 0.02, r"$\downarrow$: $\phi - 1\sigma \leq 0$",
-        transform=leg_ax.transAxes, fontsize=7.2, color=SLATE, ha="left", va="bottom",
+        0.02, 0.01, r"$\downarrow$: $\phi - 1\sigma \leq 0$",
+        transform=leg_ax.transAxes, fontsize=8.2, color=SLATE, ha="left", va="bottom",
     )
 
-    fig.supxlabel(r"$M_{\mathrm{UV}}$", y=0.024, fontsize=8.0, fontweight="normal")
-    fig.supylabel(r"$\phi\ (\mathrm{cMpc}^{-3}\,\mathrm{mag}^{-1})$", x=0.032, fontsize=8.0, fontweight="normal")
+    fig.supxlabel(r"$M_{\mathrm{UV}}$", y=0.024, fontsize=10.0, fontweight="normal")
+    fig.supylabel(r"$\phi\ (\mathrm{cMpc}^{-3}\,\mathrm{mag}^{-1})$", x=0.032, fontsize=10.0, fontweight="normal")
 
     return export_prd_figure(
         fig,
@@ -156,11 +157,11 @@ def draw_fig3_attribution() -> dict[str, str]:
         resid[ms_idx[float(r["ms"])], kp_idx[float(r["kp"])]] = float(r["delta_lnL_resid_vs_PL_refit"])
         fixed[ms_idx[float(r["ms"])], kp_idx[float(r["kp"])]] = float(r["lnL_LF_fixed"])
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 78.0 * MM_TO_IN))
-    gs = fig.add_gridspec(1, 2, left=0.072, right=0.978, bottom=0.160, top=0.790, wspace=0.58)
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 92.0 * MM_TO_IN))
+    gs = fig.add_gridspec(1, 2, left=0.075, right=0.978, bottom=0.145, top=0.720, wspace=0.58)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
-    cbar_ax = fig.add_axes([0.432, 0.160, 0.015, 0.630])
+    cbar_ax = fig.add_axes([0.432, 0.145, 0.015, 0.575])
 
     cmap = LinearSegmentedColormap.from_list(
         "prd_resid",
@@ -185,7 +186,7 @@ def draw_fig3_attribution() -> dict[str, str]:
     ax_a.axhline(0.968, color=SLATE, ls=":", lw=0.90, zorder=2.8)
     ax_a.text(
         28.0, 1.03, r"$m_s = n_s$",
-        ha="right", va="bottom", fontsize=7.2, color=INK, zorder=4.2,
+        ha="right", va="bottom", fontsize=10.0, color=INK, zorder=4.2,
         bbox={"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.78},
     )
 
@@ -205,13 +206,13 @@ def draw_fig3_attribution() -> dict[str, str]:
     ax_a.set_xlabel(r"Break wavenumber $k_p\ (h\,\mathrm{Mpc}^{-1})$", labelpad=3)
     ax_a.set_ylabel(r"Small-scale slope $m_s$", labelpad=3)
     panel_header(ax_a, "(a)", "4D galaxy-refitted LF grid")
-    format_box_axes(ax_a, top_ticks=False, right_ticks=False, minor_x=False, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_a, top_ticks=False, right_ticks=False, minor_x=False, minor_y=False, tick_size=8.2)
 
     cbar = fig.colorbar(pcm, cax=cbar_ax, extend="min", ticks=[-30, -16, -2, 0, 3])
     cbar.outline.set_edgecolor(SPINE)
     cbar.outline.set_linewidth(0.65)
-    cbar.ax.tick_params(labelsize=7.2, length=2.0, width=0.55, color=INK, pad=2.0)
-    cbar.set_label(r"$\Delta\ln\mathcal{L}_{\mathrm{resid}}$", fontsize=7.4, labelpad=3.0)
+    cbar.ax.tick_params(labelsize=8.0, length=2.0, width=0.55, color=INK, pad=2.0)
+    cbar.set_label(r"$\Delta\ln\mathcal{L}_{\mathrm{resid}}$", fontsize=10.0, labelpad=3.0)
 
     # Panel (b): Fixed PL galaxy vs 4D refit benchmarks
     bench_keys = ["(1,2.5)", "(1,1.5)", "(3,2)", "(5,1.5)", "(10,2.5)", "(20,2.5)", "(30,2.5)"]
@@ -242,7 +243,8 @@ def draw_fig3_attribution() -> dict[str, str]:
     ax_b.set_xlabel(r"$-\ln\mathcal{L}_{\mathrm{LF}}$ (log scale)", labelpad=3)
     ax_b.set_ylabel(r"$(k_p, m_s)$", labelpad=3)
     panel_header(ax_b, "(b)", "Fixed PL galaxy vs. 4D refit")
-    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=7.2)
+    format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
+    ax_b.tick_params(axis="x", which="major", labelsize=10.0)
 
     # Top legends
     ax_a.legend(
@@ -254,10 +256,10 @@ def draw_fig3_attribution() -> dict[str, str]:
             Line2D([], [], ls="none", marker="D", ms=4.5, color=BT10_COL, label="(10, 2.5)"),
         ],
         loc="lower center",
-        bbox_to_anchor=(0.54, 1.11),
-        ncol=3,
-        fontsize=7.2,
-        columnspacing=0.85,
+        bbox_to_anchor=(0.54, 1.15),
+        ncol=2,
+        fontsize=10.0,
+        columnspacing=0.80,
         handletextpad=0.30,
         labelspacing=0.22,
     )
@@ -269,10 +271,10 @@ def draw_fig3_attribution() -> dict[str, str]:
             Patch(facecolor=BAND_95, edgecolor=NAVY, lw=0.6, label=r"$\Delta\ln\mathcal{L}_{\mathrm{resid}} \geq -2$"),
         ],
         loc="lower center",
-        bbox_to_anchor=(0.48, 1.11),
+        bbox_to_anchor=(0.48, 1.15),
         ncol=2,
-        fontsize=7.2,
-        columnspacing=0.90,
+        fontsize=10.0,
+        columnspacing=0.85,
         handletextpad=0.30,
         labelspacing=0.22,
     )

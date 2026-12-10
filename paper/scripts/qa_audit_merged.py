@@ -54,7 +54,7 @@ def main() -> None:
             raise FileNotFoundError(f"Missing figure PDF: {pdf_path}")
 
         proc = subprocess.run(
-            [sys.executable, str(PDF_AUDIT_SCRIPT), str(pdf_path), "--min-pt", "5.0", "--json"],
+            [sys.executable, str(PDF_AUDIT_SCRIPT), str(pdf_path), "--min-pt", "7.0", "--json"],
             capture_output=True,
             text=True,
             check=False,
@@ -63,7 +63,7 @@ def main() -> None:
         pdf_audit = json.loads(proc.stdout)
         min_pt = float(pdf_audit["minimum_found_pt"])
         below_cnt = int(pdf_audit["below_minimum_count"])
-        pdf_status = "PASS" if (proc.returncode == 0 and below_cnt == 0 and min_pt >= 5.0) else "FAIL"
+        pdf_status = "PASS" if (proc.returncode == 0 and below_cnt == 0 and min_pt >= 7.0) else "FAIL"
 
         if has_new_checks:
             align_data = json.loads((FIG_DIR / f"{name}.alignment.json").read_text())

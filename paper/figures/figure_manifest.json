@@ -6,97 +6,97 @@
       "figure_number": "Fig. 1",
       "name": "fig1_emulation_validation",
       "pdf": "figures/fig1_emulation_validation.pdf",
-      "pdf_sha256": "9720234ca9a14b3893145cf8ec071d56cbeee67a56cfa58b052fe92057db49df",
+      "pdf_sha256": "6a22f868b1f4874dbc08633824977536995835bbfed293b578161fc57a9491a5",
       "description": "A3 56-run posterior direct validation and 10D psx_8seed_ft 24-draw native closed-loop audit",
-      "min_font_pt": 5.04,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig1_emulation_validation.png",
-      "png_sha256": "0056ddd8800f6af2704d47240c13b82daa6e86cc609c12b7ebfbb8f8a0e64618"
+      "png_sha256": "5b431abd45daf65aa71657e4495ab34f10601634cea9b286ce8c99b506d7662e"
     },
     {
       "figure_number": "Fig. 2",
       "name": "fig2_lf",
       "pdf": "figures/fig2_lf.pdf",
-      "pdf_sha256": "1da61d3e4afb6642f3bf0287c361aa2478ee268b2688812d385be0fdeff97d33",
+      "pdf_sha256": "343e33f4cc50802c9c9aebd2c1b3423382ab903a909425c63f248a645561f9e7",
       "description": "Observed z=6-10 UV luminosity functions and benchmark BT fits (unified palette)",
-      "min_font_pt": 5.04,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig2_lf.png",
-      "png_sha256": "21675004c964628d5f5ba7df56b9a8eb541623fa9ceb86bd36e302b1162f97df"
+      "png_sha256": "b3f8ac49aabb1b0a2fdd96b7caea4afd8fa00d6ef73d6567555bf9858e625d8c"
     },
     {
       "figure_number": "Fig. 3",
       "name": "fig3_attribution",
       "pdf": "figures/fig3_attribution.pdf",
-      "pdf_sha256": "ddfb92b16670c62e6483d5b6a99089dfdbb0b68ca0152e437b54a000a65be0eb",
+      "pdf_sha256": "b6b382425bfa057a76d2391fa9cf037215290aee978ac7a9a8d4a94bcced3c55",
       "description": "10x10 (k_p, m_s) galaxy refitting vs fixed-galaxy attribution (unified palette)",
-      "min_font_pt": 5.04,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig3_attribution.png",
-      "png_sha256": "0d8c9c7d6e3e4c3887b8626959755637ac27a45e838af96e83a633c30a635729"
+      "png_sha256": "a0c575006cff49d0fae86bf961cef615a8ddb638694ef14b43a287f211e312bd"
     },
     {
       "figure_number": "Fig. 4",
       "name": "fig4_park_corner",
       "pdf": "figures/fig4_park_corner.pdf",
-      "pdf_sha256": "090780a0d02a82e2b2ece81b0ea6e459113ab27d338b5295a8f4b67a30bd3e77",
+      "pdf_sha256": "dd6edbc0b42042ed8cd25fce305f0f9f84ae5dfd928c207875f029e87fffe115",
       "description": "Park+19-style 6D corner (UV LF -> +tau+xHI -> +HERA-272 PS) with UV LF, xHI, and z=10 PS quartet",
-      "min_font_pt": 5.04,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig4_park_corner.png",
-      "png_sha256": "fce639699e254ea826b6d830ed591cbad06c9558dd9d5589154ff4d92f03b3c4"
+      "png_sha256": "19a5193f3aaa143686af066b6a0a2a05c094c8f1e8808538af48fa41d28e3883"
     },
     {
       "figure_number": "Fig. 5",
       "name": "fig5_atlas_5field_slices",
       "pdf": "figures/fig5_atlas_5field_slices.pdf",
-      "pdf_sha256": "dd2071ce85935da81ca8d5d479d5e62c6118463439dc60ee6761df6fd6629fec",
+      "pdf_sha256": "ae8e6470dece87e4651d3e991f9fe25b435804bd41fedcb76d9fb3e38913d1d0",
       "description": "21cmFAST-beta 5-field 256x256 2D spatial slices (Matched PL vs BT10 vs BT10_4 at z=14.35 & z=8.17)",
-      "min_font_pt": 5.04,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig5_atlas_5field_slices.png",
-      "png_sha256": "3063fccc25c70b12df42193abe9de4456a800fc855d16274013050ba7d2e427e"
+      "png_sha256": "0db810d423f3b5eb4c07e461f8f8e33268ee215ed228575c62d5572b46493cc3"
     },
     {
       "figure_number": "Fig. 6",
       "name": "fig6_atlas_and_ps",
       "pdf": "figures/fig6_atlas_and_ps.pdf",
-      "pdf_sha256": "b9146dd6bf786137e8ad84f016ce8490c7f28cf6a57dc7de7d160e40fc0dc3ee",
+      "pdf_sha256": "05e22af5eca51b5c8d22755b76788f28a81f0996336a50af87d0dd53a87bb993",
       "description": "55-run global evolution, orthogonal trough plane, and k=0.24 Mpc^-1 21-cm PS redshift evolution",
-      "min_font_pt": 5.11,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig6_atlas_and_ps.png",
-      "png_sha256": "639a72e62be13e0076d311360ab643e98beb1d2c093f89f516246a579dd9c3c3"
+      "png_sha256": "de026c2bf501f557372c8f088785aa37ec73e3649113c2d7ca151586fb631793"
     },
     {
       "figure_number": "Fig. 7",
       "name": "fig7_10d_kpms_and_pk",
       "pdf": "figures/fig7_10d_kpms_and_pk.pdf",
-      "pdf_sha256": "0ed704d40623d2fd59ac9e2f1eb6f577a607283653a45a8849cd5bf3a3c5bc67",
+      "pdf_sha256": "1069112e69b32541ecf9a06f879920454f6d2b39472dc1119a7578d9e5422d3a",
       "description": "Full 10D HERA-272 (k_p, m_s) dual-prior posteriors and reconstructed P_lin(k)/P_PL(k)",
-      "min_font_pt": 5.11,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig7_10d_kpms_and_pk.png",
-      "png_sha256": "abab47479b0f007c6defebf79aaeeacaafac90d0df3e560bbda8d70b3730e800"
+      "png_sha256": "d4222b736d28282edd1bbc0c3486d2e5a2c2e9c70fd25f5170778c89e39f3db6"
     },
     {
       "figure_number": "Fig. 8",
       "name": "fig8_supp_systematics",
       "pdf": "figures/fig8_supp_systematics.pdf",
-      "pdf_sha256": "e8a94e7650026ed78bb9bc5e36452c63d34f3bb8f25a059aff71c66b0e7b62ce",
+      "pdf_sha256": "f9b7ff188e1b9b568c0e968eeef900fdda4cab8e78676051f43e108cf4fef54f",
       "description": "103-box CHPC systematics, resolution/volume convergence, k_max UV cutoff, and deep blind-spot horizon",
-      "min_font_pt": 6.16,
+      "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig8_supp_systematics.png",
-      "png_sha256": "13b3cbef8bcc82a46cb1f6534ebaf701c01e5ce7af74a3a11a25dc50aed8ba05"
+      "png_sha256": "ec48750274acd4e2d3c1a3ab831aff38b3ae54095e1568f886e16aa0fef9a119"
     }
   ]
 }

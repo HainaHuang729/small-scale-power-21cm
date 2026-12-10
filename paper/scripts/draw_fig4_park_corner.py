@@ -78,12 +78,12 @@ def draw_fig4_park_corner() -> dict[str, str]:
     s_pl21 = _load_chain("hera272_pl_kp10_ms0p968_80k_chain.npz", [0, 1, 4, 5, 2, 3])
     s_bt10 = _load_chain("hera272_bt_kp10_ms2p5_80k_chain.npz", [0, 1, 4, 5, 2, 3])
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 154.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 174.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
         6, 6,
         figure=fig,
-        left=0.092, right=0.985, top=0.905, bottom=0.066,
-        wspace=0.075, hspace=0.075,
+        left=0.105, right=0.985, top=0.888, bottom=0.075,
+        wspace=0.085, hspace=0.085,
     )
 
     bottom_axes = []
@@ -112,7 +112,7 @@ def draw_fig4_park_corner() -> dict[str, str]:
                     ax.spines[sp_name].set_visible(False)
                 ax.spines["bottom"].set_linewidth(0.75)
                 ax.spines["bottom"].set_color(SPINE)
-                ax.tick_params(axis="x", direction="in", length=2.5, width=0.65, labelsize=6.5)
+                ax.tick_params(axis="x", direction="in", length=2.5, width=0.65, labelsize=7.5)
             else:
                 if i < 4 and j < 4:
                     xc, yc, d, lv = hpd_levels_2d(s_lf[:, j], s_lf[:, i], (lo_x, hi_x), (lo_y, hi_y), bins=34, sigma=1.1)
@@ -130,16 +130,16 @@ def draw_fig4_park_corner() -> dict[str, str]:
 
                 ax.plot(truth_x, truth_y, marker="*", ms=4.5, mfc=INK, mec="white", mew=0.35, ls="none", zorder=4.2)
                 ax.set(xlim=(lo_x, hi_x), ylim=(lo_y, hi_y), xticks=ticks_x, yticks=ticks_y)
-                format_box_axes(ax, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=6.5)
+                format_box_axes(ax, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=7.5)
 
             if i < 5:
                 ax.set_xticklabels([])
             else:
-                ax.set_xlabel(lbl_x, fontsize=7.5, labelpad=3)
+                ax.set_xlabel(lbl_x, fontsize=10.0, labelpad=3)
             if j > 0 or i == 0:
                 ax.set_yticklabels([])
             else:
-                ax.set_ylabel(lbl_y, fontsize=7.5, labelpad=3)
+                ax.set_ylabel(lbl_y, fontsize=10.0, labelpad=3)
 
     # Upper-right 2x2 Park+19 observable quartet: z=6 UV LF, z=10 UV LF, x_HI(z), z=10 HERA-272 21-cm PS
     idx_atlas = json.loads((ATLAS_DIR / "index.json").read_text())
@@ -151,8 +151,8 @@ def draw_fig4_park_corner() -> dict[str, str]:
     gs_in = gridspec.GridSpec(
         2, 2,
         figure=fig,
-        left=0.585, right=0.980, top=0.892, bottom=0.518,
-        wspace=0.38, hspace=0.40,
+        left=0.585, right=0.980, top=0.875, bottom=0.515,
+        wspace=0.40, hspace=0.44,
     )
 
     # Top row: z=6 and z=10 UV LFs (unified global palette: PL=Navy, BT10=Teal, BT3=Amber)
@@ -180,14 +180,14 @@ def draw_fig4_park_corner() -> dict[str, str]:
                 pt["muv"], yval, yerr=[[s_lo], [s_hi]],
                 fmt="o", ms=2.4, mfc="white", mec=INK, mew=0.6, ecolor=INK, elinewidth=0.6, capsize=1.0, zorder=4.0,
             )
-        ax_lf.text(0.06, 0.90, f"UV LF ($z={z_str}$)", transform=ax_lf.transAxes, fontsize=7.2, color=INK, ha="left", va="top")
+        ax_lf.text(0.06, 0.90, f"UV LF ($z={z_str}$)", transform=ax_lf.transAxes, fontsize=8.4, color=INK, ha="left", va="top")
         ax_lf.set(xlim=(-20.5, -13.0), ylim=(-4.6, -0.3), xticks=[-20, -17, -14], yticks=[-4, -2])
-        ax_lf.set_xlabel(r"$M_{\mathrm{UV}}$", fontsize=7.2, labelpad=1.5)
+        ax_lf.set_xlabel(r"$M_{\mathrm{UV}}$", fontsize=10.0, labelpad=1.5)
         if col_i == 0:
-            ax_lf.set_ylabel(r"$\log_{10}\phi$", fontsize=7.2, labelpad=2.0)
+            ax_lf.set_ylabel(r"$\log_{10}\phi$", fontsize=10.0, labelpad=2.0)
         ax_lf.xaxis.grid(True, color=GRID_FAINT, lw=0.45)
         ax_lf.yaxis.grid(True, color=GRID_FAINT, lw=0.45)
-        format_box_axes(ax_lf, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=6.2)
+        format_box_axes(ax_lf, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=7.4)
 
     # Bottom-left: Neutral fraction x_HI(z) + McGreer dark-pixel bound
     ax_xhi = fig.add_subplot(gs_in[1, 0])
@@ -197,13 +197,13 @@ def draw_fig4_park_corner() -> dict[str, str]:
         ax_xhi.plot(zi, xhi, color=col, ls=ls, lw=lw, zorder=3.0)
     # McGreer+15 dark-pixel upper limit at z=5.9, x_HI < 0.06 + 0.05
     ax_xhi.plot(5.9, 0.06, marker="v", ms=4.5, mfc=INK, mec=INK, ls="none", zorder=4.5)
-    ax_xhi.text(0.95, 0.10, r"Neutral $x_{\mathrm{HI}}(z)$", transform=ax_xhi.transAxes, fontsize=7.2, color=INK, ha="right", va="bottom")
+    ax_xhi.text(0.95, 0.10, r"Neutral $x_{\mathrm{HI}}(z)$", transform=ax_xhi.transAxes, fontsize=10.0, color=INK, ha="right", va="bottom")
     ax_xhi.set(xlim=(5.2, 15.5), ylim=(-0.05, 1.08), xticks=[6, 10, 14], yticks=[0.0, 0.5, 1.0])
-    ax_xhi.set_xlabel(r"Redshift $z$", fontsize=7.2, labelpad=1.5)
-    ax_xhi.set_ylabel(r"$x_{\mathrm{HI}}$", fontsize=7.2, labelpad=2.0)
+    ax_xhi.set_xlabel(r"Redshift $z$", fontsize=8.6, labelpad=1.5)
+    ax_xhi.set_ylabel(r"$x_{\mathrm{HI}}$", fontsize=10.0, labelpad=2.0)
     ax_xhi.xaxis.grid(True, color=GRID_FAINT, lw=0.45)
     ax_xhi.yaxis.grid(True, color=GRID_FAINT, lw=0.45)
-    format_box_axes(ax_xhi, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=6.2)
+    format_box_axes(ax_xhi, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=7.4)
 
     # Bottom-right: Aligned z=10 HERA-272 21-cm PS
     ps = json.loads(PS_JSON.read_text())
@@ -225,17 +225,17 @@ def draw_fig4_park_corner() -> dict[str, str]:
     ax_ps.errorbar(kk[st], yp[st], yerr=err[st], fmt="none", ecolor=NAVY, elinewidth=0.75, capsize=1.4, alpha=0.85, zorder=3.2)
     ax_ps.plot(kk, yb10, color=BT10_COL, lw=1.25, ls="-", zorder=3.5)
     ax_ps.plot(kk, yb3, color=AMBER, lw=1.15, ls="-.", zorder=3.6)
-    ax_ps.text(0.95, 0.08, r"21-cm PS ($z=10$)", transform=ax_ps.transAxes, fontsize=7.2, color=INK, ha="right", va="bottom")
+    ax_ps.text(0.95, 0.08, r"21-cm PS ($z=10$)", transform=ax_ps.transAxes, fontsize=8.4, color=INK, ha="right", va="bottom")
     ax_ps.set_xscale("log")
     ax_ps.set_yscale("log")
     ax_ps.set(xlim=(0.11, 1.05), ylim=(0.9, 28.0), xticks=[0.2, 0.5, 1.0], yticks=[1, 3, 10])
     ax_ps.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:g}"))
     ax_ps.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:g}"))
-    ax_ps.set_xlabel(r"$k\ (\mathrm{Mpc}^{-1})$", fontsize=7.2, labelpad=1.5)
-    ax_ps.set_ylabel(r"$\Delta^2_{21}\ (\mathrm{mK}^2)$", fontsize=7.2, labelpad=2.0)
+    ax_ps.set_xlabel(r"$k\ (\mathrm{Mpc}^{-1})$", fontsize=10.0, labelpad=1.5)
+    ax_ps.set_ylabel(r"$\Delta^2_{21}\ (\mathrm{mK}^2)$", fontsize=10.0, labelpad=2.0)
     ax_ps.xaxis.grid(True, color=GRID_FAINT, lw=0.45)
     ax_ps.yaxis.grid(True, color=GRID_FAINT, lw=0.45)
-    format_box_axes(ax_ps, top_ticks=True, right_ticks=True, minor_x=True, minor_y=True, tick_size=6.2)
+    format_box_axes(ax_ps, top_ticks=True, right_ticks=True, minor_x=True, minor_y=True, tick_size=7.4)
 
     handles = [
         Line2D([], [], color=SLATE, ls="--", lw=1.1, label="UV LF only"),
@@ -250,8 +250,8 @@ def draw_fig4_park_corner() -> dict[str, str]:
         loc="upper center",
         bbox_to_anchor=(0.52, 0.992),
         ncol=3,
-        fontsize=7.3,
-        columnspacing=1.05,
+        fontsize=10.0,
+        columnspacing=0.95,
         handletextpad=0.35,
         labelspacing=0.25,
     )

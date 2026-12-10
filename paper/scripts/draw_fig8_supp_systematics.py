@@ -35,12 +35,12 @@ def main() -> None:
     apply_prd_style()
     d = json.loads(REPORT_JSON.read_text())
 
-    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 122.0 * MM_TO_IN))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 132.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
         2, 2,
         figure=fig,
-        left=0.078, right=0.985, top=0.918, bottom=0.105,
-        wspace=0.25, hspace=0.42,
+        left=0.088, right=0.985, top=0.922, bottom=0.098,
+        wspace=0.25, hspace=0.44,
     )
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -74,12 +74,12 @@ def main() -> None:
     ax_a.axhline(0.25, color=INNER_SPINE, ls="--", lw=0.80, zorder=1.5)
     ax_a.set_xticks(xa)
     ax_a.set_xticklabels([f"{z:g}" for z in zs])
-    ax_a.set_ylim(0.0, 0.29)
+    ax_a.set_ylim(0.0, 0.31)
     ax_a.set_xlabel("Lightcone chunk redshift z", labelpad=2.5)
     ax_a.set_ylabel(r"Per-bin $L_2\ p_{90}$ ($|\Delta P|/\sigma_{\mathrm{HERA}}$)", labelpad=2.5)
     panel_header(ax_a, "(a)", "BT closed-loop replays (48 boxes)")
-    format_box_axes(ax_a, top_ticks=True, right_ticks=True, tick_size=7.4)
-    ax_a.legend(loc="upper right", fontsize=7.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
+    format_box_axes(ax_a, top_ticks=True, right_ticks=True, tick_size=8.2)
+    ax_a.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
 
     # Panel (b): Suite B Resolution & Volume Convergence
     sb = d["suite_b_res_vol"]
@@ -108,16 +108,16 @@ def main() -> None:
     bars10 = ax_b.bar(xb - wb / 2, snr_bt10_b, width=wb, color=BT10_COL, alpha=0.88, zorder=2.5, label="BT10 vs matched PL")
     bars3 = ax_b.bar(xb + wb / 2, snr_bt3_b, width=wb, color=AMBER, alpha=0.84, zorder=2.5, label="BT3 vs matched PL")
     for bar in list(bars10) + list(bars3):
-        ax_b.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.65, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=6.8, color=INK)
+        ax_b.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.65, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.6, color=INK)
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(grids)
     ax_b.set_yticks([0, 10, 20, 30, 40])
-    ax_b.set_ylim(0.0, 41.5)
+    ax_b.set_ylim(0.0, 42.5)
     ax_b.set_xlabel("Grid DIM/HII_DIM (box size / cMpc)", labelpad=2.5)
     ax_b.set_ylabel("Matched HERA-272 SNR vs PL", labelpad=2.5)
-    panel_header(ax_b, "(b)", "Resolution & volume convergence (18 boxes)")
-    format_box_axes(ax_b, top_ticks=True, right_ticks=True, tick_size=7.4)
-    ax_b.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
+    panel_header(ax_b, "(b)", "Resolution & volume (18 boxes)", title_size=9.4)
+    format_box_axes(ax_b, top_ticks=True, right_ticks=True, tick_size=8.2)
+    ax_b.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
 
     # Panel (c): Suite C High-k UV Cutoff Sensitivity
     sc = d["suite_c_kmax"]["results"]
@@ -130,8 +130,8 @@ def main() -> None:
     ax_c.plot(xc, ret10, "o-", lw=1.45, ms=4.5, color=BT10_COL, zorder=3.0, label="BT10 (10, 2.5)")
     ax_c.plot(xc, ret3, "s--", lw=1.45, ms=4.3, color=AMBER, zorder=3.1, label="BT3 (3, 2.0)")
     for i, (r1, r3) in enumerate(zip(ret10, ret3)):
-        ax_c.annotate(f"{r1:.1f}%", (xc[i], r1), textcoords="offset points", xytext=(0, -11), ha="center", fontsize=6.8, color=BT10_COL)
-        ax_c.annotate(f"{r3:.1f}%", (xc[i], r3), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=6.8, color=AMBER)
+        ax_c.annotate(f"{r1:.1f}%", (xc[i], r1), textcoords="offset points", xytext=(0, -12), ha="center", fontsize=7.6, color=BT10_COL)
+        ax_c.annotate(f"{r3:.1f}%", (xc[i], r3), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=7.6, color=AMBER)
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels(["20 h/Mpc", "30 h/Mpc", "50 h/Mpc", "inf (uncapped)"])
     ax_c.set_ylim(85.0, 105.0)
@@ -139,8 +139,8 @@ def main() -> None:
     ax_c.set_xlabel(r"Blue-tilt saturation cutoff $k_{\max}$", labelpad=2.5)
     ax_c.set_ylabel(r"HERA-272 SNR retention vs $\infty$ (%)", labelpad=2.5)
     panel_header(ax_c, "(c)", r"High-$k$ cutoff sensitivity (16 boxes)")
-    format_box_axes(ax_c, top_ticks=True, right_ticks=True, tick_size=7.4)
-    ax_c.legend(loc="lower right", fontsize=7.2, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.6, labelspacing=0.25)
+    format_box_axes(ax_c, top_ticks=True, right_ticks=True, tick_size=8.2)
+    ax_c.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.6, labelspacing=0.25)
 
     # Panel (d): Suite D Deep Blind-Spot SNR Horizon
     dh = d["suite_d_horizon_and_variance"]["deep_horizon"]
@@ -152,22 +152,22 @@ def main() -> None:
     wd = 0.35
     ax_d.grid(True, axis="y", color=GRID_FAINT, lw=0.55, zorder=0)
     b272 = ax_d.bar(xd - wd / 2, snrs_272, width=wd, color=NAVY, alpha=0.88, zorder=2.5, label="HERA-272 total SNR vs PL")
-    bz10 = ax_d.bar(xd + wd / 2, snrs_z10, width=wd, color=TEAL_SLATE, alpha=0.86, zorder=2.5, label="Single z=10 bin SNR vs PL")
+    bz10 = ax_d.bar(xd + wd / 2, snrs_z10, width=wd, color=TEAL_SLATE, alpha=0.86, zorder=2.5, label="Full z=10 slice SNR vs PL")
     for bar in list(b272) + list(bz10):
         val = bar.get_height()
-        kw = {"ha": "center", "va": "bottom", "fontsize": 6.8, "color": INK, "zorder": 4.0}
+        kw = {"ha": "center", "va": "bottom", "fontsize": 7.6, "color": INK, "zorder": 4.0}
         if 3.0 <= val <= 4.3:
             kw["bbox"] = {"boxstyle": "square,pad=0.06", "facecolor": "white", "edgecolor": "none", "alpha": 0.92}
         ax_d.text(bar.get_x() + bar.get_width() / 2, val + 0.55, f"{val:.1f}", **kw)
     ax_d.axhline(5.0, color=SLATE, ls="--", lw=0.85, zorder=2.0, label="5σ threshold")
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels(h_labels)
-    ax_d.set_ylim(0.0, 28.0)
+    ax_d.set_ylim(0.0, 29.0)
     ax_d.set_xlabel(r"Deep blind-spot model $(k_p\,/\,h\,\mathrm{Mpc}^{-1},\,m_s)$", labelpad=2.5)
     ax_d.set_ylabel("HERA-272 SNR vs PL (2-IC native)", labelpad=2.5)
     panel_header(ax_d, "(d)", "Deep blind-spot horizon (20 boxes)")
-    format_box_axes(ax_d, top_ticks=True, right_ticks=True, tick_size=7.4)
-    ax_d.legend(loc="upper right", fontsize=7.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
+    format_box_axes(ax_d, top_ticks=True, right_ticks=True, tick_size=8.2)
+    ax_d.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
 
     res = export_prd_figure(fig, OUT_DIR, "fig8_supp_systematics")
     print("EXPORT_FIG8_OK", res)
