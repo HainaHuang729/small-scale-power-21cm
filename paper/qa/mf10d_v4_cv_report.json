@@ -1,0 +1,22 @@
+{
+  "elapsed_seconds": 255.21,
+  "cfg_name": "v4_mask_l2sp5_plinv",
+  "lr": 0.00025,
+  "lam_rep": 0.15,
+  "lam_l2sp": 5.0,
+  "w_anc": 0.5,
+  "w_z59": 2.0,
+  "beta": 0.5,
+  "epochs": 220,
+  "pl_invariance_aug": {
+    "dynamic_epoch_pl_anc": true,
+    "w_pl_inv": 0.15,
+    "edge_frac": 0.3
+  },
+  "oof_all_l2_p90": 0.6979,
+  "oof_viab_l2_p90": 0.82,
+  "oof_viab_phys_l2_p90": 0.6883,
+  "mean_val_loss": 0.1741,
+  "gamma_ft_oof": 1.3386,
+  "oof_bin_floor_median": 1.6634
+}

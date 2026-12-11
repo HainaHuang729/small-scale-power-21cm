@@ -46,7 +46,7 @@ QA_DIR = BASE / "output/merged_ab_prd_manuscript/qa"
 ARCHIVE_DIR = BASE / "output/ps_models_and_chains_20261126"
 JOINT_VAL_JSON = BASE / "output/park_figure_examples/joint_sampling_validation.json"
 A3_JSON = BASE / "output/park_figure_examples/review_blockers_20261121/a3_summary.json"
-BLIND_V3_JSON = ARCHIVE_DIR / "reports/blind_test_240_v3_report.json"
+BLIND_V3_JSON = QA_DIR / "blind_test_240_v4_report.json"
 PHYSICS_JSON = QA_DIR / "mf10d_physics_summary.json"
 
 PL_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_pl_v3_norm.npz"
@@ -67,7 +67,7 @@ def draw_fig8_validation_summary() -> dict[str, str]:
     a3 = json.loads(A3_JSON.read_text())
     b3 = json.loads(BLIND_V3_JSON.read_text())
     sv2 = b3["strata_metrics_v2"]
-    sv3 = b3["strata_metrics_v3"]
+    sv3 = b3["strata_metrics_v4"]
 
     fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 94.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
@@ -142,7 +142,7 @@ def draw_fig8_validation_summary() -> dict[str, str]:
         (r"Blind: PL 10D (24$\times$2)", float(sv2["post_pl_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_24"]["hera272_L2"]["ic_floor_p90"])),
         (r"Blind: BT10 (24$\times$2)", float(sv2["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt10_24"]["hera272_L2"]["ic_floor_p90"])),
         (r"Blind: BT3 (24$\times$2)", float(sv2["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["L2_p90"]), float(sv3["post_bt3_24"]["hera272_L2"]["ic_floor_p90"])),
-        (r"Closed: PL v3 (12$\times$2)", float(sv2["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["ic_floor_p90"])),
+        (r"Closed: PL (12$\times$2)", float(sv2["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["L2_p90"]), float(sv3["post_pl_v3_12"]["hera272_L2"]["ic_floor_p90"])),
         ("All 132 (2-IC)", None, float(sv3["all_132_2ic"]["hera272_L2"]["L2_p90"]), float(sv3["all_132_2ic"]["hera272_L2"]["ic_floor_p90"])),
     ]
     y_b = np.arange(len(rows_b), dtype=float)
@@ -178,7 +178,7 @@ def draw_fig8_validation_summary() -> dict[str, str]:
     ax_b.legend(
         handles=[
             Line2D([], [], ls="none", marker="o", ms=4.3, mfc="white", mec=AMBER, mew=1.1, label="v2 surrogate"),
-            Line2D([], [], ls="none", marker="D", ms=4.2, mfc=NAVY, mec="white", mew=0.5, label="v3 surrogate"),
+            Line2D([], [], ls="none", marker="D", ms=4.2, mfc=NAVY, mec="white", mew=0.5, label="v4 surrogate"),
             Line2D([], [], ls="none", marker="o", ms=4.0, mfc="white", mec=INK, mew=1.0, label="2-IC floor"),
         ],
         loc="lower center",
@@ -232,7 +232,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
 
         # Native chain = log-uniform k_p prior
         xc, yc, dens, lvls = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.80
+            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.20
         )
         kp_grid = 10.0 ** xc
         top_lvl = float(np.max(dens)) * 1.05 + 1e-12
@@ -242,7 +242,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
 
         # Reweighted w = k_p => uniform k_p prior (68% outline)
         xc_u, yc_u, dens_u, lvls_u = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.80, weights=kp
+            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.20, weights=kp
         )
         ax_a.contour(10.0 ** xc_u, yc_u, dens_u, levels=[lvls_u[1]], colors=[col], linewidths=1.10, linestyles=[":"], zorder=3.2)
         if truth_kp is not None:

@@ -71,7 +71,8 @@ def main() -> None:
 
     # Clean in-panel labels (plaintext >= 8pt or >= 10pt with math sub/superscripts)
     ax.text(1.42, 3.52, "UV LF\nexcluded", color=CRIMSON_DARK, fontsize=8.2, fontweight="bold", ha="left", va="center", zorder=4.5)
-    ax.text(3.35, 2.26, "+HERA-272\nexcluded", color=STEEL_DARK, fontsize=8.0, fontweight="bold", ha="center", va="center", zorder=4.5)
+    ax.text(6.65, 3.62, "+HERA-272\nexcluded", color=STEEL_DARK, fontsize=7.6, fontweight="bold", ha="center", va="center", zorder=4.5,
+            bbox={"boxstyle": "round,pad=0.14", "fc": "white", "ec": "none", "alpha": 0.78})
     ax.text(18.0, 1.50, "Viable\n%d/100" % n_he, color=INK, fontsize=8.2, ha="center", va="center", zorder=4.5,
             bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": SPINE, "lw": 0.55, "alpha": 0.92})
     ax.text(28.0, 1.03, r"$m_s = 0.968$", color=SLATE, fontsize=10.0, ha="right", va="bottom", zorder=4.2)

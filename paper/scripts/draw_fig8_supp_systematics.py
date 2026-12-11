@@ -26,7 +26,7 @@ from style_prd import (
 
 BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
 OUT_DIR = BASE / "output/merged_ab_prd_manuscript/figures"
-REPORT_JSON = BASE / "output/ps_models_and_chains_20261126/reports/chpc_supp_20261209_report.json"
+REPORT_JSON = BASE / "output/merged_ab_prd_manuscript/qa/chpc_supp_20261209_v4_report.json"
 
 BT10_COL = "#1b7f6e"
 
@@ -61,11 +61,11 @@ def main() -> None:
     ax_a.grid(True, axis="y", color=GRID_FAINT, lw=0.55, zorder=0)
     ax_a.bar(
         xa - wa / 2, y10, width=wa, color=BT10_COL, alpha=0.88, zorder=2.5,
-        label=f"BT10_v3 (L2 p90={s_bt10['L2_p90']:.3f}, |ΔlnL|={ll_bt10['abs_dlnL21_samevar_p50']:.2f})",
+        label=f"BT10 (v4, L2 p90={s_bt10['L2_p90']:.3f}, |ΔlnL|={ll_bt10['abs_dlnL21_samevar_p50']:.2f})",
     )
     ax_a.bar(
         xa + wa / 2, y3, width=wa, color=AMBER, alpha=0.84, zorder=2.5,
-        label=f"BT3_v3 (L2 p90={s_bt3['L2_p90']:.3f}, |ΔlnL|={ll_bt3['abs_dlnL21_samevar_p50']:.2f})",
+        label=f"BT3 (v4, L2 p90={s_bt3['L2_p90']:.3f}, |ΔlnL|={ll_bt3['abs_dlnL21_samevar_p50']:.2f})",
     )
     ax_a.axhline(
         s_bt10["ic_floor_p90"], color=SLATE, ls=":", lw=0.95, zorder=2.0,

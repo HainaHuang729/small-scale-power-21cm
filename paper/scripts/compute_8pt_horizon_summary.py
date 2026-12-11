@@ -33,7 +33,7 @@ def _augment_rt_odds(block: dict) -> None:
 
 def main() -> None:
     v3_rep = json.loads((QA_DIR / "prd_review_v3_norm_report.json").read_text())
-    chpc_rep = json.loads((QA_DIR / "chpc_supp_20261209_report.json").read_text())
+    chpc_rep = json.loads((QA_DIR / "chpc_supp_20261209_v4_report.json").read_text())
     deep_d = chpc_rep.get("suite_d_horizon_and_variance", {}).get("deep_horizon", {})
 
     out: dict[str, dict] = {}
