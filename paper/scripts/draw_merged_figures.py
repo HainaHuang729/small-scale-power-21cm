@@ -232,7 +232,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
 
         # Native chain = log-uniform k_p prior
         xc, yc, dens, lvls = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=40, sigma=1.15
+            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.80
         )
         kp_grid = 10.0 ** xc
         top_lvl = float(np.max(dens)) * 1.05 + 1e-12
@@ -242,7 +242,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
 
         # Reweighted w = k_p => uniform k_p prior (68% outline)
         xc_u, yc_u, dens_u, lvls_u = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=40, sigma=1.20, weights=kp
+            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.80, weights=kp
         )
         ax_a.contour(10.0 ** xc_u, yc_u, dens_u, levels=[lvls_u[1]], colors=[col], linewidths=1.10, linestyles=[":"], zorder=3.2)
         if truth_kp is not None:
