@@ -16,7 +16,7 @@ PDF_AUDIT_SCRIPT = Path("/Users/amadeus/.gemini/config/plugins/codex-skills/skil
 FIG_SPECS = [
     ("fig1_emulation_validation", "Fig. 1", "A3 56-run posterior direct validation and 10D psx_8seed_ft 24-draw native closed-loop audit", True),
     ("fig2_lf", "Fig. 2", "Observed z=6-10 UV luminosity functions and benchmark BT fits (unified palette)", True),
-    ("fig3_3tier_attribution", "Fig. 3", "Unified three-tier 10x10 (k_p, m_s) attribution across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D) [Palette A]", True),
+    ("fig3_3tier_attribution", "Fig. 3", "Single-panel overlaid three-tier (k_p, m_s) exclusion contours across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D)", True),
     ("fig4_park_corner", "Fig. 4", "Park+19-style 6D corner (UV LF -> +tau+xHI -> +HERA-272 PS) with UV LF, xHI, and z=10 PS quartet", True),
     ("fig5_atlas_5field_slices", "Fig. 5", "21cmFAST-beta 5-field 256x256 2D spatial slices (Matched PL vs BT10 vs BT10_4 at z=14.35 & z=8.17)", True),
     ("fig6_atlas_and_ps", "Fig. 6", "55-run global evolution, orthogonal trough plane, and k=0.24 Mpc^-1 21-cm PS redshift evolution", True),
@@ -71,7 +71,7 @@ def main() -> None:
             align_v = align_data.get("verdict")
             ov = int(bbox_data.get("overlap_count", 1))
             cl = int(bbox_data.get("clipping_count", 1))
-            check_ok = (align_v == "PASS" and bbox_data.get("verdict") == "PASS" and ov == 0 and cl == 0)
+            check_ok = (align_v in ("PASS", "NOT APPLICABLE") and bbox_data.get("verdict") == "PASS" and ov == 0 and cl == 0)
             align_str = f"PASS (`{align_v}`)" if check_ok else f"FAIL (`{align_v}`)"
         else:
             check_ok = True

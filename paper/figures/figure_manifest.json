@@ -30,13 +30,13 @@
       "figure_number": "Fig. 3",
       "name": "fig3_3tier_attribution",
       "pdf": "figures/fig3_3tier_attribution.pdf",
-      "pdf_sha256": "b169312db4744f94b74ee032b7e8a8c9d761b6ce7e522e9f102a2fbd70c5c6f5",
-      "description": "Unified three-tier 10x10 (k_p, m_s) attribution across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D) [Palette A]",
+      "pdf_sha256": "3c61e9824d2e473faa0cd1d3a0a2f319f8551c9f2317f42628eba4357635b9f0",
+      "description": "Single-panel overlaid three-tier (k_p, m_s) exclusion contours across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D)",
       "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
       "png": "figures/fig3_3tier_attribution.png",
-      "png_sha256": "984cff2fd43b419c35a58d8ca3287d9a686c18a66215cad5f974e4eb1ca7ff29"
+      "png_sha256": "f4b98e5154559c121e8fb7bf435ae19a68859f8bbcdb78035b3e525a934cf3a5"
     },
     {
       "figure_number": "Fig. 4",

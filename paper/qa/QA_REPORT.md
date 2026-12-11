@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|
 | Fig. 1 | `fig1_emulation_validation.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
 | Fig. 2 | `fig2_lf.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 3 | `fig3_3tier_attribution.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
+| Fig. 3 | `fig3_3tier_attribution.pdf` | PASS (`NOT APPLICABLE`) | 0 | 0 | 7.00 | PASS | **PASS** |
 | Fig. 4 | `fig4_park_corner.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
 | Fig. 5 | `fig5_atlas_5field_slices.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
 | Fig. 6 | `fig6_atlas_and_ps.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
