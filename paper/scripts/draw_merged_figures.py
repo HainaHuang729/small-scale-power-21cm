@@ -214,7 +214,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     ax_b = fig.add_subplot(gs[0, 1])
 
     model_specs = [
-        ("pl_10d", PL_10D_CHAIN, "PL (10, 0.968)", NAVY, BAND_68, BAND_95, 10.0, 0.968),
+        ("pl_10d", PL_10D_CHAIN, r"PL ($m_s = 0.968$)", NAVY, BAND_68, BAND_95, None, 0.968),
         ("bt10_10d", BT10_10D_CHAIN, "BT10 (10, 2.5)", BT10_COL, TEAL_FILL_68, TEAL_FILL_95, 10.0, 2.5),
         ("bt3_10d", BT3_10D_CHAIN, "BT3 (3, 2.0)", AMBER, AMBER_FILL_68, AMBER_FILL_95, 3.0, 2.0),
     ]
@@ -245,9 +245,10 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
             lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=40, sigma=1.20, weights=kp
         )
         ax_a.contour(10.0 ** xc_u, yc_u, dens_u, levels=[lvls_u[1]], colors=[col], linewidths=1.10, linestyles=[":"], zorder=3.2)
-        ax_a.plot(truth_kp, truth_ms, marker="*", ms=7.2, mfc=col, mec="white", mew=0.45, ls="none", zorder=4.8)
+        if truth_kp is not None:
+            ax_a.plot(truth_kp, truth_ms, marker="*", ms=7.2, mfc=col, mec="white", mew=0.45, ls="none", zorder=4.8)
 
-    ax_a.axhline(0.968, color=SLATE, ls="--", lw=0.85, alpha=0.85, zorder=1.3)
+    ax_a.axhline(0.968, color=NAVY, ls="--", lw=1.0, alpha=0.85, zorder=2.8)
     ax_a.set_xscale("log")
     ax_a.set(
         xlim=(1.0, 30.0),
@@ -274,8 +275,11 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
         q16 = np.asarray(pc["q16"], dtype=float)
         q50 = np.asarray(pc["q50"], dtype=float)
         q84 = np.asarray(pc["q84"], dtype=float)
-        truth_amp = float(NORM_CALC.log10_amp_ratio(np.array([truth_kp]), np.array([truth_ms]))[0])
-        truth_curve = truth_amp + (truth_ms - 0.968) * np.log10(np.maximum(kk / truth_kp, 1.0))
+        if truth_kp is not None:
+            truth_amp = float(NORM_CALC.log10_amp_ratio(np.array([truth_kp]), np.array([truth_ms]))[0])
+            truth_curve = truth_amp + (truth_ms - 0.968) * np.log10(np.maximum(kk / truth_kp, 1.0))
+        else:
+            truth_curve = np.zeros_like(kk)
 
         ax_b.fill_between(kk, q16, q84, color=fill68, alpha=0.42, lw=0, zorder=2.0)
         ax_b.plot(kk, q50, color=col, lw=1.40, ls="-", zorder=3.0)
@@ -299,7 +303,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
 
     handles = [
-        Line2D([], [], ls="-", lw=1.4, marker="*", ms=5.8, color=NAVY, label="PL (10, 0.968)"),
+        Line2D([], [], ls="-", lw=1.4, color=NAVY, label=r"PL ($m_s = 0.968$)"),
         Line2D([], [], ls="-", lw=1.4, marker="*", ms=5.8, color=BT10_COL, label="BT10 (10, 2.5)"),
         Line2D([], [], ls="-", lw=1.4, marker="*", ms=5.8, color=AMBER, label="BT3 (3, 2.0)"),
         Line2D([], [], ls="-", lw=1.3, color=INK, label=r"Log-u. $k_p$ (68% / med)"),

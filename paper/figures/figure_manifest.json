@@ -28,15 +28,15 @@
     },
     {
       "figure_number": "Fig. 3",
-      "name": "fig3_3tier_attribution",
-      "pdf": "figures/fig3_3tier_attribution.pdf",
-      "pdf_sha256": "3c61e9824d2e473faa0cd1d3a0a2f319f8551c9f2317f42628eba4357635b9f0",
-      "description": "Single-panel overlaid three-tier (k_p, m_s) exclusion contours across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D)",
+      "name": "fig3_attribution",
+      "pdf": "figures/fig3_attribution.pdf",
+      "pdf_sha256": "b6b382425bfa057a76d2391fa9cf037215290aee978ac7a9a8d4a94bcced3c55",
+      "description": "10x10 (k_p, m_s) galaxy refitting vs fixed-galaxy attribution (unified palette)",
       "min_font_pt": 7.0,
       "pdf_audit_status": "PASS",
       "qa_pass": true,
-      "png": "figures/fig3_3tier_attribution.png",
-      "png_sha256": "f4b98e5154559c121e8fb7bf435ae19a68859f8bbcdb78035b3e525a934cf3a5"
+      "png": "figures/fig3_attribution.png",
+      "png_sha256": "a0c575006cff49d0fae86bf961cef615a8ddb638694ef14b43a287f211e312bd"
     },
     {
       "figure_number": "Fig. 4",
@@ -97,6 +97,30 @@
       "qa_pass": true,
       "png": "figures/fig8_supp_systematics.png",
       "png_sha256": "ec48750274acd4e2d3c1a3ab831aff38b3ae54095e1568f886e16aa0fef9a119"
+    },
+    {
+      "figure_number": "Fig. 9",
+      "name": "fig9_10d_horizon_8pt",
+      "pdf": "figures/fig9_10d_horizon_8pt.pdf",
+      "pdf_sha256": "792888653a4ceb3636002473eb6e4e5e6026caf1f24485d36d02fef3ccb5ad4e",
+      "description": "Full 10D marginalized detection horizon across 8 benchmarks and k=30 h Mpc^-1 power reconstruction",
+      "min_font_pt": 7.0,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig9_10d_horizon_8pt.png",
+      "png_sha256": "46fb09fcf3227aade179b7720356306db1ef8b7d7d4cb5c18812e0751519d670"
+    },
+    {
+      "figure_number": "Fig. 10",
+      "name": "fig10_3tier_attribution_10x10",
+      "pdf": "figures/fig10_3tier_attribution_10x10.pdf",
+      "pdf_sha256": "d8437b6b8273946d470159f36f173be152d95aa7b2fb55750b111f3d2de0d1d6",
+      "description": "Three-tier 10x10 (k_p, m_s) attribution grids across UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D)",
+      "min_font_pt": 7.0,
+      "pdf_audit_status": "PASS",
+      "qa_pass": true,
+      "png": "figures/fig10_3tier_attribution_10x10.png",
+      "png_sha256": "d764a20ba667993408299a59a584a6fe4866c1eab2bed2a6dbf1ae65f44bd1ae"
     }
   ]
 }
