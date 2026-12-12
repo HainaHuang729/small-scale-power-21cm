@@ -100,7 +100,7 @@ def replay():
         },
         source_sha256={
             name: sha(PAPER / "scripts" / name)
-            for name in ("replay.py", "forecast.py", "fast_uvlf_10d.py", "pl_limit.py")
+            for name in ("replay.py", "forecast.py", "fast_uvlf_10d.py", "pl_limit.py", "chunk_pair.py")
         },
         chains=archived["chain_sha256"],
         slice=archived["slice"],

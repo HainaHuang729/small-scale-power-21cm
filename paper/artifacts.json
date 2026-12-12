@@ -28,7 +28,8 @@
     "phase_pairs.npz": "3cf8a1d68b2ee1b4429a8e011cfc10f27c39e8797591b337d0309b484d46c783",
     "phase_plan.json": "ac2eebbf4b690b1b8996a65ebf96d54ed696fc6f1517fe0e0e4b66ac64fb3f04",
     "phase_sources.json": "ebaf139a3f4e9a8d2ebeb3200effe7948cf7b06005c0897808eaf2582efd5d47",
-    "noise_trials.npz": "79e172ab8c97a853b2609e6303a48f6c5e34a4d8c4fbcd9f31bacc64493f12a0"
+    "noise_trials.npz": "79e172ab8c97a853b2609e6303a48f6c5e34a4d8c4fbcd9f31bacc64493f12a0",
+    "chunk_controls.npz": "ad1750b22f2977cfee690be5a9e99a629f19ca543cceb53174e0e5299b6f0127"
   },
   "repository": {
     "validation/joint_sampling_validation.json": "dee69c5fa7e102a6cdc641504422878641229de9be09c877509d4be99fa40be8",
@@ -56,7 +57,7 @@
     "paper/scripts/draw_fig8_supp_systematics.py": "015a7455dd3e198de63c44fad1ae895c7caa2765cea2237ed4af052b6d842802",
     "paper/scripts/draw_merged_figures.py": "dae64b07efc48f7f356c6242a4e5cc270218e961a18536601aa2ba2f8cb69904",
     "paper/scripts/fast_uvlf_10d.py": "152e5063cef4661060d8df6cd20158b624e928985caeb7929e902e3be793acef",
-    "paper/scripts/forecast.py": "0da9ce651019f3023595382ac747d06057635270d9f96f8a4d5bea137937bc00",
+    "paper/scripts/forecast.py": "19e5e96a5e3b9bd73c9dd4975c36d364e72b748a782820c11adf5f5ed5fe8d72",
     "paper/scripts/freeze_model.py": "4e5e55bf1c3736b5a5587f239d094d78d6bb1056a1145325989e956aa58d3351",
     "paper/scripts/freeze_plots.py": "167733543e3cdcd00aae9287e52106433647371404786a94eae13241a2fb000e",
     "paper/scripts/freeze_replays.py": "04dbfba0aab3229eeb054e1438f4d3d05c3319eef5de73b711136a7cc5c48f06",
@@ -67,7 +68,7 @@
     "paper/scripts/profiles.py": "c337a4742142032c7a74aceb7f762316835df62b08fa0475113faa372606fbe4",
     "paper/scripts/qa_audit_merged.py": "264a6cce29aa1c92ea7b686943c2eb46bfd1195a7538134a3d48c5f62a7c0df8",
     "paper/scripts/rebuild.py": "f551c288d20b10ddbaac8a80cdf8ecc7c93e9f646cb90e09f8828fc4d9e5d435",
-    "paper/scripts/replay.py": "0953e174050dcd09c6485093e2bac37dd49a09238a8231dbc0d250eec579560f",
+    "paper/scripts/replay.py": "2d46cff8163e213d20b1e6c74196d64e07f92e319c913f3a9f58262def9cca67",
     "paper/scripts/style_prd.py": "9c7014e16f001719fe2e71436a1933f6e8180ff0f4574ca6435dda4d273a4a99",
     "paper/scripts/pl_limit.py": "5f2460cf6243b82106899104131958d8939f03af4b2d66d97ca8cefdc7c8aaa6",
     "paper/scripts/p0_controls.py": "53b2a184cb5c67b8d21093a395a8f12251cc64a3b5ab3bd077ae9208bbb7de1f",
@@ -81,7 +82,7 @@
     "paper/scripts/paired_tail.py": "b012475a59a51365136ea2d93c9f008e9fe8dda9c4b09a43d56a779b662f8234",
     "paper/scripts/resample.py": "38dbf587ce3d1b209dbb67bfc40b48c9615900b2f7e7138d1deffb199dca06ae",
     "paper/scripts/split_tail.py": "12c88b75876d38ea21a51ae84ff1eac66ee5e54858c5c264c474d268a21aa40a",
-    "paper/scripts/stationary.py": "01f64a96614c4cfe15d6d7aa40b982a7e0bdd5b43dcbc3c32fd8f6517c10f006",
+    "paper/scripts/stationary.py": "f3567724f24181c414d0f538e0b5044a7b5e52b4e3dfbd0bd76e63dc82882dea",
     "paper/scripts/tail_results.py": "adad6352027fd7f1686f4bb9e9be351d743bd6b372714641d2e0cc881a1765c2",
     "paper/scripts/run_p0.sh": "456b9cb329ddfb05038b12c5d84fa619cb80ebf8cf3910cd1231841575f6e410",
     "paper/p0_intervals.tex": "97b044e9fac5a61443ce01c975a5e722e849f9d6b4b0dc7fcf5cd2a38a9c4e9d",
@@ -108,7 +109,13 @@
     "paper/native_intervals.tex": "c9d5e3e9553a21fc597c6a010d45f8e14817c99fefb6e464916a4519d3444d33",
     "paper/qa/native_closure.json": "75a9355379d71b7749cc90bd4d9983f3892eb3585ff35bf414ba49cf08b807c9",
     "paper/qa/native_fits.json": "29106e2b57e09cb07bb340e0893487908694ae9450e9ce94b88ae4e3b4c7b396",
-    "paper/qa/noise_summary.json": "4f6888acf4481973710857c34588c387151092c9642475244561771008f07462"
+    "paper/qa/noise_summary.json": "4f6888acf4481973710857c34588c387151092c9642475244561771008f07462",
+    "paper/scripts/chunk_pair.py": "e94bc851f2d7b203fbe40bc1458808da964c07aa41bec4a01d7e3fa313517c05",
+    "paper/scripts/chunk_consistency.py": "4ef53bc195eb1e496fef187db8703a2b28b414de0cd4a468a537fac7e70e1bb0",
+    "paper/scripts/chunk_sensitivity.py": "f291d64fba9fe87f267871c5f2726b48512b8ca6c7893000d07a6647cd8e2cef",
+    "paper/qa/chunk_consistency.json": "469d3616e28908b113ec2107a10f991b68d6ee6fe804f59905b9e7f7646d0996",
+    "paper/qa/chunk_sensitivity.json": "2fa1e5fc0fe7fd085330c08d2c3f9872bb7f052ec63e356310e06608541f8c3d",
+    "paper/qa/likelihood_replay.json": "14bd7e3f7f2174a6ee1097b028ebada795515a98a12e8d32384796072d73db09"
   },
   "training_checkpoints": {
     "mf10d_ft_8seed_v4.pt": "1ec122ce9e931f8aacda0048557e745381c643362c3e6bfddc5990bef203a9ea",

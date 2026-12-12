@@ -71,7 +71,7 @@ class Captured:
         power = np.zeros(len(u))
         if target.mock is not None:
             arr = values[:, 32:].reshape(-1, 8, 272).astype(float)
-            ps = batch.project(arr, 0.0).mean(1)
+            ps = model.power_mean(batch.project(arr, 0.0))
             power = sum(gaussian_terms(ps, target.mock, r["sigma_obs"], model.oof_bin_floor))
         return np.column_stack((np.log(x[:, 5]), ll, power))
 

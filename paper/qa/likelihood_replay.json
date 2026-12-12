@@ -8,10 +8,11 @@
     "replay_sources.json": "f3898fa21d97bae4a4ff7237af93793a1851da4b8654300bc4063346124fa423"
   },
   "source_sha256": {
-    "replay.py": "0953e174050dcd09c6485093e2bac37dd49a09238a8231dbc0d250eec579560f",
-    "forecast.py": "0da9ce651019f3023595382ac747d06057635270d9f96f8a4d5bea137937bc00",
+    "replay.py": "2d46cff8163e213d20b1e6c74196d64e07f92e319c913f3a9f58262def9cca67",
+    "forecast.py": "19e5e96a5e3b9bd73c9dd4975c36d364e72b748a782820c11adf5f5ed5fe8d72",
     "fast_uvlf_10d.py": "152e5063cef4661060d8df6cd20158b624e928985caeb7929e902e3be793acef",
-    "pl_limit.py": "5f2460cf6243b82106899104131958d8939f03af4b2d66d97ca8cefdc7c8aaa6"
+    "pl_limit.py": "5f2460cf6243b82106899104131958d8939f03af4b2d66d97ca8cefdc7c8aaa6",
+    "chunk_pair.py": "e94bc851f2d7b203fbe40bc1458808da964c07aa41bec4a01d7e3fa313517c05"
   },
   "chains": {
     "chain_mf10d_pl_v3_norm.npz": "e56f6710c873e229c6a8fb3dc6b31ab2ce03ceab7b40908f988b789eaf4815fe",

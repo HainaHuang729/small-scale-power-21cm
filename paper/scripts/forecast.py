@@ -12,6 +12,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from chunk_pair import ChunkPair
 from pl_limit import PLBatch, PLUVLF, WIDTH
 
 from products import INPUTS, PAPER, checked
@@ -75,11 +76,12 @@ class JointModel(nn.Module):
 
 
 class Surrogate:
-    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH):
+    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH, consistent_chunks=False):
         self.device = device
         self.pl_width = pl_width
         with np.load(root / "ref_bundle_v3.npz") as data:
             self.ref = dict(data)
+        self.chunk_pair = ChunkPair(self.ref, root) if consistent_chunks else None
         self.sigma_obs = self.ref["sigma_obs"]
         self.mask_idx = torch.as_tensor(np.flatnonzero(self.ref["mask_1024"]), device=device)
         with np.load(root / "v4_inference.npz") as data:
@@ -120,12 +122,17 @@ class Surrogate:
             dim=0,
         ).values.clamp(0, 1)
 
+    def power_mean(self, members):
+        """Project the mean only. The legacy member scatter is diagnostic."""
+        ps = members.mean(1)
+        return ps if self.chunk_pair is None else self.chunk_pair.apply(ps, "nearest")
+
     @torch.inference_mode()
     def predict_ps_and_sig(self, th10):
         batch = PLBatch(th10, self.pl_width)
         xt = torch.as_tensor(batch.x, dtype=torch.float32, device=self.device)
         arr = batch.project(self.ps_members(xt).cpu().numpy().astype(float), 0)
-        return arr.mean(1), np.hypot(self.gamma_ft * arr.std(1), self.oof_bin_floor[None, :])
+        return self.power_mean(arr), np.hypot(self.gamma_ft * arr.std(1), self.oof_bin_floor[None, :])
 
     @torch.inference_mode()
     def predict_history(self, th10):
@@ -180,8 +187,8 @@ def gaussian_terms(pred, data, sigma, floor, *, variance_reference=None):
 
 
 class Likelihood:
-    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH):
-        self.model = Surrogate(root, device, pl_width=pl_width)
+    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH, consistent_chunks=False):
+        self.model = Surrogate(root, device, pl_width=pl_width, consistent_chunks=consistent_chunks)
         self.ref = self.model.ref
         self.park = PLUVLF(root / "uvlf_10d_table.npz", pl_width)
         self.jwst = PLUVLF(root / "uvlf_10d_hst_jwst34_table.npz", pl_width)
@@ -227,13 +234,22 @@ def main():
     parser.add_argument("--benchmark", choices=("pl", "bt10", "bt3", "observed"), default="pl")
     parser.add_argument("--theta", type=float, nargs=10)
     parser.add_argument("--legacy-v4", action="store_true", help="Replay without the PL correction")
+    parser.add_argument(
+        "--consistent-chunks",
+        action="store_true",
+        help="Experimental projection at common k in the z=5.9 and 6 rows",
+    )
     args = parser.parse_args()
     torch.set_num_threads(1)
     # The input directory can be moved, but the production model must match its release.
     hashes = json.loads((PAPER / "artifacts.json").read_text())["inputs"]
     names = ("v4_inference.npz", "ref_bundle_v3.npz", "uvlf_10d_table.npz", "uvlf_10d_hst_jwst34_table.npz")
+    if args.consistent_chunks:
+        names += ("native_sources.json",)
     checked(args.inputs, {name: hashes[name] for name in names})
-    like = Likelihood(args.inputs, pl_width=0 if args.legacy_v4 else WIDTH)
+    like = Likelihood(
+        args.inputs, pl_width=0 if args.legacy_v4 else WIDTH, consistent_chunks=args.consistent_chunks
+    )
     tag = None if args.benchmark == "observed" else args.benchmark
     point = args.theta or like.ref["truth_" + (tag or "pl")].tolist()
     result = like.components(point, benchmark=tag)
@@ -241,6 +257,7 @@ def main():
         json.dumps(
             dict(
                 design=args.benchmark,
+                consistent_chunks=args.consistent_chunks,
                 pl_width=like.model.pl_width,
                 theta=point,
                 **{k: float(v[0]) for k, v in result.items()},
