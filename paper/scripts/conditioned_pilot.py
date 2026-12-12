@@ -159,4 +159,4 @@ if __name__ == "__main__":
     )
     args = ap.parse_args()
     torch.set_num_threads(1)
-    run(Likelihood(args.inputs), args.n, args.seed, args.out, args.repeat)
+    run(Likelihood(args.inputs, pl_width=0), args.n, args.seed, args.out, args.repeat)

@@ -60,8 +60,7 @@ def native_replay(like, a, tag):
     parts = differences(pred, y, ref, noise, like.model.oof_bin_floor)
     parts["ps_total"] = sum(parts.values())
     reion = (
-        -0.5 * ((tau - like.ref["tau_" + tag]) / 0.007) ** 2
-        - 0.5 * (np.maximum(xhi - 0.06, 0.0) / 0.05) ** 2
+        -0.5 * ((tau - like.ref["tau_" + tag]) / 0.007) ** 2 - 0.5 * (np.maximum(xhi - 0.06, 0.0) / 0.05) ** 2
     )
     parts["reion"] = reion - t["tau_term"] - t["xhi_term"]
     parts["joint"] = parts["ps_total"] + parts["reion"]
@@ -85,7 +84,7 @@ def native_replay(like, a, tag):
 
 def replay():
     torch.set_num_threads(1)
-    like = Likelihood()
+    like = Likelihood(pl_width=0)
     archived = json.loads((INPUTS / "replay_sources.json").read_text())
     report = dict(
         sha256={
@@ -100,7 +99,8 @@ def replay():
             )
         },
         source_sha256={
-            name: sha(PAPER / "scripts" / name) for name in ("replay.py", "forecast.py", "fast_uvlf_10d.py")
+            name: sha(PAPER / "scripts" / name)
+            for name in ("replay.py", "forecast.py", "fast_uvlf_10d.py", "pl_limit.py")
         },
         chains=archived["chain_sha256"],
         slice=archived["slice"],

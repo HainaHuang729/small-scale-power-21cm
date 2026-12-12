@@ -22,7 +22,7 @@ def admissible(c, threshold):
 def run():
     torch.set_num_threads(1)
     rng = np.random.default_rng(SEED)
-    like = Likelihood()
+    like = Likelihood(pl_width=0)
     r = like.ref
     z = r["z32"]
     mask = (z >= 6) & (z <= 15)

@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from fast_uvlf_10d import FastUVLF10D
+from pl_limit import PLBatch, PLUVLF, WIDTH
 
 from products import INPUTS, PAPER, checked
 
@@ -75,8 +75,9 @@ class JointModel(nn.Module):
 
 
 class Surrogate:
-    def __init__(self, root=INPUTS, device="cpu"):
+    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH):
         self.device = device
+        self.pl_width = pl_width
         with np.load(root / "ref_bundle_v3.npz") as data:
             self.ref = dict(data)
         self.sigma_obs = self.ref["sigma_obs"]
@@ -103,36 +104,34 @@ class Surrogate:
         if self.oof_bin_floor.shape != (272,) or len(self.mask_idx) != 272:
             raise ValueError("Invalid HERA mask or OOF floor")
 
-    @torch.inference_mode()
-    def predict_ps_and_sig(self, th10):
-        th10 = np.atleast_2d(np.asarray(th10, dtype=float))
-        xt = (torch.as_tensor(th10.astype(np.float32), device=self.device) - self.ft_xm) / self.ft_xs
+    def ps_members(self, theta):
+        xt = (theta - self.ft_xm) / self.ft_xs
         preds = []
         for m in self.ft_models:
             ps_norm = m(xt)[0].flatten(1)
             logp = torch.clamp(ps_norm * self.ft_ys + self.ft_ym, -2.0, 4.0)
-            p272 = torch.clamp(10.0 ** logp[:, self.mask_idx] - self.ft_floor, min=0.0)
-            preds.append(p272)
-        arr = torch.stack(preds, dim=0).cpu().numpy().astype(float)
-        return arr.mean(0), np.hypot(self.gamma_ft * arr.std(0), self.oof_bin_floor[None, :])
+            preds.append(torch.clamp(10.0 ** logp[:, self.mask_idx] - self.ft_floor, min=0.0))
+        return torch.stack(preds, dim=1)
+
+    def history_tensor(self, theta):
+        xj = (theta - self.j_xm) / self.j_xs
+        return torch.median(
+            torch.stack([jm.xhi(jm.ps.enc(xj)) * self.j_hs + self.j_hm for jm in self.j_models]),
+            dim=0,
+        ).values.clamp(0, 1)
+
+    @torch.inference_mode()
+    def predict_ps_and_sig(self, th10):
+        batch = PLBatch(th10, self.pl_width)
+        xt = torch.as_tensor(batch.x, dtype=torch.float32, device=self.device)
+        arr = batch.project(self.ps_members(xt).cpu().numpy().astype(float), 0)
+        return arr.mean(1), np.hypot(self.gamma_ft * arr.std(1), self.oof_bin_floor[None, :])
 
     @torch.inference_mode()
     def predict_history(self, th10):
-        th = np.atleast_2d(np.asarray(th10, dtype=np.float32))
-        xj = (torch.as_tensor(th, device=self.device) - self.j_xm) / self.j_xs
-        xhi_all = (
-            torch.clamp(
-                torch.median(
-                    torch.stack([jm.xhi(jm.ps.enc(xj)) * self.j_hs + self.j_hm for jm in self.j_models]),
-                    dim=0,
-                ).values,
-                0.0,
-                1.0,
-            )
-            .cpu()
-            .numpy()
-        )
-        return xhi_all
+        batch = PLBatch(th10, self.pl_width)
+        xt = torch.as_tensor(batch.x, dtype=torch.float32, device=self.device)
+        return batch.project(self.history_tensor(xt).cpu().numpy(), 0, 1)
 
     def predict_tau_and_xhi59(self, th10, z32):
         xhi_all = self.predict_history(th10)
@@ -181,11 +180,11 @@ def gaussian_terms(pred, data, sigma, floor, *, variance_reference=None):
 
 
 class Likelihood:
-    def __init__(self, root=INPUTS, device="cpu"):
-        self.model = Surrogate(root, device)
+    def __init__(self, root=INPUTS, device="cpu", *, pl_width=WIDTH):
+        self.model = Surrogate(root, device, pl_width=pl_width)
         self.ref = self.model.ref
-        self.park = FastUVLF10D(root / "uvlf_10d_table.npz")
-        self.jwst = FastUVLF10D(root / "uvlf_10d_hst_jwst34_table.npz")
+        self.park = PLUVLF(root / "uvlf_10d_table.npz", pl_width)
+        self.jwst = PLUVLF(root / "uvlf_10d_hst_jwst34_table.npz", pl_width)
 
     def components(self, theta, *, benchmark=None, mock=None):
         """Real 34-point D0 by default. Benchmark selects historical LF27 and synthetic tau."""
@@ -227,19 +226,25 @@ def main():
     parser.add_argument("--inputs", type=Path, default=INPUTS)
     parser.add_argument("--benchmark", choices=("pl", "bt10", "bt3", "observed"), default="pl")
     parser.add_argument("--theta", type=float, nargs=10)
+    parser.add_argument("--legacy-v4", action="store_true", help="Replay without the PL correction")
     args = parser.parse_args()
     torch.set_num_threads(1)
     # The input directory can be moved, but the production model must match its release.
     hashes = json.loads((PAPER / "artifacts.json").read_text())["inputs"]
     names = ("v4_inference.npz", "ref_bundle_v3.npz", "uvlf_10d_table.npz", "uvlf_10d_hst_jwst34_table.npz")
     checked(args.inputs, {name: hashes[name] for name in names})
-    like = Likelihood(args.inputs)
+    like = Likelihood(args.inputs, pl_width=0 if args.legacy_v4 else WIDTH)
     tag = None if args.benchmark == "observed" else args.benchmark
     point = args.theta or like.ref["truth_" + (tag or "pl")].tolist()
     result = like.components(point, benchmark=tag)
     print(
         json.dumps(
-            dict(design=args.benchmark, theta=point, **{k: float(v[0]) for k, v in result.items()}),
+            dict(
+                design=args.benchmark,
+                pl_width=like.model.pl_width,
+                theta=point,
+                **{k: float(v[0]) for k, v in result.items()},
+            ),
             indent=2,
             allow_nan=False,
         )

@@ -23,6 +23,14 @@ python -m pytest -q paper/tests
 
 `PRD_INPUTS` and `PRD_OUTPUT` also set the numerical input directory and output root. Fixed source reports in `paper/qa`, atlas LF data and validation records are resolved from this checkout. The [artifact manifest](artifacts.json) identifies the released scripts, inputs, original training checkpoints and production sources by SHA-256. Rebuild checks the compact inputs and source tree before drawing. The [figure manifest](figures/figure_manifest.json) stores TeX order, captions, PDF and audit hashes. The audit reads PDF text with PyMuPDF and checks the Matplotlib overlap and shared-edge reports. Use the same package versions for byte comparison. PDF rendering, floating-point results and stochastic trajectories may differ across platforms.
 
+## Power-law limit
+
+The default evaluator uses a local projection to enforce pivot invariance at `m_s = n_s = 0.968`. Use `--legacy-v4` (or `Likelihood(pl_width=0)`) for the original likelihood. Replay, the two archived SMC pilots and matched-history reproduction explicitly use that setting. The trained tensors, old chains, data selection and original figures are unchanged.
+
+For each power member, the neutral-fraction history and the tabulated log luminosity function, subtract the difference between the field at the requested pivot and at 10, both evaluated at the PL slope with identical galaxy coordinates. Multiply this subtraction by `(1-u)^2(1+2u)`, where `u = min(1, |m_s−n_s|/0.0875)`. Apply physical bounds after projection. The width is one LF slope cell. The original PL mocks use pivot 10. This construction removes the intercept at PL, retains the first-order slope response and has zero taper derivative at both ends. At the exact limit evaluate only the canonical row. The width and anchor are modelling choices. The projection alone gives no calibration of the nearby emulator bias.
+
+Run `python paper/scripts/p0_controls.py` to repeat [the audit](qa/p0_controls.json). To rebuild the compact input, append `--freeze /path/to/chains /path/to/horizon_specs`. The CPU check uses four pivots and 128 distinct points selected from 1,386 unique PL-chain draws within 0.002 of the PL line, with seed 20261212. The legacy median and maximum log-likelihood spans are 0.748 and 4.750. Both vanish after projection. Only two archived phase pairs are inside this correction window. The two horizon templates are independent native phase averages with their own optical-depth centres. The legacy replay checks 144 saved scores per template. [Targeted checks and decision rules](P0_PROTOCOL.md) apply separately to the new runs.
+
 ## Which likelihood was sampled?
 
 | Use | LF | Optical depth | Power |

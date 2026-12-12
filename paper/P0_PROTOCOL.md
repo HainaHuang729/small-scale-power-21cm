@@ -1,0 +1,11 @@
+# Targeted inference checks
+
+Keep the normalized v4 release and the projected likelihood separate. The latter uses a fixed half-width of 0.0875 in slope, one cell in both LF grids, and the original PL reference pivot of 10. The compact correction is an interpolation choice. Neither its width nor its reference is calibrated on the injections.
+
+## Rules fixed before the new runs
+
+* Require zero PL dependence to numerical precision (absolute log likelihood span below 1e-7 on CPU) on both frozen PL injections and the 128 replay controls. Check both sides of the PL limit and exact recovery outside the window.
+* Use the archived two noiseless injections per shape unchanged. Run new independent SMC populations from the prior with 1024 and 2048 particles, 24 and 40 rejuvenation proposals per level, then cross-check by a separate stationary Markov chain. Examine PL 2 and BT10 1 first. Retain the full temperature ladder, ancestor counts and branch probabilities. Compare both pivot priors. Treat the two SMC runs as stress tests, never pool their equal-weight samples with MCMC.
+* Require independent production repeats to agree in blue probability within 0.03 and all three pointwise log-power quantiles (2.5%, 50%, 97.5%) within 0.10 dex at both 20 and 30 h/Mpc. Check the matched D0 by the same rules. Report misses even if the repeat checks pass. Reuse of a mock does not measure coverage.
+* Restart RT(5,0.5) and BT(20,3.0) with the original LF27, truth-centred optical depth and two-phase power targets. Preserve the ordered draws. For all stationary runs check rank and folded split R-hat of ensemble means at most 1.01 and retained lengths greater than 50 times both ensemble and walker autocorrelation times. Require log interval-odds Monte Carlo error at most 0.2 under each pivot prior to quote odds. Do not translate an empty tail to odds by adding counts.
+* For BT3 run dedicated rare-event sampling, repeat with independent populations and test sensitivity to the intermediate cut schedule. Require both log-probability Monte Carlo errors at most 0.2 and agreement between schedules within three combined standard errors. A direct overlap check at a less extreme cut is required. Distinguish simulation error, emulator bias and posterior Monte Carlo error. No native tail calibration or exact-PL model odds are implied.
