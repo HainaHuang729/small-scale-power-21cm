@@ -25,6 +25,24 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def record_thermal(runner):
+    """Only extend the pinned worker's existing output callback and archive."""
+    text = runner.read_text()
+    changes = {
+        "    _callback.append((float(c.redshift), p, l, xh))": """    means = tuple(float(np.mean(field, dtype=np.float64)) for field in
+                  (c.Tk_box, c.Ts_box, c.brightness_temp, c.x_e_box))
+    _callback.append((float(c.redshift), p, l, xh, *means))""",
+        "    coeval_xH=cx,": """    coeval_xH=cx,
+    thermal=np.asarray([v[4:] for v in _callback], dtype=float)[order],
+    thermal_fields=np.asarray(["Tk_K","Ts_K","Tb_mK","xe"]),""",
+    }
+    for before, after in changes.items():
+        if text.count(before) != 1:
+            raise ValueError("Unexpected coeval callback")
+        text = text.replace(before, after)
+    runner.write_text(text)
+
+
 def run(plan, out, index, slots, scratch):
     root = Path(os.environ["PS_GPU_ROOT"])
     stage = root / "wave6_gpu_delivery_20261121/src"
@@ -62,6 +80,8 @@ def run(plan, out, index, slots, scratch):
     backend.OUT = out
     runner = scratch / "lightcone.py"
     backend.build_patched_runner_with_xhi(runner)
+    if data.get("record_thermal"):
+        record_thermal(runner)
     info = dict(
         plan=digest(plan),
         index=index,
@@ -92,6 +112,9 @@ def run(plan, out, index, slots, scratch):
         with np.load(path / "spectra.npz") as a:
             np.testing.assert_array_equal(a["theta"], x)
             np.testing.assert_array_equal(a["ps_k"], k)
+            if data.get("record_thermal"):
+                if a["thermal"].shape != (len(a["coeval_z"]), 4) or not np.isfinite(a["thermal"]).all():
+                    raise ValueError("Invalid thermal record")
             if int(a["seed"]) != seed or report["state"] != "PASSED":
                 raise ValueError("Invalid native receipt")
         print("DONE", case["label"], seed, report["physics_seconds"], flush=True)

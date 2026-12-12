@@ -21,6 +21,9 @@ python paper/scripts/p0_controls.py
 python paper/scripts/p0_checkpoints.py
 python paper/scripts/p0_table.py
 python paper/scripts/native_audit.py
+python paper/scripts/chunk_consistency.py
+python paper/scripts/thermal_audit.py
+python paper/scripts/thermal_table.py
 python paper/scripts/noise_release.py
 python paper/scripts/noise_table.py
 python -m pytest -q paper/tests
@@ -80,7 +83,9 @@ The [history-matching control](qa/history_matches.json) varies all eight PL nuis
 
 The [native follow-up](NATIVE_NOISE.md) uses the same six histories and observational likelihood as the pilot. Its [paired comparison](figures/fig_native_noise.pdf) shows 95% intervals and conditional rates at 30 h/Mpc. The [noise summary](qa/noise_summary.json) includes both test scales, both pivot priors, the diagonal and correlated trials, unresolved events and independent direct fits. The old pilot and all historical chains stay separate. Use the commands above for compact CPU replay.
 
-**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require matched thermal and ionization histories, paired native phases, independent halo abundance and bias convergence, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
+The [history controls](HISTORY_CHECKS.md) test the two BT10 examples at fixed galaxy parameters and after a constrained PL refit. They also diagnose the cold BT3 light cone. Use `python paper/scripts/forecast.py --benchmark bt3 --consistent-chunks` for an experimental interpolation constraint on common wavenumbers. This option leaves the mock and the historical releases unchanged.
+
+**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require broader history and source-model tests, independent halo abundance and bias convergence, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
 
 ## Rebuilding from original archives
 
