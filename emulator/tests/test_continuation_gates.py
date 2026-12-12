@@ -26,7 +26,9 @@ class ContinuationTests(unittest.TestCase):
  def invoke(self,p):
   class Result:returncode=0;stdout='999';stderr=''
   with patch('bt_history.data_status.collect',return_value=[]),patch.object(sys,'argv',['advance','--project',str(p),'--budget',str(p/'configs/budget.json')]),patch.object(mod.subprocess,'run',return_value=Result()) as run:
-   rc=mod.main();return rc,run.call_args_list
+   rc=mod.main()
+   # Completion notifications are mocked, never dispatched. Count only workflow commands.
+   return rc,[c for c in run.call_args_list if c.args[0][1] != str(p/'notifications/completion_email.py')]
  def test_one_next_preflight_only(self):
   p=self.fixture(1);rc,calls=self.invoke(p);self.assertEqual(rc,0);self.assertEqual(len(calls),1)
   cmd=calls[0].args[0];self.assertIn('preflight',cmd);self.assertEqual(cmd[cmd.index('--indices')+1],'1');self.assertNotIn('train',cmd)
@@ -49,7 +51,6 @@ class ContinuationTests(unittest.TestCase):
   self.assertEqual(rc,0);commands=[c.args[0] for c in calls];self.assertEqual(len(commands),2)
   train=[cmd for cmd in commands if 'train' in cmd][0];self.assertEqual(train[train.index('--indices')+1],'0,1')
 
-if __name__=='__main__':unittest.main()
 
 class IsolatedFailureTests(ContinuationTests):
  def test_isolated_schema_failure_does_not_block_next_train_points(self):
@@ -79,3 +80,6 @@ class EightWaveTests(ContinuationTests):
   rc,calls=self.invoke(p);self.assertEqual(rc,0)
   cmd=[c.args[0] for c in calls if 'train' in c.args[0]][0]
   self.assertEqual(cmd[cmd.index('--indices')+1],'8,9,10,11,12,13,14,15')
+
+if __name__ == "__main__":
+ unittest.main()

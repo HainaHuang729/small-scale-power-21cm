@@ -1,7 +1,13 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
 import numpy as np
-import torch
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    raise unittest.SkipTest("Install torch for the offline neural-network tests") from exc
+from offline_post import build_adapter
 from bt_history.contracts import read_contract,parameters,validate_history,digest,ContractError,DomainError
 from bt_history.transforms import Normalizer,logit,fit_pca
 from bt_history.resmlp import ReionizationHistoryEmulator
@@ -20,7 +26,7 @@ class ScienceTests(unittest.TestCase):
         cls.c=read_contract(ROOT/'contracts/fixed/science_contract.json')
         cls.p={k:sum(v)/2 for k,v in cls.c['prior_support'].items()}
         cls.z=np.array(cls.c['redshift_grid']); cls.x=np.linspace(0,1,len(cls.z))
-        cls.post=OriginalPostprocessingAdapter(cls.c)
+        cls.post=build_adapter(OriginalPostprocessingAdapter, cls.c)
     def test_grid_not_ps_contract(self):
         self.assertEqual(len(self.z),32);self.assertIn(5.9,self.z);self.assertFalse(np.allclose(np.diff(self.z),np.diff(self.z)[0]))
     def test_strict_history(self):
@@ -70,13 +76,13 @@ class ScienceTests(unittest.TestCase):
         from types import SimpleNamespace
         def run(**kw):
             seen.update(kw);return [SimpleNamespace(redshift=z,xH_box=np.array([.1,.3],dtype=np.float32)) for z in kw['redshift']]
-        a=ExactHistoryAdapter(self.c,'/tmp/bt_history_test_scratch',run_coeval_fn=run)
+        a=build_adapter(ExactHistoryAdapter, self.c, tempfile.gettempdir(), run_coeval_fn=run)
         r=a.predict_history(self.p)
         self.assertTrue(seen['flag_options']['USE_TS_FLUCT']);self.assertFalse(seen['EVOLVE_DENSITY_LINEARLY']);self.assertFalse(seen['write']);self.assertTrue(seen['regenerate'])
         np.testing.assert_array_equal(r.global_xHI,np.full(32,np.mean(np.array([.1,.3],np.float32),dtype=np.float64)))
     def test_continuous_ms_context(self):
         c=read_contract(ROOT/'contracts/continuous_ms/science_contract.json');p={k:sum(v)/2 for k,v in c['prior_support'].items()}
-        post=OriginalPostprocessingAdapter(c);_,cosmo=post.context(p);self.assertEqual(cosmo['MS'],p['MS']);self.assertEqual(cosmo['KP'],c['cosmology']['hlittle'])
+        post=build_adapter(OriginalPostprocessingAdapter, c);_,cosmo=post.context(p);self.assertEqual(cosmo['MS'],p['MS']);self.assertEqual(cosmo['KP'],c['cosmology']['hlittle'])
     def test_physical_ensemble_mean(self):
         class Constant(torch.nn.Module):
             def __init__(self,v):super().__init__();self.v=v

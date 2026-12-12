@@ -1,7 +1,13 @@
 import json,tempfile,unittest
 from pathlib import Path
 import numpy as np
-import torch
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    raise unittest.SkipTest("Install torch for the offline neural-network tests") from exc
+from offline_post import build_adapter
 from bt_history.contracts import read_contract,parameters,DomainError,digest
 from bt_history.original_postprocessing_adapter import OriginalPostprocessingAdapter
 from bt_history.history_provider import HistoryProvider,BoundHistoryProvider
@@ -19,7 +25,7 @@ class SharedTests(unittest.TestCase):
     def test_shared_10d_units_and_ranges(self):
         self.assertEqual(len(self.c['parameter_order']),10)
         self.assertEqual(self.c['prior_support']['KP_h_Mpc'],[1,30]);self.assertEqual(self.c['prior_support']['MS'],[.5,4])
-        post=OriginalPostprocessingAdapter(self.c);_,cosmo=post.context(self.p)
+        post=build_adapter(OriginalPostprocessingAdapter, self.c);_,cosmo=post.context(self.p)
         self.assertAlmostEqual(cosmo['KP'],self.p['KP_h_Mpc']*cosmo['hlittle'])
         with self.assertRaises(DomainError):parameters(self.c,{**self.p,'KP_h_Mpc':31})
     def test_original_views_bind_to_one_model(self):

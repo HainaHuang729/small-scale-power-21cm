@@ -45,9 +45,33 @@ class DataDesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             b=read_json(ROOT/'configs/data_stage_budgets.json');b.update(authorized=False,max_evaluations=0)
             path=Path(d)/'zero_budget.json';path.write_text(json.dumps(b))
-            with self.assertRaises(PermissionError):check_execution_gate(ROOT,'preflight',path,ROOT/'manifests/preflight.jsonl',require_runtime=False)
+            # Supply a local identity fixture so this test reaches the budget check
+            # without modifying the frozen pipeline or reading a cluster binary.
+            root=Path(d)
+            selected=read_json(ROOT/'contracts/selected_native_contract.json')
+            science=read_json(ROOT/'contracts/science_contract.json')
+            native=root/'identity-fixture'
+            native.write_bytes(b'offline')
+            science['native_sha256']=file_hash(native)
+            selected.update(native_path=str(native),native_sha256=file_hash(native))
+            (root/'contracts').mkdir()
+            (root/'contracts/selected_native_contract.json').write_text(json.dumps(selected))
+            (root/'contracts/science_contract.json').write_text(json.dumps(science))
+            with self.assertRaisesRegex(PermissionError,'budget is zero'):
+                check_execution_gate(root,'preflight',path,ROOT/'manifests/preflight.jsonl',require_runtime=False)
     def test_no_legacy_records_transferred(self):
-        s=read_json(ROOT/'results/dataset_status.json');self.assertEqual(s['legacy_transferred_to_train'],0);self.assertEqual(s['legacy_quarantined'],45)
+        from bt_history.data_status import collect
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name in ('contracts','configs'):
+                (root/name).symlink_to(ROOT/name, target_is_directory=True)
+            (root/'manifests').mkdir()
+            for manifest in (ROOT/'manifests').glob('*.jsonl'):
+                (root/'manifests'/manifest.name).write_bytes(manifest.read_bytes())
+            collect(root)
+            status=read_json(root/'results/dataset_status.json')
+            self.assertEqual(status['legacy_transferred_to_train'],0)
+            self.assertEqual(status['legacy_quarantined'],45)
 
 class LedgerTests(unittest.TestCase):
     def setUp(self):
