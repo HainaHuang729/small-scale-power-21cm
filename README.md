@@ -16,11 +16,13 @@ python paper/scripts/rebuild.py
 python paper/scripts/forecast.py --benchmark bt10
 ```
 
+The default evaluator enforces the power-law limit. Use `--legacy-v4` to recover the original likelihood. The [follow-up protocol and results](paper/P0_PROTOCOL.md) distinguish numerical repeatability from physical calibration.
+
 The [reproduction guide](paper/REPRODUCE.md) covers the release checksums, posterior diagnostics, matched pilot, native replays and limitations. See also the [offline emulator tests](emulator/TESTING.md).
 
 - [All eight manuscript figures](paper/figures/figure_manifest.json) passed the [layout and PDF text checks](paper/qa/QA_REPORT.md). Filenames preserve their original numbers. The manifest follows TeX order.
-- [Power projections](paper/figures/fig_power_spectrum_constraints_common.pdf) show the conditional runs and the separate observed-data pilot. Two repeats disagree even on PL controls. The pilot cannot establish a reliable incremental gain.
-- [Eight conditional chains](paper/qa/prd_horizon_8pt_10d_summary.json) include six passes and two failed mixing checks, RT (5, 0.5) and BT (20, 3.0). No finite slope-interval factor can be estimated for BT3. The odds compare slope intervals, with zero prior mass at exact PL.
+- [Power projections](paper/figures/fig_power_spectrum_constraints_common.pdf) show the conditional runs and the separate observed-data pilot. The initial 512-particle repeats disagreed. The [new matched runs](paper/qa/p0_matched.json) pass the repeat checks for all six frozen mocks. See Appendix C and Table X for the revised intervals. Noisy coverage remains untested.
+- [Eight conditional chains](paper/qa/prd_horizon_8pt_10d_summary.json) include six passes and two failed mixing checks, RT (5, 0.5) and BT (20, 3.0). The [independent restarts](paper/qa/p0_horizons.json) pass with both the original and the projected likelihood. [Separate BT3 tail runs](paper/P0_PROTOCOL.md) remain sensitive to the surrogate. The odds compare slope intervals, with zero prior mass at exact PL.
 - [Nuisance-refitted grid](paper/qa/profile_diagnostic.json) counts are 76, 76 and 60 relative to the PL row, or 21, 21 and 57 relative to each grid maximum. Neither count is a probability.
 
 ## Repository layout

@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "oldfull": "746ed284968273fcd1039a2dc538c240c5e274c35e0d831e0117321dff917e3c",
+    "brfull": "c11e9d1d7b61eaee25fb39096d3e8af6a0c6efa4699fb0795652cb3d19596e67",
+    "oldtail": "04a6361d8a660e4463cc70018948d0d47d6e4221ec6d73dce626cc38bf0ee33d",
+    "dense_tail": "07a443be3ac3c254dadaddd510e309ebea49f87e4ea731320b4a9793584149f4"
+  },
+  "linear": {
+    "tail_log_ratio": -0.5221654301330594,
+    "full_log_ratio": 6.7488975337148815e-06,
+    "log_probability_shift": -0.5221721790305931,
+    "mcse": 0.02198728615479895,
+    "overlap": [
+      0.5,
+      0.19218646351484286
+    ]
+  },
+  "log": {
+    "tail_log_ratio": -1.9304245718919135,
+    "full_log_ratio": 0.0,
+    "log_probability_shift": -1.9304245718919135,
+    "mcse": 0.01788219642573002,
+    "overlap": [
+      0.5,
+      0.19218646351484286
+    ]
+  }
+}

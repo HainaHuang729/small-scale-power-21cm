@@ -1,6 +1,6 @@
 # Reproducing the 21-cm analysis
 
-The starting snapshot was `8a34e9d`. The current reductions are identified by `20261212-v4-plinv`. All commands below start in the repository root and use Python 3.12. The two standard jobs run on CPU without cluster credentials, a simulator checkout or the original training files.
+The starting snapshot was `8a34e9d`. The frozen historical reductions are identified by `20261212-v4-plinv`. The [independent follow-up](P0_PROTOCOL.md) has separate inputs, diagnostics and a generated Table X. All commands below start in the repository root and use Python 3.12. The two standard jobs run on CPU without cluster credentials, a simulator checkout or the original training files.
 
 ## Standard jobs
 
@@ -17,6 +17,9 @@ python paper/scripts/rebuild.py --inputs paper/inputs --out /tmp/prd
 python paper/scripts/qa_audit_merged.py --out /tmp/prd
 python paper/scripts/forecast.py --inputs paper/inputs --benchmark observed
 python paper/scripts/replay.py
+python paper/scripts/p0_controls.py
+python paper/scripts/p0_checkpoints.py
+python paper/scripts/p0_table.py
 python -m pytest -q paper/tests
 (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex)
 ```
