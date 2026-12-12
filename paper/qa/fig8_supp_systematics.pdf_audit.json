@@ -1,10 +1,46 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig8_supp_systematics.pdf",
-  "auditable": true,
+  "sha256": "fc65c82de790c000774c3f9a3e4042165d3a869f706cb440419421a821be0b5c",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 55,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 120,
+  "width_mm": 168.0,
+  "bbox": {
+    "text_count": 99,
+    "tick_label_count": 49,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        41.907401574803146,
+        218.62757712662966,
+        231.76062992125986,
+        344.98771653543304
+      ],
+      [
+        279.22393700787404,
+        218.62757712662966,
+        469.0771653543307,
+        344.98771653543304
+      ],
+      [
+        41.907401574803146,
+        36.668976377952745,
+        231.76062992125986,
+        163.02911578675614
+      ],
+      [
+        279.22393700787404,
+        36.668976377952745,
+        469.0771653543307,
+        163.02911578675614
+      ]
+    ],
+    "errors": []
+  }
 }

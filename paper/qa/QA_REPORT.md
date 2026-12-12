@@ -1,16 +1,16 @@
-# Streamlined 8-Figure PRD Manuscript QA Report
+# Figure checks in manuscript order
 
-- **PyMuPDF (`fitz`) installed locally**: `False`
+| No. | File | Min. text (pt) | Layout |
+|---:|---|---:|---|
+| 1 | fig2_lf.pdf | 7.00 | PASS |
+| 2 | fig3_3tier_attribution.pdf | 7.00 | PASS |
+| 3 | fig4_park_corner.pdf | 7.00 | PASS |
+| 4 | fig5_atlas_5field_slices.pdf | 7.00 | PASS |
+| 5 | fig6_atlas_and_ps.pdf | 7.00 | PASS |
+| 6 | fig7_10d_kpms_and_pk.pdf | 7.00 | PASS |
+| 7 | fig1_emulation_validation.pdf | 7.00 | PASS |
+| 8 | fig8_supp_systematics.pdf | 7.00 | PASS |
 
-| Figure | PDF | New/Check BBox & Align | Text Overlaps | Page Clippings | PDF Min Font (pt) | PDF Status | Overall |
-|---|---|---|---|---|---|---|---|
-| Fig. 1 | `fig1_emulation_validation.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 2 | `fig2_lf.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 3 | `fig3_3tier_attribution.pdf` | PASS (`NOT APPLICABLE`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 4 | `fig4_park_corner.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 5 | `fig5_atlas_5field_slices.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 6 | `fig6_atlas_and_ps.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 7 | `fig7_10d_kpms_and_pk.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-| Fig. 8 | `fig8_supp_systematics.pdf` | PASS (`PASS`) | 0 | 0 | 7.00 | PASS | **PASS** |
-
-**QA_OVERALL_PASS**: `True`
+All 8 manuscript PDFs passed. Source filenames retain legacy numbering.
+The checks cover extracted PDF text, Matplotlib bounding boxes and shared panel edges.
+The separate pilot projection is excluded from manuscript numbering.

@@ -1,12 +1,7 @@
-"""Generate unified 3-panel Fig. 6 (168 mm):
-(a) 55-run atlas global dTb(z) & xHII(z) evolution
-(b) 55-run orthogonal cosmic-dawn trough plane (z_trough, dTb_min)
-(c) 21-cm power spectra Delta^2_21(k) at z=10 with HERA-272 (1000 h + 20% floor) 1-sigma error bars
-"""
+"""Atlas histories and production power versus redshift at k=0.24384/Mpc."""
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
@@ -29,10 +24,10 @@ from style_prd import (
     panel_header,
 )
 
-BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
-ATLAS_DIR = BASE / "21cm-reionization-3d/atlas-data"
-PS_JSON = BASE / "output/merged_ab_prd_manuscript/qa/hera272_benchmark_ps.json"
-OUT_DIR = BASE / "output/merged_ab_prd_manuscript/figures"
+from products import INPUTS, OUTPUT
+OUT_DIR = OUTPUT / "figures"
+from benchmark import production
+ATLAS_DIR = INPUTS / "atlas"
 
 BT10_COL = "#1b7f6e"
 CRIMSON = "#b44332"
@@ -146,7 +141,7 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     format_box_axes(ax_b, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.0)
 
     # Panel (c): 21-cm PS redshift evolution Delta^2_21(z) at k ~ 0.244 Mpc^-1 with HERA-272 1-sigma error bars
-    ps = json.loads(PS_JSON.read_text())
+    ps = production()
     z272 = np.asarray(ps["z_272"], dtype=float)
     k272 = np.asarray(ps["k_272"], dtype=float)
     sig272 = np.asarray(ps["sigma_hera"], dtype=float)
@@ -172,12 +167,6 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
     ax_c.plot(zz, np.maximum(y_b10, flr), color=BT10_COL, lw=1.45, marker="s", ms=2.6, ls="-", zorder=3.5)
     ax_c.plot(zz, np.maximum(y_b3, flr), color=AMBER, lw=1.35, marker="^", ms=2.8, ls="-.", zorder=3.6)
 
-    mk_z10 = np.isclose(z272, 10.0)
-    err_z10_pl = np.hypot(sig272[mk_z10], 0.20 * pl_ps[mk_z10])
-    snr_z10_bt10 = float(np.sqrt(np.sum(((b10_ps[mk_z10] - pl_ps[mk_z10]) / err_z10_pl) ** 2)))
-    snr_z10_bt3 = float(np.sqrt(np.sum(((b3_ps[mk_z10] - pl_ps[mk_z10]) / err_z10_pl) ** 2)))
-    print(f"Z10_FULL_SLICE_24BIN_SNR: BT10={snr_z10_bt10:.3f}, BT3={snr_z10_bt3:.3f} | single_k0.24_SNR: BT10={abs(y_b10[zz==10.0][0]-y_pl[zz==10.0][0])/err_pl[zz==10.0][0]:.3f}, BT3={abs(y_b3[zz==10.0][0]-y_pl[zz==10.0][0])/err_pl[zz==10.0][0]:.3f}")
-
     ax_c.text(
         0.04, 0.94, r"$k \simeq 0.24\,\mathrm{Mpc}^{-1}$",
         transform=ax_c.transAxes, fontsize=10.0, color=INK, ha="left", va="top",
@@ -200,7 +189,7 @@ def draw_fig6_atlas_and_ps() -> dict[str, str]:
 
     handles = [
         Line2D([], [], color=NAVY, lw=1.45, marker="*", ms=5.8, label="PL (10, 0.968) ± 1σ"),
-        Line2D([], [], color=BT10_COL, lw=1.45, label="BT (10, 2.5) [blind spot]"),
+        Line2D([], [], color=BT10_COL, lw=1.45, label="BT (10, 2.5)"),
         Line2D([], [], color=CRIMSON, lw=1.35, label="BT (10, 4.0)"),
         Line2D([], [], color=AMBER, lw=1.35, ls="-.", label="BT (3, 2.0)"),
         Line2D([], [], ls="none", marker="^", ms=4.3, color=CRIMSON, label=r"OAT: $L_X, E_0$"),

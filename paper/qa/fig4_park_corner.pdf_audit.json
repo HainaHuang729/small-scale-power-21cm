@@ -1,10 +1,58 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig4_park_corner.pdf",
-  "auditable": true,
+  "sha256": "8f055483cc82eb634b8f10b939b20f6b844cb5fa10927defafd9fd41de3eb421",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 92,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 133,
+  "width_mm": 168.0,
+  "bbox": {
+    "text_count": 83,
+    "tick_label_count": 55,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        50.00314960629921,
+        36.99212598425195,
+        115.22867734918349,
+        99.40374398725451
+      ],
+      [
+        120.77284720732868,
+        36.99212598425195,
+        185.99837495021293,
+        99.40374398725451
+      ],
+      [
+        191.5425448083581,
+        36.99212598425195,
+        256.7680725512424,
+        99.40374398725451
+      ],
+      [
+        262.3122424093876,
+        36.99212598425195,
+        327.53777015227183,
+        99.40374398725451
+      ],
+      [
+        333.081940010417,
+        36.99212598425195,
+        398.30746775330124,
+        99.40374398725451
+      ],
+      [
+        403.8516376114464,
+        36.99212598425195,
+        469.07716535433065,
+        99.40374398725451
+      ]
+    ],
+    "errors": []
+  }
 }

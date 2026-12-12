@@ -1,10 +1,40 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig6_atlas_and_ps.pdf",
-  "auditable": true,
+  "sha256": "64e9b6c8d7e854223562e4fe5094fff5184f892223d6058e6fd8e5aa8e5db1d8",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 50,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 76,
+  "width_mm": 168.0,
+  "bbox": {
+    "text_count": 49,
+    "tick_label_count": 28,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        35.71653543307087,
+        89.19781271360216,
+        152.84103000638433,
+        179.1779527559055
+      ],
+      [
+        193.83460310704405,
+        32.91023622047241,
+        310.9590976803575,
+        179.1779527559055
+      ],
+      [
+        351.9526707810172,
+        32.91023622047241,
+        469.07716535433065,
+        179.1779527559055
+      ]
+    ],
+    "errors": []
+  }
 }

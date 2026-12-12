@@ -1,8 +1,7 @@
-"""Generate Fig. 8 (Appendix B, 168 mm): 103-box CHPC systematics, convergence, UV cutoff, and deep blind-spot horizon."""
+"""Generate Fig. 8 (Appendix B, 168 mm): 103-box CHPC systematics, convergence, slope saturation, and fixed template distances."""
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
@@ -24,9 +23,9 @@ from style_prd import (
     panel_header,
 )
 
-BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
-OUT_DIR = BASE / "output/merged_ab_prd_manuscript/figures"
-REPORT_JSON = BASE / "output/merged_ab_prd_manuscript/qa/chpc_supp_20261209_v4_report.json"
+from products import QA, OUTPUT
+OUT_DIR = OUTPUT / "figures"
+REPORT_JSON = QA / "chpc_supp_20261209_v4_report.json"
 
 BT10_COL = "#1b7f6e"
 
@@ -61,11 +60,11 @@ def main() -> None:
     ax_a.grid(True, axis="y", color=GRID_FAINT, lw=0.55, zorder=0)
     ax_a.bar(
         xa - wa / 2, y10, width=wa, color=BT10_COL, alpha=0.88, zorder=2.5,
-        label=f"BT10 (v4, L2 p90={s_bt10['L2_p90']:.3f}, |ΔlnL|={ll_bt10['abs_dlnL21_samevar_p50']:.2f})",
+        label=f"BT10 (v4, L2 p90={s_bt10['L2_p90']:.3f}, shared V, |ΔlnL|={ll_bt10['abs_dlnL21_samevar_p50']:.2f})",
     )
     ax_a.bar(
         xa + wa / 2, y3, width=wa, color=AMBER, alpha=0.84, zorder=2.5,
-        label=f"BT3 (v4, L2 p90={s_bt3['L2_p90']:.3f}, |ΔlnL|={ll_bt3['abs_dlnL21_samevar_p50']:.2f})",
+        label=f"BT3 (v4, L2 p90={s_bt3['L2_p90']:.3f}, shared V, |ΔlnL|={ll_bt3['abs_dlnL21_samevar_p50']:.2f})",
     )
     ax_a.axhline(
         s_bt10["ic_floor_p90"], color=SLATE, ls=":", lw=0.95, zorder=2.0,
@@ -136,13 +135,13 @@ def main() -> None:
     ax_c.set_xticklabels(["20 h/Mpc", "30 h/Mpc", "50 h/Mpc", "inf (uncapped)"])
     ax_c.set_ylim(85.0, 105.0)
     ax_c.set_xlim(-0.35, 3.35)
-    ax_c.set_xlabel(r"Blue-tilt saturation cutoff $k_{\max}$", labelpad=2.5)
+    ax_c.set_xlabel(r"Slope saturation at $k_{\max}$", labelpad=2.5)
     ax_c.set_ylabel(r"HERA-272 SNR retention vs $\infty$ (%)", labelpad=2.5)
-    panel_header(ax_c, "(c)", r"High-$k$ cutoff sensitivity (16 boxes)")
+    panel_header(ax_c, "(c)", r"High-$k$ saturation sensitivity (16 boxes)")
     format_box_axes(ax_c, top_ticks=True, right_ticks=True, tick_size=8.2)
     ax_c.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.6, labelspacing=0.25)
 
-    # Panel (d): Suite D Deep Blind-Spot SNR Horizon
+    # Panel (d): Suite D Four template distances
     dh = d["suite_d_horizon_and_variance"]["deep_horizon"]
     h_keys = ["bt_10_1p8", "bt_15_2p5", "bt_20_2p5", "bt_20_3p0"]
     h_labels = ["(10, 1.8)", "(15, 2.5)", "(20, 2.5)", "(20, 3.0)"]
@@ -159,13 +158,13 @@ def main() -> None:
         if 3.0 <= val <= 4.3:
             kw["bbox"] = {"boxstyle": "square,pad=0.06", "facecolor": "white", "edgecolor": "none", "alpha": 0.92}
         ax_d.text(bar.get_x() + bar.get_width() / 2, val + 0.55, f"{val:.1f}", **kw)
-    ax_d.axhline(5.0, color=SLATE, ls="--", lw=0.85, zorder=2.0, label="5σ threshold")
+    ax_d.axhline(5.0, color=SLATE, ls="--", lw=0.85, zorder=2.0, label="S = 5 guide")
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels(h_labels)
     ax_d.set_ylim(0.0, 29.0)
-    ax_d.set_xlabel(r"Deep blind-spot model $(k_p\,/\,h\,\mathrm{Mpc}^{-1},\,m_s)$", labelpad=2.5)
+    ax_d.set_xlabel(r"Template $(k_p\,/\,h\,\mathrm{Mpc}^{-1},\,m_s)$", labelpad=2.5)
     ax_d.set_ylabel("HERA-272 SNR vs PL (2-IC native)", labelpad=2.5)
-    panel_header(ax_d, "(d)", "Deep blind-spot horizon (20 boxes)")
+    panel_header(ax_d, "(d)", "Fixed templates (8 boxes)")
     format_box_axes(ax_d, top_ticks=True, right_ticks=True, tick_size=8.2)
     ax_d.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=INNER_SPINE, framealpha=0.92, handlelength=1.4, labelspacing=0.25)
 

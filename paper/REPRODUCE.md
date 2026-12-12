@@ -1,0 +1,80 @@
+# Reproducing the 21-cm analysis
+
+The starting snapshot was `8a34e9d`. The current reductions are identified by `20261212-v4-plinv`. All commands below start in the repository root and use Python 3.12. The two standard jobs run on CPU without cluster credentials, a simulator checkout or the original training files.
+
+## Standard jobs
+
+```sh
+python -m pip install -r paper/requirements.txt
+python paper/scripts/rebuild.py
+python paper/scripts/forecast.py --benchmark bt10
+```
+
+The first job stages all outputs before replacing any files. The second prints the ten reference coordinates, the LF, optical-depth and dark-pixel terms, the power quadratic and log normalization and their sum. At the supplied BT10 truth the CPU total is about −817.7465. Other choices are `pl`, `bt3` and `observed`. Use `--theta` followed by ten numbers in [Table I](manuscript_prd.pdf) order. The observed option uses the PL coordinates by default and omits synthetic power.
+
+```sh
+python paper/scripts/rebuild.py --inputs paper/inputs --out /tmp/prd
+python paper/scripts/qa_audit_merged.py --out /tmp/prd
+python paper/scripts/forecast.py --inputs paper/inputs --benchmark observed
+python paper/scripts/replay.py
+python -m pytest -q paper/tests
+(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex)
+```
+
+`PRD_INPUTS` and `PRD_OUTPUT` also set the numerical input directory and output root. Fixed source reports in `paper/qa`, atlas LF data and validation records are resolved from this checkout. The [artifact manifest](artifacts.json) identifies the released scripts, inputs, original training checkpoints and production sources by SHA-256. Rebuild checks the compact inputs and source tree before drawing. The [figure manifest](figures/figure_manifest.json) stores TeX order, captions, PDF and audit hashes. The audit reads PDF text with PyMuPDF and checks the Matplotlib overlap and shared-edge reports. Use the same package versions for byte comparison. PDF rendering, floating-point results and stochastic trajectories may differ across platforms.
+
+## Which likelihood was sampled?
+
+| Use | LF | Optical depth | Power |
+|---|---|---|---|
+| Legacy conditional 10D chains | 27 HST points | Synthetic, centered on the two-phase truth, width 0.007 | Synthetic two-phase template, normalized diagonal Gaussian |
+| Grid diagnostics | 34 HST/JWST points | Tiers 2 and 3 use 0.05500653 ± 0.007 | Tier 3 uses a synthetic PL reference and fixed PL variance |
+| Matched pilot | 34 HST/JWST points | Observed 0.0544 with lower and upper widths 0.0081 and 0.007 | None in D0, noiseless emulator prediction in D1 |
+
+The dark-pixel contribution is `−0.5 [max(xHI(5.9)−0.06,0)/0.05]²` in all reionization designs. The two LF tables use overlapping observations. Never combine their scores. The 10D turnover coordinate spans 8–10 in log solar masses. The separate history emulator and atlas sweeps extend to 11.
+
+The v4 sampler uses `V = sigma_obs² + (0.20 pred)² + oof_bin_floor²` and sums `−0.5 [(pred−mock)²/V + log(2πV)]` over all 272 bins. The prediction changes with the sample. Only the noise vector and emulator floor are frozen. The ensemble scatter is absent. The sampler adds `ln(t_STAR)` in log-time coordinates and removes it from the stored physical likelihood. The default break prior is uniform in `log10(kp)`. Reweight by `kp` for a uniform break prior. Reference files retaining `v3` in their names were also used by the v4 runner.
+
+The [replay](qa/likelihood_replay.json) checks 144 ordered checkpoints per main chain and the 300 archived grid solutions at their rounded parameters. The maximum absolute CPU log-likelihood differences for PL, BT10 and BT3 are 0.0160, 0.0034 and 0.0024. No determinant correction to the v4 chain weights is warranted. Older runs changed the emulator as well and cannot isolate the effect of normalization.
+
+The native comparison uses 12 independent parameter choices per branch and two phases per choice. [Phase provenance](inputs/replay_sources.json) includes the source hashes. The historical shared-variance and quadratic-only columns used an additional ensemble scatter term. For the normalized replay, swap the mean first, then evaluate the fractional term on the native mean and remove the emulator floor, then add the determinant change. LF cancels. Optical depth and the dark-pixel term use phase-averaged predictions. A common offset cancels in posterior odds. The joint median absolute deviations around each branch median are 0.736, 0.564 and 0.428. The diagnostic weight ESS values are about 6.7, 7.3 and 7.8 out of 12. The points came from older selections and neither BT set contains a nonblue point. Applying these weights to the full v4 chains would be unjustified.
+
+## Diagnostics and power projections
+
+- [Template distances](qa/template_separation.json) use the PL-side fractional error and archived noise. The one bin at `z=10` and `k=0.24384/Mpc`, the entire 24-bin slice and all 272 bins have distinct distances. The original plotting bundle and the production bundle are both retained. Instrumental regeneration of the noise array remains unverified.
+- [Grid fits](qa/profile_diagnostic.json) retain the nuisance solutions, bounds, PL and coarse-grid references, missing/failed status and boundary hits. The first two tiers used differential evolution with 48 candidates and 160 generations. The final v4 tier used 64 candidates and 160 generations for polishing, with neighboring starts and coordinate refinement. The separately saved variable-variance score was evaluated at the fixed-covariance solution. No per-cell success certificates exist. The level −2 is a descriptive guide in natural log units. It has no likelihood-ratio coverage calibration.
+- [Chain diagnostics](qa/ordered_chain_diagnostics.json) use two ensembles of interacting walkers. A 20,000-step warmup was used except for the four bootstrapped blue horizon runs. Production stores 4,000 steps at stride 40, discarding the first 400 saved steps. We check split rank and folded R-hat on ensemble means, require a maximum of 1.01 and both production length/IAT minima above 50. Bulk and tail ESS use autocorrelation of walker means. Percentile and probability Monte Carlo errors use 24 consecutive time batches per ensemble. Weight ESS measures concentration alone. [Legacy chains](qa/legacy_diagnostics.json) have their own audit for the corner plot. The older free-spectrum 8D summary lacks a recovered ordered chain.
+- [Current summaries](qa/prd_horizon_8pt_10d_summary.json) compare `ms > 0.968` with `ms <= 0.968`. Divide the posterior odds by the prior odds `3.032/0.468`. No point-null comparison is made. A one-sided sample has a null factor and unresolved uncertainty. The precision target is 0.2 for the Monte Carlo error of the natural log interval factor. Historical raw reports with `bf_bt_vs_pl` and numerical probability clamps are retained as provenance only.
+- [Power figure](figures/fig_power_spectrum_constraints_common.pdf) · [PNG](figures/fig_power_spectrum_constraints_common.png) · [pointwise arrays](qa/power_bands.npz) · [injections and posterior summaries](qa/conditioned_pilot.json). Row 1 contains historical conditional mocks. Row 2 shows the observed LF, LF plus optical depth, and D0. Rows 3 and 4 add power for two histories per shape. Filled bands show central 68% and 95% intervals from the first run. Dashed curves in the ratio panels show repeat medians and dotted curves show uniform-break medians. The gray 68% comparison is the prior in row 2 and D0 below. Orange shading starts at the 512-cell IC Nyquist frequency. This geometric marker does not establish calibration below it.
+
+The arrays use prefixes `p0` and `p1` for log-uniform and uniform break priors, `r0` and `r1` for pilot repeats, and `historic` for the eight conditional chains. Suffixes `P_Mpc3` and `log10_ratio` store percentiles 2.5, 16, 50, 84 and 97.5 in rows and the 61 shared matter wavenumbers in columns. `delta_width95_dex` gives D1 minus D0. These are correlated model projections with no simultaneous coverage guarantee. Mode 6 uses the production top-hat quadrature bounds and transfer, with `I_PL/I_BT` evaluated for every draw and injected shape. The largest absolute amplitude correction among retained draws is 0.000142953 dex. We convert k by multiplying by 0.678 and power by dividing by its cube. The illustrative [Planck 2018 VI](https://arxiv.org/abs/1807.06209) curve uses rounded values h=0.674, Ωm=0.315, Ωb h²=0.0224, ns=0.965 and σ8=0.811 with the same transfer approximation. No external bandpowers or additional independent data enter these curves.
+
+## Repeating the targeted controls
+
+```sh
+python paper/scripts/conditioned_pilot.py --seed 20261212 --out /tmp/pilot.npz
+python paper/scripts/conditioned_pilot.py --seed 20261213 --repeat /tmp/pilot.npz --out /tmp/repeat.npz
+python paper/scripts/power_projection.py
+python paper/scripts/match_histories.py
+```
+
+The last two commands read the released inputs. To analyze regenerated trajectories, copy `paper/inputs` to a scratch directory, replace `pilot.npz` and `pilot_repeat.npz` there, and set `PRD_INPUTS` to that directory and `PRD_OUTPUT` to a scratch output root. Each adaptive sequential Monte Carlo run uses 512 particles, a target incremental ESS of 60%, systematic resampling and three random-walk moves per temperature. The first archive includes every candidate and its LF, optical depth, neutral fraction, likelihood terms and pass flag. A seeded draw selects two distinct histories per shape after the LF, optical-depth and neutral-fraction cuts. The second archive reuses the exact same synthetic spectra. Two repeats expose instability and cannot estimate coverage or reliable uncertainty on rare odds.
+
+The [history-matching control](qa/history_matches.json) varies all eight PL nuisance parameters from eight starts for each BT injection. It uses the pilot data cuts, a maximum D0 log-likelihood loss of two and uniform weights at integer redshifts 6 through 15. Before inspecting power, 3, 1, 4 and 1 starts pass the 0.02 neutral-fraction RMS tolerance. Tightening it to 0.01 leaves 1, 0, 3 and 0. A constrained local search from the passing starts minimizes the common-variance power distance. Each solution records signed residuals, the distance and the change in normalized power log likelihood. The model lacks temperature and coupling histories. No solution is certified as a full history match.
+
+**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require matched thermal and ionization histories, paired native phases, independent halo abundance and bias convergence, validated response windows, tail-stratified native corrections and independent noisy coverage and false-positive experiments. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The two failed conditional chains also need new runs. Preserve the current chains when continuing them.
+
+## Rebuilding from original archives
+
+The raw chains are access-controlled. The [chain inventory](inputs/chains.json) gives exact filenames, archive directories and SHA-256 digests. The PL archive is in the CHPC project directory under `prd_review_20261210/v4_plinv_chains`. The other seven files are in `phy-gpus:prd_review_20261210/v4_plinv_chains/`. Supply local copies in one directory using the archived filenames. [Plot source hashes](inputs/plot_sources.json) identify the four additional legacy chains and the original atlas files. The compact checkpoints, contours, atlas slices and inference weights needed for the standard jobs are already included.
+
+```sh
+python paper/scripts/compute_8pt_horizon_summary.py --chains "$CHAINS" --out /tmp/summary
+python paper/scripts/compute_10d_dual_prior.py --chains "$CHAINS" --out /tmp/main.json
+python paper/scripts/legacy_diagnostics.py --chains "$CHAINS"
+python paper/scripts/freeze_plots.py --chains "$CHAINS" --atlas "$ATLAS_DATA" --out /tmp/plots
+python paper/scripts/freeze_model.py --models "$MODELS" --out /tmp/v4_inference.npz
+python paper/scripts/freeze_replays.py --chains "$CHAINS" --native "$NATIVE" --out /tmp/replays
+```
+
+The model conversion reads only the two hash-pinned training checkpoints. The native root contains `pl_v3_closedloop_manifest.npz`, `closedloop_tasks` and `chpc_supp_20261209` as listed in the phase inventory. Both aggregation commands validate every required chain before replacing their output. The three-model command writes one file. The eight-model command writes three files under its output directory. Summary regeneration is distinct from rendering the frozen reductions.

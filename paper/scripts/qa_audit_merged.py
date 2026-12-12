@@ -1,116 +1,102 @@
-"""QA audit and provenance manifest generator for all 8 streamlined PRD figures."""
-from __future__ import annotations
-
-import hashlib
-import importlib.util
+"""Check actual manuscript call order, figure bytes, PDF text and layout receipts."""
+import argparse
 import json
 from pathlib import Path
-import subprocess
-import sys
+import re
 
-MANUSCRIPT_DIR = Path("/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript")
-FIG_DIR = MANUSCRIPT_DIR / "figures"
-QA_DIR = MANUSCRIPT_DIR / "qa"
-PDF_AUDIT_SCRIPT = Path("/Users/amadeus/.gemini/config/plugins/codex-skills/skills/nature-figure/scripts/audit_pdf_text.py")
+import pymupdf
 
-FIG_SPECS = [
-    ("fig1_emulation_validation", "Fig. 1", "A3 56-run posterior direct validation and 10D psx_8seed_ft 24-draw native closed-loop audit", True),
-    ("fig2_lf", "Fig. 2", "Observed z=6-10 UV luminosity functions and benchmark BT fits (unified palette)", True),
-    ("fig3_3tier_attribution", "Fig. 3", "Single-panel overlaid three-tier (k_p, m_s) exclusion contours across HST+JWST UV LF (4D), +tau_e+x_HI (6D), and +HERA-272 (8D)", True),
-    ("fig4_park_corner", "Fig. 4", "Park+19-style 6D corner (UV LF -> +tau+xHI -> +HERA-272 PS) with UV LF, xHI, and z=10 PS quartet", True),
-    ("fig5_atlas_5field_slices", "Fig. 5", "21cmFAST-beta 5-field 256x256 2D spatial slices (Matched PL vs BT10 vs BT10_4 at z=14.35 & z=8.17)", True),
-    ("fig6_atlas_and_ps", "Fig. 6", "55-run global evolution, orthogonal trough plane, and k=0.24 Mpc^-1 21-cm PS redshift evolution", True),
-    ("fig7_10d_kpms_and_pk", "Fig. 7", "Full 10D HERA-272 (k_p, m_s) dual-prior posteriors and reconstructed P_lin(k)/P_PL(k)", True),
-    ("fig8_supp_systematics", "Fig. 8", "103-box CHPC systematics, resolution/volume convergence, k_max UV cutoff, and deep blind-spot horizon", True),
-]
+from products import PAPER, OUTPUT, sha, write_json
 
 
-def _sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def main() -> None:
-    QA_DIR.mkdir(parents=True, exist_ok=True)
-    pymupdf_available = importlib.util.find_spec("fitz") is not None
-
-    manifest_items = []
-    qa_lines = [
-        "# Streamlined 8-Figure PRD Manuscript QA Report",
-        "",
-        f"- **PyMuPDF (`fitz`) installed locally**: `{pymupdf_available}`",
-        "",
-        "| Figure | PDF | New/Check BBox & Align | Text Overlaps | Page Clippings | PDF Min Font (pt) | PDF Status | Overall |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    all_pass = True
-
-    for name, fnum, desc, has_new_checks in FIG_SPECS:
-        pdf_path = FIG_DIR / f"{name}.pdf"
-        if not pdf_path.exists():
-            raise FileNotFoundError(f"Missing figure PDF: {pdf_path}")
-
-        proc = subprocess.run(
-            [sys.executable, str(PDF_AUDIT_SCRIPT), str(pdf_path), "--min-pt", "7.0", "--json"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        (QA_DIR / f"{name}.pdf_audit.json").write_text(proc.stdout)
-        pdf_audit = json.loads(proc.stdout)
-        min_pt = float(pdf_audit["minimum_found_pt"])
-        below_cnt = int(pdf_audit["below_minimum_count"])
-        pdf_status = "PASS" if (proc.returncode == 0 and below_cnt == 0 and min_pt >= 7.0) else "FAIL"
-
-        if has_new_checks:
-            align_data = json.loads((FIG_DIR / f"{name}.alignment.json").read_text())
-            bbox_data = json.loads((FIG_DIR / f"{name}.bbox_check.json").read_text())
-            align_v = align_data.get("verdict")
-            ov = int(bbox_data.get("overlap_count", 1))
-            cl = int(bbox_data.get("clipping_count", 1))
-            check_ok = (align_v in ("PASS", "NOT APPLICABLE") and bbox_data.get("verdict") == "PASS" and ov == 0 and cl == 0)
-            align_str = f"PASS (`{align_v}`)" if check_ok else f"FAIL (`{align_v}`)"
-        else:
-            check_ok = True
-            align_str = "Upstream audited"
-            ov = 0
-            cl = 0
-
-        fig_pass = (pdf_status == "PASS") and check_ok
-        if not fig_pass:
-            all_pass = False
-
-        qa_lines.append(
-            f"| {fnum} | `{name}.pdf` | {align_str} | {ov} | {cl} | {min_pt:.2f} | {pdf_status} | **{'PASS' if fig_pass else 'FAIL'}** |"
-        )
-        item = {
-            "figure_number": fnum,
-            "name": name,
-            "pdf": f"figures/{name}.pdf",
-            "pdf_sha256": _sha256(pdf_path),
-            "description": desc,
-            "min_font_pt": min_pt,
-            "pdf_audit_status": pdf_status,
-            "qa_pass": fig_pass,
-        }
-        png_path = FIG_DIR / f"{name}.png"
-        if png_path.exists():
-            item["png"] = f"figures/{name}.png"
-            item["png_sha256"] = _sha256(png_path)
-        manifest_items.append(item)
-
-    qa_lines.extend(["", f"**QA_OVERALL_PASS**: `{all_pass}`"])
-    (QA_DIR / "QA_REPORT.md").write_text("\n".join(qa_lines) + "\n")
-    (MANUSCRIPT_DIR / "figure_manifest.json").write_text(
-        json.dumps({"qa_overall_pass": all_pass, "pymupdf_available": pymupdf_available, "figures": manifest_items}, indent=2) + "\n"
+def figures(tex):
+    calls = re.findall(
+        r"^\\fig(column|wide)\{([^{}]+\.pdf)\}\{(.+)\}\{([^{}]+)\}\s*$", tex.read_text(), re.MULTILINE
     )
-    print(f"QA_OVERALL_PASS={all_pass} ({len(FIG_SPECS)} figures)")
-    if not all_pass:
-        sys.exit(1)
+    if (
+        not calls
+        or len({c[1] for c in calls}) != len(calls)
+        or len(calls) != len(re.findall(r"^\\fig(?:column|wide)\{", tex.read_text(), re.MULTILINE))
+    ):
+        raise ValueError("Missing, duplicate or malformed figure call")
+    return [
+        dict(number=i, width=w, filename=f, label=label, caption=caption)
+        for i, (w, f, caption, label) in enumerate(calls, 1)
+    ]
+
+
+def pdf_stats(pdf):
+    with pymupdf.open(pdf) as doc:
+        if len(doc) != 1:
+            raise ValueError(f"Expected one page in {pdf}")
+        page = doc[0]
+        spans = [
+            s
+            for b in page.get_text("dict")["blocks"]
+            for line in b.get("lines", [])
+            for s in line["spans"]
+            if s["text"].strip()
+        ]
+        pt = min(s["size"] for s in spans)
+        if pt < 6.999:
+            raise ValueError(f"Text smaller than 7 pt in {pdf} ({pt:.3f})")
+        return dict(
+            sha256=sha(pdf),
+            minimum_required_pt=7.0,
+            minimum_found_pt=round(pt, 3),
+            spans=len(spans),
+            width_mm=round(page.rect.width * 25.4 / 72, 3),
+        )
+
+
+def audit(root, *, generate=False):
+    fig, qa = root / "figures", root / "qa"
+    items = figures(PAPER / "manuscript_prd.tex")
+    lines = [
+        "# Figure checks in manuscript order",
+        "",
+        "| No. | File | Min. text (pt) | Layout |",
+        "|---:|---|---:|---|",
+    ]
+    for item in items:
+        pdf = fig / item["filename"]
+        stats = pdf_stats(pdf)
+        receipt = qa / (pdf.stem + ".pdf_audit.json")
+        if generate:
+            stats.update(
+                bbox=json.loads(pdf.with_suffix(".bbox_check.json").read_text()),
+                alignment=json.loads(pdf.with_suffix(".alignment.json").read_text()),
+            )
+        else:
+            old = json.loads(receipt.read_text())
+            stats.update(bbox=old["bbox"], alignment=old["alignment"])
+            if stats != old:
+                raise ValueError(f"Stale PDF audit for {pdf.name}")
+        if stats["bbox"]["verdict"] != "PASS" or stats["alignment"]["verdict"] != "PASS":
+            raise ValueError(f"Failed layout for {pdf.name}")
+        if generate:
+            write_json(receipt, stats)
+        item.update(sha256=stats["sha256"], receipt_sha256=sha(receipt))
+        lines.append(f"| {item['number']} | {pdf.name} | {stats['minimum_found_pt']:.2f} | PASS |")
+    manifest = fig / "figure_manifest.json"
+    report = qa / "QA_REPORT.md"
+    lines += [
+        "",
+        f"All {len(items)} manuscript PDFs passed. Source filenames retain legacy numbering.",
+        "The checks cover extracted PDF text, Matplotlib bounding boxes and shared panel edges.",
+        "The separate pilot projection is excluded from manuscript numbering.",
+        "",
+    ]
+    if generate:
+        write_json(manifest, items)
+        report.write_text("\n".join(lines))
+    elif json.loads(manifest.read_text()) != items or report.read_text() != "\n".join(lines):
+        raise ValueError("Stale manuscript figure manifest or report")
+    print(f"{len(items)} figure checks passed")
+    return items
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, default=OUTPUT)
+    audit(p.parse_args().out)

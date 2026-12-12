@@ -1,0 +1,23 @@
+{
+  "version": "20261212-v4-plinv",
+  "sha256": {
+    "chain_horizon_bt_10_1p8_v3_norm.npz": "7e1fccb9f64e361f9806097c44dadb8da8efb414abc23116546a14e9784ee692",
+    "chain_horizon_bt_15_2p5_v3_norm.npz": "da0692cfa11866b29b704b5695a489795723f42e8a3d7d55f51b6916c5173277",
+    "chain_horizon_bt_20_2p5_v3_norm.npz": "42ae642d7599ee464d0bc3f86fea7458ba2459833132233600f0b07ab950a08c",
+    "chain_horizon_bt_20_3p0_v3_norm.npz": "8887a2a889a0d8c7836d6e0d0118b3ee265e4b34fdd6560f3f524d5c33af2c22",
+    "chain_horizon_rt_5_0p5_v3_norm.npz": "afc52daabf4d0f5d27f50c5bd9e10155e34d2158aadb96d482662e2972a35f5f",
+    "chain_mf10d_bt10_v3_norm.npz": "d6796599870ae4f79faa5c44d34f2529b86ecc5111523e3de285dd311c8ba8a0",
+    "chain_mf10d_bt3_v3_norm.npz": "34d1f22543353ccb0a01550d70112bffde2a5159130f1145020dd2c3f3665ce6",
+    "chain_mf10d_pl_v3_norm.npz": "e56f6710c873e229c6a8fb3dc6b31ab2ce03ceab7b40908f988b789eaf4815fe"
+  },
+  "ordered_axes": [
+    "saved_step",
+    "ensemble",
+    "walker",
+    "parameter"
+  ],
+  "locations": {
+    "pl": "CHPC/project/tkcastrosim/HNHuang/prd_review_20261210/v4_plinv_chains",
+    "others": "phy-gpus:prd_review_20261210/v4_plinv_chains/"
+  }
+}
