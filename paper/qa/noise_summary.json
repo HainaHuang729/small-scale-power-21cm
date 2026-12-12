@@ -1,0 +1,6630 @@
+{
+  "fits_sha256": "29106e2b57e09cb07bb340e0893487908694ae9450e9ce94b88ae4e3b4c7b396",
+  "baseline_sha256": "43636e10b17f2b92ad81e6e64a387dcf05fdac62061c065233a87892d54c9fcc",
+  "k_h_Mpc": [
+    20.0,
+    30.0
+  ],
+  "D0": {
+    "log": {
+      "pblue": 0.901875,
+      "quantiles": [
+        [
+          -0.10727634624948548,
+          0.3794274738733972,
+          1.1722525984995287
+        ],
+        [
+          -0.15138835163149134,
+          0.5188951938273043,
+          1.561494874426738
+        ]
+      ],
+      "contains": null,
+      "nonblue": 3768,
+      "weight_ess": 38400.0,
+      "width95_dex": [
+        1.2795289447490141,
+        1.7128832260582294
+      ],
+      "blue_mcse": 0.0036232803996473417,
+      "log_interval_bf": 0.3497243025809469,
+      "log_interval_bf_mcse": 0.040942647894280725,
+      "sampling_pass": true
+    },
+    "linear": {
+      "pblue": 0.8625361481279185,
+      "quantiles": [
+        [
+          -0.07094491173994515,
+          0.03415866133325783,
+          1.1022608851387614
+        ],
+        [
+          -0.12044991893213364,
+          0.22798362839544933,
+          1.4867364235125906
+        ]
+      ],
+      "contains": null,
+      "nonblue": 3768,
+      "weight_ess": 20361.942775265397,
+      "width95_dex": [
+        1.1732057968787066,
+        1.6071863424447241
+      ],
+      "blue_mcse": 0.006121578041698879,
+      "log_interval_bf": -0.03199337901217003,
+      "log_interval_bf_mcse": 0.05162945924787725,
+      "sampling_pass": true
+    }
+  },
+  "targets": {
+    "D1_pl_0": {
+      "truth": [
+        0.0,
+        0.0
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 2.859997891846433e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.0028817133548055818,
+            "maximum_quantile_gap_dex": 0.017177972976347544,
+            "passed": true
+          },
+          "min_ess": 75793.40059913936,
+          "max_weight": 2.317630962308831e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.0002128175149577194,
+            "maximum_quantile_gap_dex": 0.0016285698981092778,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {},
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 3060.1654031002536,
+            "max_weight": 0.004343509501500112,
+            "attempts": 32,
+            "failed_reweighting": [],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1191.1929028995194,
+            "max_weight": 0.007710249249694829,
+            "attempts": 32,
+            "failed_reweighting": [
+              20
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 31,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.0,
+                0.03125
+              ],
+              "wilson_envelope": [
+                0,
+                0.15744263820012558
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.6963333333333334,
+          "quantiles": [
+            [
+              -0.1601608701332971,
+              2.2475450104357417e-10,
+              0.31913873624536826
+            ],
+            [
+              -0.2171949907435015,
+              0.06807358476695062,
+              0.5241450671273055
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 18220,
+          "weight_ess": 60000.0,
+          "width_change_vs_d0": [
+            -0.8002293383703487,
+            -0.9715431681874225
+          ],
+          "width95_dex": [
+            0.47929960637866537,
+            0.7413400578708069
+          ],
+          "blue_mcse": 0.004482545321621018,
+          "log_interval_bf": -1.038611586548008,
+          "log_interval_bf_mcse": 0.021198756275797887,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.36265,
+          "quantiles": [
+            [
+              -0.24957968467599226,
+              -0.025464822249307354,
+              0.1751917269620206
+            ],
+            [
+              -0.3200802110743019,
+              -0.05289606825635871,
+              0.3289693150997389
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 38241,
+          "weight_ess": 60000.0,
+          "width95_dex": [
+            0.42477141163801285,
+            0.6490495261740408
+          ],
+          "blue_mcse": 0.0037972832266479246,
+          "log_interval_bf": -2.4323902242641244,
+          "log_interval_bf_mcse": 0.016428855847436266,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.8547575331110013,
+          -1.0638336998841886
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.006467400597115758,
+            "maximum_quantile_gap_dex": 0.018640046750293182,
+            "passed": true
+          },
+          "min_ess": 57598.76690956713,
+          "max_weight": 5.625473197525237e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.0005189845982308539,
+            "maximum_quantile_gap_dex": 0.001960288093145801,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {},
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 6256.094450579342,
+            "max_weight": 0.0022955911663449214,
+            "attempts": 32,
+            "failed_reweighting": [],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 2863.1222916357024,
+            "max_weight": 0.003673145889678372,
+            "attempts": 32,
+            "failed_reweighting": [],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.7425273673353208,
+          "quantiles": [
+            [
+              -0.11629822957952224,
+              -5.121767756105502e-10,
+              0.2684510846475363
+            ],
+            [
+              -0.17450671899214953,
+              0.06280741385964554,
+              0.508572646256817
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 18220,
+          "weight_ess": 44024.694232973095,
+          "width_change_vs_d0": [
+            -0.788456482651648,
+            -0.9241069771957576
+          ],
+          "width95_dex": [
+            0.38474931422705855,
+            0.6830793652489665
+          ],
+          "blue_mcse": 0.0037763560375675986,
+          "log_interval_bf": -0.8093631560246526,
+          "log_interval_bf_mcse": 0.01975283310688439,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.4712402315147626,
+          "quantiles": [
+            [
+              -0.21491248556465986,
+              -2.793899868668381e-09,
+              0.15663668091111907
+            ],
+            [
+              -0.2834944322589787,
+              -0.004694803065923414,
+              0.358704571452794
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 38241,
+          "weight_ess": 41361.58651847132,
+          "width95_dex": [
+            0.37154916647577896,
+            0.6421990037117726
+          ],
+          "blue_mcse": 0.004287463734810309,
+          "log_interval_bf": -1.9836756460447866,
+          "log_interval_bf_mcse": 0.017206783533234217,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.8016566304029277,
+          -0.9649873387329515
+        ]
+      }
+    },
+    "D1_pl_1": {
+      "truth": [
+        0.0,
+        0.0
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 3.291062546395551e-05,
+        "check0": 3.7989225347700994e-05,
+        "repair": 3.537815234722075e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.0029084028479812174,
+            "maximum_quantile_gap_dex": 0.030985806984582753,
+            "passed": true
+          },
+          "min_ess": 78032.90117596205,
+          "max_weight": 2.2464381274506457e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.0009725731836706109,
+            "maximum_quantile_gap_dex": 0.001666340454489601,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "0": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.01708764556234965,
+              "maximum_quantile_gap_dex": 0.014290697227828608,
+              "passed": true
+            }
+          },
+          "4": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.017698263703812778,
+              "maximum_quantile_gap_dex": 0.027988599581742046,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 3700.6865811045336,
+            "max_weight": 0.004258285575315098,
+            "attempts": 32,
+            "failed_reweighting": [
+              4
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1969.0230569618934,
+            "max_weight": 0.008791309241522676,
+            "attempts": 32,
+            "failed_reweighting": [
+              4,
+              5
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 30,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.0,
+                0.0625
+              ],
+              "wilson_envelope": [
+                0,
+                0.20147123144154583
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.7437666666666667,
+          "quantiles": [
+            [
+              -0.15525095089102856,
+              0.012563985082731328,
+              0.48727983343669673
+            ],
+            [
+              -0.2110076658649225,
+              0.10502127271397288,
+              0.771484045267136
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 15374,
+          "weight_ess": 60000.0,
+          "width_change_vs_d0": [
+            -0.6369981604212889,
+            -0.7303915149261709
+          ],
+          "width95_dex": [
+            0.6425307843277253,
+            0.9824917111320585
+          ],
+          "blue_mcse": 0.00601784383682764,
+          "log_interval_bf": -0.8028705729592442,
+          "log_interval_bf_mcse": 0.0315768334553582,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.6879166666666666,
+          "quantiles": [
+            [
+              -0.1834381457451852,
+              3.561069331362205e-10,
+              0.4231508399000186
+            ],
+            [
+              -0.24200357933406924,
+              0.06959542952974393,
+              0.6684753375168317
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 18725,
+          "weight_ess": 60000.0,
+          "width95_dex": [
+            0.6065889856452038,
+            0.910478916850901
+          ],
+          "blue_mcse": 0.006039014660326041,
+          "log_interval_bf": -1.0781119904417074,
+          "log_interval_bf_mcse": 0.028129348676068793,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.6729399591038103,
+          -0.8024043092073284
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.003423797437116183,
+            "maximum_quantile_gap_dex": 0.025528750446112247,
+            "passed": true
+          },
+          "min_ess": 54294.55272125192,
+          "max_weight": 4.7414964320310985e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.00103965122151628,
+            "maximum_quantile_gap_dex": 0.0036433422873380916,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "0": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.021938407705060392,
+              "maximum_quantile_gap_dex": 0.006399776049625383,
+              "passed": true
+            }
+          },
+          "4": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.017539998344530905,
+              "maximum_quantile_gap_dex": 0.022028963221119247,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 2574.2910402719167,
+            "max_weight": 0.005568207179645268,
+            "attempts": 32,
+            "failed_reweighting": [
+              4
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 2311.4924785402886,
+            "max_weight": 0.004972090161426941,
+            "attempts": 32,
+            "failed_reweighting": [
+              4
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 31,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.0,
+                0.03125
+              ],
+              "wilson_envelope": [
+                0,
+                0.15744263820012558
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.7678839929467787,
+          "quantiles": [
+            [
+              -0.1008292778735795,
+              -1.8238897338799943e-10,
+              0.42944464494636037
+            ],
+            [
+              -0.15984945811592463,
+              0.07496909433598885,
+              0.7377050218852156
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 15374,
+          "weight_ess": 43202.42887287784,
+          "width_change_vs_d0": [
+            -0.6429318740587667,
+            -0.7096318624435839
+          ],
+          "width95_dex": [
+            0.5302739228199399,
+            0.8975544800011402
+          ],
+          "blue_mcse": 0.005321698497498001,
+          "log_interval_bf": -0.672108057051404,
+          "log_interval_bf_mcse": 0.029857233202553214,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.7267766721744408,
+          "quantiles": [
+            [
+              -0.12326742191406352,
+              -4.6524348226254146e-10,
+              0.362373707490004
+            ],
+            [
+              -0.18220978059313478,
+              0.053266653712046114,
+              0.6261196710924783
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 18725,
+          "weight_ess": 41506.97474955754,
+          "width95_dex": [
+            0.48564112940406756,
+            0.8083294516856131
+          ],
+          "blue_mcse": 0.005312091332769267,
+          "log_interval_bf": -0.8901797228676325,
+          "log_interval_bf_mcse": 0.0267514161698208,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.6875646674746391,
+          -0.798856890759111
+        ]
+      }
+    },
+    "D1_bt10_0": {
+      "truth": [
+        0.46117780845558254,
+        0.7309496173288862
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 3.079678708672873e-05,
+        "check0": 2.257436904073984e-05,
+        "repair": 1.2196660236440948e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.00029952031485080965,
+            "maximum_quantile_gap_dex": 0.010328798968007341,
+            "passed": true
+          },
+          "min_ess": 77037.62121536637,
+          "max_weight": 2.1243629571248747e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 4.038950844642564e-05,
+            "maximum_quantile_gap_dex": 0.0019051613132488043,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "0": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.00011190794892368405,
+              "maximum_quantile_gap_dex": 0.01692767724338795,
+              "passed": true
+            }
+          },
+          "16": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.013232535272863166,
+              "maximum_quantile_gap_dex": 0.03399667337140677,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 1815.8635492997496,
+            "max_weight": 0.003335855597109954,
+            "attempts": 32,
+            "failed_reweighting": [],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 31,
+              "no": 1,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.96875,
+                0.96875
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                0.9944621398359969
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 812.7428354566922,
+            "max_weight": 0.006636913399030955,
+            "attempts": 32,
+            "failed_reweighting": [
+              16
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 30,
+              "no": 1,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.9375,
+                0.96875
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                0.9944621398359969
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.9989,
+          "quantiles": [
+            [
+              -3.6737392442676743e-09,
+              0.45509833260040566,
+              1.0852948236515962
+            ],
+            [
+              0.11178954228288318,
+              0.581799399771888,
+              1.4676948550121616
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 66,
+          "weight_ess": 60000.0,
+          "width_change_vs_d0": [
+            -0.19423411742367858,
+            -0.356977913328951
+          ],
+          "width95_dex": [
+            1.0852948273253356,
+            1.3559053127292784
+          ],
+          "blue_mcse": 0.00020424244379024355,
+          "log_interval_bf": 4.942835042889173,
+          "log_interval_bf_mcse": 0.18587941625810703,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.99945,
+          "quantiles": [
+            [
+              -3.8564967066663605e-09,
+              0.48429200505199427,
+              1.1207890043679904
+            ],
+            [
+              0.13310750476352093,
+              0.6135832424139083,
+              1.510447532695824
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 33,
+          "weight_ess": 60000.0,
+          "width95_dex": [
+            1.1207890082244871,
+            1.3773400279323031
+          ],
+          "blue_mcse": 0.00014999999999999955,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": 0.27287735527264684,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.158739936524527,
+          -0.33554319812592626
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.0013273256199514138,
+            "maximum_quantile_gap_dex": 0.015048230622948529,
+            "passed": true
+          },
+          "min_ess": 39018.157937490454,
+          "max_weight": 0.00010420813649601056,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 7.166275343262196e-05,
+            "maximum_quantile_gap_dex": 0.005123355468888535,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "0": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.0001044322621283067,
+              "maximum_quantile_gap_dex": 0.018877756282126755,
+              "passed": true
+            }
+          },
+          "16": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.016290991243936404,
+              "maximum_quantile_gap_dex": 0.02376416581500894,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 847.9778111377641,
+            "max_weight": 0.008351963816433938,
+            "attempts": 32,
+            "failed_reweighting": [
+              16
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 29,
+              "no": 3,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.90625,
+                0.90625
+              ],
+              "wilson_envelope": [
+                0.7578184527161214,
+                0.9675984487016337
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 444.65504859876063,
+            "max_weight": 0.01475250916399668,
+            "attempts": 32,
+            "failed_reweighting": [
+              12,
+              16
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 29,
+              "no": 1,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.90625,
+                0.96875
+              ],
+              "wilson_envelope": [
+                0.7578184527161214,
+                0.9944621398359969
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.9969809296138131,
+          "quantiles": [
+            [
+              -9.510377586441142e-09,
+              0.3511954366247532,
+              1.0852948236515962
+            ],
+            [
+              0.02800410741164684,
+              0.542918906743922,
+              1.4888982341896995
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 66,
+          "weight_ess": 31496.63380475948,
+          "width_change_vs_d0": [
+            -0.08791096371673279,
+            -0.1462922156666715
+          ],
+          "width95_dex": [
+            1.0852948331619738,
+            1.4608941267780526
+          ],
+          "blue_mcse": 0.0006710725190374927,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": 0.22295096944126966,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.9982876660234908,
+          "quantiles": [
+            [
+              -9.621050818208922e-09,
+              0.37318906126287643,
+              1.1191434946041294
+            ],
+            [
+              0.04773733489193729,
+              0.5706551681370786,
+              1.5256978587897236
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 33,
+          "weight_ess": 30648.352645627845,
+          "width95_dex": [
+            1.1191435042251803,
+            1.4779605238977864
+          ],
+          "blue_mcse": 0.0006459217803764698,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": 0.37786420185042546,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.054062292653526356,
+          -0.1292258185469377
+        ]
+      }
+    },
+    "D1_bt10_1": {
+      "truth": [
+        0.46117780845558254,
+        0.7309496173288862
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 3.7423655726342986e-05,
+        "repair": 2.7830971816911187e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.001054497493626294,
+            "maximum_quantile_gap_dex": 0.007774250657999637,
+            "passed": true
+          },
+          "min_ess": 76450.43907512621,
+          "max_weight": 2.1577379500390135e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 3.820455489211838e-05,
+            "maximum_quantile_gap_dex": 0.0024855473608891288,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "15": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 8.386132174131866e-06,
+              "maximum_quantile_gap_dex": 0.011138697345924986,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 2715.359775817188,
+            "max_weight": 0.0034033940645375117,
+            "attempts": 32,
+            "failed_reweighting": [
+              15
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                null,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                null,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                null,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 8,
+              "no": 22,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.25,
+                0.3125
+              ],
+              "wilson_envelope": [
+                0.1325240091850904,
+                0.48566678300955407
+              ]
+            },
+            "contains30": {
+              "yes": 10,
+              "no": 21,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.3125,
+                0.34375
+              ],
+              "wilson_envelope": [
+                0.17952541633609734,
+                0.5168891202103777
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1539.6506981290272,
+            "max_weight": 0.005719891890742198,
+            "attempts": 32,
+            "failed_reweighting": [
+              15
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                null,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                null,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 10,
+              "no": 20,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.3125,
+                0.375
+              ],
+              "wilson_envelope": [
+                0.17952541633609734,
+                0.5474559264692255
+              ]
+            },
+            "contains30": {
+              "yes": 10,
+              "no": 19,
+              "unresolved": 3,
+              "fraction_bounds": [
+                0.3125,
+                0.40625
+              ],
+              "wilson_envelope": [
+                0.17952541633609734,
+                0.5773997512461713
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 31,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.0,
+                0.03125
+              ],
+              "wilson_envelope": [
+                0,
+                0.15744263820012558
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.84745,
+          "quantiles": [
+            [
+              -0.13119194755970176,
+              0.08096258060661542,
+              0.6319349099257429
+            ],
+            [
+              -0.17929433206719775,
+              0.2191366560158541,
+              0.9757858304405297
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 9153,
+          "weight_ess": 60000.0,
+          "width_change_vs_d0": [
+            -0.5164020872635695,
+            -0.557803063550502
+          ],
+          "width95_dex": [
+            0.7631268574854446,
+            1.1550801625077274
+          ],
+          "blue_mcse": 0.003008640937342822,
+          "log_interval_bf": -0.1537700215432305,
+          "log_interval_bf_mcse": 0.023272554953253713,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.6753,
+          "quantiles": [
+            [
+              -0.21118409338691407,
+              5.970302261107328e-11,
+              0.4181023107275193
+            ],
+            [
+              -0.2731496248004245,
+              0.06027668821974218,
+              0.6897938507817174
+            ]
+          ],
+          "contains": [
+            false,
+            false
+          ],
+          "nonblue": 19482,
+          "weight_ess": 60000.0,
+          "width95_dex": [
+            0.6292864041144334,
+            0.9629434755821419
+          ],
+          "blue_mcse": 0.0038746637691122955,
+          "log_interval_bf": -1.1362540933726195,
+          "log_interval_bf_mcse": 0.01767075003183198,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.6502425406345808,
+          -0.7499397504760875
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 0.001115791331144922,
+            "maximum_quantile_gap_dex": 0.0067534345890521985,
+            "passed": true
+          },
+          "min_ess": 54755.552421535074,
+          "max_weight": 4.588810767663148e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.00016470580719052386,
+            "maximum_quantile_gap_dex": 0.0020459205528059465,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "15": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.006259509984632761,
+              "maximum_quantile_gap_dex": 0.012891889313383864,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 2244.170052801874,
+            "max_weight": 0.006521700726536639,
+            "attempts": 32,
+            "failed_reweighting": [
+              15
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                null,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 4,
+              "no": 27,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.125,
+                0.15625
+              ],
+              "wilson_envelope": [
+                0.04970134387480073,
+                0.31754149597530396
+              ]
+            },
+            "contains30": {
+              "yes": 7,
+              "no": 24,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.21875,
+                0.25
+              ],
+              "wilson_envelope": [
+                0.11023836252604187,
+                0.42106558994244486
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 32,
+              "unresolved": 0,
+              "fraction_bounds": [
+                0.0,
+                0.0
+              ],
+              "wilson_envelope": [
+                0,
+                0.1071791982550706
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1311.4495508138446,
+            "max_weight": 0.011026567318659154,
+            "attempts": 32,
+            "failed_reweighting": [
+              15
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                null,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                false
+              ],
+              [
+                null,
+                true,
+                false
+              ],
+              [
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ]
+            ],
+            "contains20": {
+              "yes": 5,
+              "no": 25,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.15625,
+                0.21875
+              ],
+              "wilson_envelope": [
+                0.06864420282505708,
+                0.3875499364924353
+              ]
+            },
+            "contains30": {
+              "yes": 8,
+              "no": 22,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.25,
+                0.3125
+              ],
+              "wilson_envelope": [
+                0.1325240091850904,
+                0.48566678300955407
+              ]
+            },
+            "above95": {
+              "yes": 0,
+              "no": 31,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.0,
+                0.03125
+              ],
+              "wilson_envelope": [
+                0,
+                0.15744263820012558
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 0.8635590361331176,
+          "quantiles": [
+            [
+              -0.07226182219110083,
+              5.580288032858928e-10,
+              0.5772218503224651
+            ],
+            [
+              -0.12175133988862953,
+              0.16456010332361146,
+              0.9336174037291618
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 9153,
+          "weight_ess": 43666.521352300195,
+          "width_change_vs_d0": [
+            -0.5237221243651407,
+            -0.5518175988269327
+          ],
+          "width95_dex": [
+            0.649483672513566,
+            1.0553687436177914
+          ],
+          "blue_mcse": 0.0034966175853402485,
+          "log_interval_bf": -0.0233392090986273,
+          "log_interval_bf_mcse": 0.029676407486183567,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.7363222142862097,
+          "quantiles": [
+            [
+              -0.1326832544531878,
+              -4.04762846432112e-10,
+              0.3551856626890332
+            ],
+            [
+              -0.19101909298425665,
+              0.057424974350442484,
+              0.6488804498347024
+            ]
+          ],
+          "contains": [
+            false,
+            false
+          ],
+          "nonblue": 19482,
+          "weight_ess": 43907.23549498454,
+          "width95_dex": [
+            0.48786891714222097,
+            0.8398995428189591
+          ],
+          "blue_mcse": 0.0036017476032919314,
+          "log_interval_bf": -0.8415694858277245,
+          "log_interval_bf_mcse": 0.018551192410176314,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.6853368797364856,
+          -0.7672867996257651
+        ]
+      }
+    },
+    "D1_bt3_0": {
+      "truth": [
+        0.8502671056690112,
+        1.0319932850144742
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 1.1965963267357438e-05,
+        "repair": 2.018995894559339e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 1.0604677342929136e-05,
+            "maximum_quantile_gap_dex": 0.01637724870887125,
+            "passed": true
+          },
+          "min_ess": 76549.75005636583,
+          "max_weight": 2.1573791570340266e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 5.2388638278055844e-05,
+            "maximum_quantile_gap_dex": 0.003290351279161108,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "29": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 2.5715362724998414e-05,
+              "maximum_quantile_gap_dex": 0.0432591004843601,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 1559.9130729078456,
+            "max_weight": 0.008605856145804322,
+            "attempts": 32,
+            "failed_reweighting": [
+              29
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1149.4590008341333,
+            "max_weight": 0.010194410184604994,
+            "attempts": 32,
+            "failed_reweighting": [
+              29
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              0.09769037034165062,
+              0.6960175614729404,
+              1.3342051894378009
+            ],
+            [
+              0.2801051709202168,
+              0.8731154218149557,
+              1.7865544850377952
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 72000.0,
+          "width_change_vs_d0": [
+            -0.043014125652864,
+            -0.20643391194065086
+          ],
+          "width95_dex": [
+            1.2365148190961501,
+            1.5064493141175785
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.99985,
+          "quantiles": [
+            [
+              -2.575155416142722e-09,
+              0.6146354123748518,
+              1.2105967603724668
+            ],
+            [
+              0.1936545856656621,
+              0.7816690488784277,
+              1.6307575079686518
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 9,
+          "weight_ess": 60000.0,
+          "width95_dex": [
+            1.2105967629476222,
+            1.4371029223029896
+          ],
+          "blue_mcse": 6.08911279957845e-05,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": 0.40600175356831,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.06893218180139193,
+          -0.27578030375523976
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 2.7468755600446038e-05,
+            "maximum_quantile_gap_dex": 0.04081804113995302,
+            "passed": true
+          },
+          "min_ess": 40330.13812448022,
+          "max_weight": 0.0001132601942257652,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 0.00023568927040074072,
+            "maximum_quantile_gap_dex": 0.003522663317768071,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "29": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 9.954618625152012e-05,
+              "maximum_quantile_gap_dex": 0.04659334124228459,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 996.884371628121,
+            "max_weight": 0.007766391277576693,
+            "attempts": 32,
+            "failed_reweighting": [
+              29
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 32,
+              "no": 0,
+              "unresolved": 0,
+              "fraction_bounds": [
+                1.0,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8928208017449293,
+                1
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 851.0024214651218,
+            "max_weight": 0.00819127381922415,
+            "attempts": 32,
+            "failed_reweighting": [
+              29
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 31,
+              "no": 0,
+              "unresolved": 1,
+              "fraction_bounds": [
+                0.96875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.8425573617998744,
+                1
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              -8.941277079510491e-09,
+              0.66978628279285,
+              1.3483680779662925
+            ],
+            [
+              0.14011325896962057,
+              0.9101880523549007,
+              1.8089845925258141
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 41118.34999400691,
+          "width_change_vs_d0": [
+            0.17516229002886297,
+            0.06168499111146941
+          ],
+          "width95_dex": [
+            1.3483680869075696,
+            1.6688713335561935
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 0.9995136110886282,
+          "quantiles": [
+            [
+              -9.730395878978405e-09,
+              0.5438418611202361,
+              1.2143553314787239
+            ],
+            [
+              0.06869573258119462,
+              0.7688233820031978,
+              1.651232735227637
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 9,
+          "weight_ess": 32665.147313483,
+          "width95_dex": [
+            1.2143553412091197,
+            1.5825370026464425
+          ],
+          "blue_mcse": 0.0002577245492701119,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": 0.5301312562954908,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          0.04114954433041307,
+          -0.024649339798281655
+        ]
+      }
+    },
+    "D1_bt3_1": {
+      "truth": [
+        0.8502671056690112,
+        1.0319932850144742
+      ],
+      "cpu_max_abs_logL_delta": {
+        "centroids": 9.153078394774639e-05,
+        "restart": 0.00010845493807210005,
+        "fix4": 7.650961720173655e-05,
+        "retrain4": 6.54374325677054e-05,
+        "fix6": 6.89724502080935e-05,
+        "retrain6": 9.643811267778801e-05,
+        "fix9": 4.5684916358368355e-05,
+        "retrain9": 5.957790767752158e-05,
+        "fix11": 8.453463078694767e-05,
+        "retrain11": 4.441536043486849e-05,
+        "fix21": 5.532126374419022e-05,
+        "retrain21": 3.394160034986271e-05
+      },
+      "log": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 2.6493459938103925e-06,
+            "maximum_quantile_gap_dex": 0.011040888810208038,
+            "passed": true
+          },
+          "min_ess": 84303.35547607842,
+          "max_weight": 2.2286199138219976e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 1.3949493229414855e-06,
+            "maximum_quantile_gap_dex": 0.0016156776809312934,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "4": {
+            "reweighting_pass": false,
+            "direct_pass": false,
+            "comparison": {
+              "probability_gap": 0.00017045139164828527,
+              "maximum_quantile_gap_dex": 0.18899987522171613,
+              "passed": false
+            }
+          },
+          "6": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.00014148346575160176,
+              "maximum_quantile_gap_dex": 0.2043492423704005,
+              "passed": false
+            }
+          },
+          "9": {
+            "reweighting_pass": true,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 4.698810099690309e-05,
+              "maximum_quantile_gap_dex": 0.1016712421243289,
+              "passed": false
+            }
+          },
+          "11": {
+            "reweighting_pass": false,
+            "direct_pass": false,
+            "comparison": {
+              "probability_gap": 1.9733115844688953e-05,
+              "maximum_quantile_gap_dex": 0.19536588084513962,
+              "passed": false
+            }
+          },
+          "21": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 8.659913236397365e-05,
+              "maximum_quantile_gap_dex": 0.27134708995299806,
+              "passed": false
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 3799.6708439928843,
+            "max_weight": 0.010145533799242299,
+            "attempts": 32,
+            "failed_reweighting": [
+              4,
+              6,
+              11,
+              21
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 1220.3966615863674,
+            "max_weight": 0.017388661137413167,
+            "attempts": 32,
+            "failed_reweighting": [
+              4,
+              6,
+              11,
+              21
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 28,
+              "no": 0,
+              "unresolved": 4,
+              "fraction_bounds": [
+                0.875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7193169451834978,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 28,
+              "no": 0,
+              "unresolved": 4,
+              "fraction_bounds": [
+                0.875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7193169451834978,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 28,
+              "no": 0,
+              "unresolved": 4,
+              "fraction_bounds": [
+                0.875,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7193169451834978,
+                1
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              0.3041836828131127,
+              0.712156925135722,
+              1.1896496761502735
+            ],
+            [
+              0.4561309038268146,
+              0.8798107858184417,
+              1.5711373998232623
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 84000.0,
+          "width_change_vs_d0": [
+            -0.3940629514118533,
+            -0.5978767300617818
+          ],
+          "width95_dex": [
+            0.8854659933371608,
+            1.1150064959964476
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              0.2706398374907946,
+              0.8298802588380163,
+              1.1771387721982725
+            ],
+            [
+              0.4118941861153488,
+              1.0719273254883999,
+              1.5591705374131335
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 72000.0,
+          "width95_dex": [
+            0.9064989347074779,
+            1.1472763512977848
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.37303001004153624,
+          -0.5656068747604446
+        ]
+      },
+      "linear": {
+        "centroid": {
+          "agreement": {
+            "probability_gap": 1.4283489736532928e-05,
+            "maximum_quantile_gap_dex": 0.07220951116993923,
+            "passed": true
+          },
+          "min_ess": 71384.34858327018,
+          "max_weight": 9.746694889407947e-05,
+          "passed": true,
+          "cold_agreement": {
+            "probability_gap": 7.496348947588771e-06,
+            "maximum_quantile_gap_dex": 0.019624868097707998,
+            "passed": true
+          }
+        },
+        "reweighting_eligible": true,
+        "direct_checks": {
+          "4": {
+            "reweighting_pass": false,
+            "direct_pass": false,
+            "comparison": {
+              "probability_gap": 0.0008802082669684408,
+              "maximum_quantile_gap_dex": 0.5018879665902581,
+              "passed": false
+            }
+          },
+          "6": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.0007461809315080226,
+              "maximum_quantile_gap_dex": 0.16313233592223908,
+              "passed": false
+            }
+          },
+          "9": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.00024249297561040883,
+              "maximum_quantile_gap_dex": 0.13702537847971497,
+              "passed": false
+            }
+          },
+          "11": {
+            "reweighting_pass": false,
+            "direct_pass": false,
+            "comparison": {
+              "probability_gap": 0.00010057910708083373,
+              "maximum_quantile_gap_dex": 0.21625285936270755,
+              "passed": false
+            }
+          },
+          "21": {
+            "reweighting_pass": false,
+            "direct_pass": true,
+            "comparison": {
+              "probability_gap": 0.0004772686425428274,
+              "maximum_quantile_gap_dex": 0.09329347276966526,
+              "passed": true
+            }
+          }
+        },
+        "arms": {
+          "diagonal": {
+            "min_weight_ess": 353.31794157062956,
+            "max_weight": 0.045411705365225624,
+            "attempts": 32,
+            "failed_reweighting": [
+              4,
+              6,
+              9,
+              11,
+              21
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 30,
+              "no": 0,
+              "unresolved": 2,
+              "fraction_bounds": [
+                0.9375,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.7985287685584541,
+                1
+              ]
+            }
+          },
+          "paired": {
+            "min_weight_ess": 150.1784719212037,
+            "max_weight": 0.07180692241268953,
+            "attempts": 32,
+            "failed_reweighting": [
+              1,
+              4,
+              6,
+              9,
+              11,
+              15,
+              16,
+              21
+            ],
+            "outcomes": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "contains20": {
+              "yes": 24,
+              "no": 0,
+              "unresolved": 8,
+              "fraction_bounds": [
+                0.75,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.5789344100575552,
+                1
+              ]
+            },
+            "contains30": {
+              "yes": 24,
+              "no": 0,
+              "unresolved": 8,
+              "fraction_bounds": [
+                0.75,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.5789344100575552,
+                1
+              ]
+            },
+            "above95": {
+              "yes": 24,
+              "no": 0,
+              "unresolved": 8,
+              "fraction_bounds": [
+                0.75,
+                1.0
+              ],
+              "wilson_envelope": [
+                0.5789344100575552,
+                1
+              ]
+            }
+          }
+        },
+        "emulator_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              -4.962610467720927e-09,
+              0.7000874949811551,
+              1.2133041588163809
+            ],
+            [
+              0.3526959705614312,
+              0.903680094212767,
+              1.635785764378085
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 52404.81822255262,
+          "width_change_vs_d0": [
+            0.04009836690028479,
+            -0.32409654862807025
+          ],
+          "width95_dex": [
+            1.2133041637789914,
+            1.283089793816654
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "native_mock": {
+          "pblue": 1.0,
+          "quantiles": [
+            [
+              0.06594458688337843,
+              0.8093628937962107,
+              1.176596639634198
+            ],
+            [
+              0.35375133881338516,
+              1.0821379229207257,
+              1.5749087396097683
+            ]
+          ],
+          "contains": [
+            true,
+            true
+          ],
+          "nonblue": 0,
+          "weight_ess": 55111.605793729206,
+          "width95_dex": [
+            1.1106520527508197,
+            1.221157400796383
+          ],
+          "blue_mcse": null,
+          "log_interval_bf": null,
+          "log_interval_bf_mcse": null,
+          "sampling_pass": true
+        },
+        "delta_width95_dex": [
+          -0.06255374412788695,
+          -0.3860289416483411
+        ]
+      }
+    }
+  },
+  "audit_counts": {
+    "diagonal": {
+      "total": 192,
+      "failed_reweighting_either_prior": [
+        [
+          "D1_pl_1",
+          4
+        ],
+        [
+          "D1_bt10_0",
+          16
+        ],
+        [
+          "D1_bt10_1",
+          15
+        ],
+        [
+          "D1_bt3_0",
+          29
+        ],
+        [
+          "D1_bt3_1",
+          4
+        ],
+        [
+          "D1_bt3_1",
+          6
+        ],
+        [
+          "D1_bt3_1",
+          9
+        ],
+        [
+          "D1_bt3_1",
+          11
+        ],
+        [
+          "D1_bt3_1",
+          21
+        ]
+      ],
+      "unresolved_any_event_either_prior": [
+        [
+          "D1_bt10_1",
+          2
+        ],
+        [
+          "D1_bt10_1",
+          16
+        ],
+        [
+          "D1_bt10_1",
+          24
+        ],
+        [
+          "D1_bt10_1",
+          29
+        ],
+        [
+          "D1_bt3_1",
+          4
+        ],
+        [
+          "D1_bt3_1",
+          11
+        ]
+      ]
+    },
+    "paired": {
+      "total": 192,
+      "failed_reweighting_either_prior": [
+        [
+          "D1_pl_0",
+          20
+        ],
+        [
+          "D1_pl_1",
+          4
+        ],
+        [
+          "D1_pl_1",
+          5
+        ],
+        [
+          "D1_bt10_0",
+          12
+        ],
+        [
+          "D1_bt10_0",
+          16
+        ],
+        [
+          "D1_bt10_1",
+          15
+        ],
+        [
+          "D1_bt3_0",
+          29
+        ],
+        [
+          "D1_bt3_1",
+          1
+        ],
+        [
+          "D1_bt3_1",
+          4
+        ],
+        [
+          "D1_bt3_1",
+          6
+        ],
+        [
+          "D1_bt3_1",
+          9
+        ],
+        [
+          "D1_bt3_1",
+          11
+        ],
+        [
+          "D1_bt3_1",
+          15
+        ],
+        [
+          "D1_bt3_1",
+          16
+        ],
+        [
+          "D1_bt3_1",
+          21
+        ]
+      ],
+      "unresolved_any_event_either_prior": [
+        [
+          "D1_pl_0",
+          20
+        ],
+        [
+          "D1_pl_1",
+          4
+        ],
+        [
+          "D1_pl_1",
+          5
+        ],
+        [
+          "D1_bt10_0",
+          12
+        ],
+        [
+          "D1_bt10_0",
+          16
+        ],
+        [
+          "D1_bt10_1",
+          2
+        ],
+        [
+          "D1_bt10_1",
+          15
+        ],
+        [
+          "D1_bt10_1",
+          16
+        ],
+        [
+          "D1_bt10_1",
+          21
+        ],
+        [
+          "D1_bt10_1",
+          24
+        ],
+        [
+          "D1_bt10_1",
+          29
+        ],
+        [
+          "D1_bt3_0",
+          29
+        ],
+        [
+          "D1_bt3_1",
+          1
+        ],
+        [
+          "D1_bt3_1",
+          4
+        ],
+        [
+          "D1_bt3_1",
+          6
+        ],
+        [
+          "D1_bt3_1",
+          9
+        ],
+        [
+          "D1_bt3_1",
+          11
+        ],
+        [
+          "D1_bt3_1",
+          15
+        ],
+        [
+          "D1_bt3_1",
+          16
+        ],
+        [
+          "D1_bt3_1",
+          21
+        ]
+      ]
+    }
+  }
+}

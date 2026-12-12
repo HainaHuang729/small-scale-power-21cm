@@ -161,6 +161,7 @@ def run(
     graph=True,
     ladders=None,
     refresh=None,
+    retain=0,
 ):
     if steps % thin or (steps // thin) % 24 or warm < 400:
         raise ValueError("Use complete batches and sufficient warmup")
@@ -183,6 +184,9 @@ def run(
         ):
             raise ValueError("Invalid evidence ladders")
     t = betas.shape[-1]
+    if retain and (ladders is not None or target.mock is None or not 1 <= retain <= t):
+        raise ValueError("Temperature replay requires a power target and a single ladder")
+    states = []
     starts = []
     ids = []
     for path in files:
@@ -272,6 +276,9 @@ def run(
             if (step + 1) % thin == 0:
                 saved.append(target.physical(u[:, 0]))
                 logp.append(current[:, 0, :, 1:].sum(-1))
+                if retain:
+                    states.append(target.physical(u[:, :retain]))
+                    power.append(current[:, :retain, :, 2].copy())
                 if ladders is not None:
                     power.append(current[..., 2].copy())
                     initial_ms.append(target.physical(u[:, -1])[..., 9])
@@ -290,6 +297,7 @@ def run(
     np.savez_compressed(
         out,
         chain=saved,
+        **(dict(states=states, power=power, mock=target.mock) if retain else {}),
         **(dict(proposal_sha256=sha(refresh)) if fitted else {}),
         **(dict(power=power, aux_ms=initial_ms, upper=target.hi[9]) if ladders is not None else {}),
         logp=logp,

@@ -13,6 +13,7 @@ def build():
     from qa_audit_merged import audit, pdf_stats
     import benchmark
     import power_projection
+    import noise_plot
 
     source = json.loads((PAPER / "artifacts.json").read_text())
     checked(INPUTS, source["inputs"])
@@ -29,6 +30,7 @@ def build():
         importlib.import_module(module).main()
     write_json(OUTPUT / "qa/template_separation.json", benchmark.report())
     power_projection.main()
+    noise_plot.main()
     figure = OUTPUT / "figures" / power_projection.STEM
     pdf_stats(figure.with_suffix(".pdf"))
     for suffix in (".bbox_check.json", ".alignment.json"):
@@ -40,7 +42,7 @@ def build():
         if (
             sidecar.suffix != ".pdf"
             and sidecar.name != "figure_manifest.json"
-            and sidecar.name != power_projection.STEM + ".png"
+            and sidecar.name not in {power_projection.STEM + ".png", noise_plot.STEM + ".png"}
         ):
             sidecar.unlink()
 
