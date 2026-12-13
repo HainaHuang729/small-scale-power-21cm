@@ -16,13 +16,50 @@ PLAN = INPUTS / "halo_plan.json"
 POWER = INPUTS / "halo_power.npz"
 
 
-def noise(seed, n, cutoff, length, base=128):
+def settings(plan, case):
+    if "nested" not in plan:
+        return plan
+    side = case["side"]
+    return dict(
+        plan,
+        length_hmpc=float(side),
+        cells=side,
+        pm=plan["pm_per_hmpc"] * side,
+        analysis_mesh=plan["mesh_per_hmpc"] * side,
+    )
+
+
+def draw(seed, base):
+    w = np.random.default_rng(seed).standard_normal((base,) * 3)
+    return fft.rfftn(w, norm="ortho")
+
+
+def nested_draw(seed, length, params):
+    """Use the pilot draw on common physical modes and fresh independent modes elsewhere."""
+    if length not in (4, 8):
+        raise ValueError("Unsupported side")
+    base = params["base"]
+    r = params["shared_cutoff"] * 4 / (2 * np.pi)
+    if 2 * r >= min(params["pilot_base"], base // 2):
+        raise ValueError("Common modes overlap the Nyquist plane")
+    f = draw(seed + params["offset"], base)
+    m = np.arange(-int(r), int(r) + 1)
+    z = np.arange(int(r) + 1)
+    q2 = m[:, None, None] ** 2 + m[None, :, None] ** 2 + z[None, None, :] ** 2
+    low = draw(seed, params["pilot_base"])[np.ix_(m, m, z)]
+    idx = np.ix_(2 * m, 2 * m, 2 * z)
+    f[idx] = np.where(q2 <= r**2, low, f[idx])
+    return f if length == 8 else f[::2, ::2, ::2]
+
+
+def noise(seed, n, cutoff, length, base=128, nested=None):
     """Draw on a common Fourier lattice and zero-pad without rescaling retained modes."""
     radius = cutoff * length / (2 * np.pi)
+    if nested:
+        base = nested["base"] * length / 8
     if not 0 < radius < min(base, n) / 2:
         raise ValueError("Band must fit both grids")
-    w = np.random.default_rng(seed).standard_normal((base,) * 3)
-    f = fft.rfftn(w, norm="ortho")
+    f = nested_draw(seed, length, nested) if nested else draw(seed, base)
     m = np.arange(-int(radius), int(radius) + 1)
     z = np.arange(int(radius) + 1)
     q2 = m[:, None, None] ** 2 + m[None, :, None] ** 2 + z[None, None, :] ** 2
@@ -103,7 +140,18 @@ def reduce_snapshot(path, z, p, c, mp):
     bound = np.stack(
         [np.bincount(cell[valid][sizes[group] * mp >= m], minlength=g**3) for m in p["thresholds_msun"]]
     )
-    return dict(sizes=sizes, centers=centers, particles=particles, bound=bound)
+    result = dict(sizes=sizes, centers=centers, particles=particles, bound=bound)
+    if "analysis_mesh" in p:
+        mesh = p["analysis_mesh"]
+        if not g <= mesh <= 256 or mesh % g:
+            raise ValueError("The analysis mesh must refine the cell grid")
+        counts = np.zeros(mesh**3, dtype=np.int64)
+        for start in range(0, n, 2**20):
+            labels = cells(pos[start : start + 2**20], length, mesh)
+            counts += np.bincount(labels, minlength=mesh**3)
+        result["matter"] = counts
+        result["centers"] = (np.floor(centers * (mesh / length)) % mesh).astype(np.uint8)
+    return result
 
 
 def run(plan, index, icu, gravity, out, tmp, smoke):
@@ -111,12 +159,13 @@ def run(plan, index, icu, gravity, out, tmp, smoke):
     if sha(POWER) != p["power_sha"]:
         raise ValueError("Wrong linear spectrum")
     c = p["cases"][index]
+    p = settings(p, c)
     if smoke:
-        c = dict(c, label="smoke", grid=64, cutoff=32)
+        c = dict(c, label="smoke", grid=64, cutoff=20 if "nested" in p else 32)
         p["pm"] = 64
     folder = out / c["label"]
     folder.mkdir(parents=True, exist_ok=False)
-    w, modes = noise(c["seed"], c["grid"], c["cutoff"], p["length_hmpc"])
+    w, modes = noise(c["seed"], c["grid"], c["cutoff"], p["length_hmpc"], nested=p.get("nested"))
     w.tofile(tmp / "wn.bin")
     modes.tofile(tmp / "modes.bin")
     del w, modes
@@ -224,9 +273,13 @@ if __name__ == "__main__":
     p.add_argument("--icu", type=Path, required=True)
     p.add_argument("--gravity", type=Path, required=True)
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--confirm", action="store_true")
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--confirm", action="store_true")
+    source.add_argument("--volume", action="store_true")
     a = p.parse_args()
     plan = INPUTS / "halo_confirm.json" if a.confirm else PLAN
+    if a.volume:
+        plan = INPUTS / "halo_volume_plan.json"
     with tempfile.TemporaryDirectory(
         prefix="ssp21_halo_", dir=os.getenv("SLURM_TMPDIR", "/var/tmp")
     ) as scratch:

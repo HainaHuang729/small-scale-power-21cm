@@ -104,6 +104,25 @@ def combined_plan():
     return dict(initial, cases=initial["cases"] + extra["cases"])
 
 
+def check_receipt(p, c, r, expected_plan, initial):
+    src = r["inputs"]
+    if r["smoke"] or r["case"] != c or expected_plan != src["plan"] or sha(SPECTRA) != src["spectrum"]:
+        raise ValueError("Unverified run")
+    n = c["grid"]
+    length = p["length_hmpc"] / p["h"]
+    expected = 2.77537e11 * p["h"] ** 2 * p["om"] * (length / n) ** 3
+    np.testing.assert_allclose(
+        [r["box"], r["particle_mass"], r["eps"]], [length, expected, length * 0.03 / n], rtol=5e-4
+    )
+    if r["sanity"]["particles"] != n**3 or r["sanity"]["bad_count"] != 0:
+        raise ValueError("Invalid particle sanity report")
+    stats = r["stats"]
+    d1, d2 = stats["rms_disp_1_mpc"], stats["rms_disp_2_mpc"]
+    if not 0 < d2 < d1 or not np.isfinite([d1, d2]).all():
+        raise ValueError("Unexpected initial displacements")
+    np.testing.assert_allclose(d1, initial["displacement"], rtol=1.0e-5, atol=0.0)
+
+
 def validate(p, receipts, catalogs):
     if p != combined_plan() or set(receipts) != {c["label"] for c in p["cases"]}:
         raise ValueError("Wrong pilot inputs")
@@ -124,29 +143,15 @@ def validate(p, receipts, catalogs):
         label = c["label"]
         r = receipts[label]
         src = r["inputs"]
-        if r["smoke"] or r["case"] != c or parent[label] != src["plan"] or sha(SPECTRA) != src["spectrum"]:
-            raise ValueError("Unverified run")
         for name in ("icu", "icu_sources", "gravity"):
             same(name, src[name])
         pair = (c["seed"], c["cutoff"])
         same(pair, src["modes"])
         same((*pair, c["grid"]), src["noise"])
-        n = c["grid"]
-        length = p["length_hmpc"] / p["h"]
-        expected = 2.77537e11 * p["h"] ** 2 * p["om"] * (length / n) ** 3
-        np.testing.assert_allclose(
-            [r["box"], r["particle_mass"], r["eps"]], [length, expected, length * 0.03 / n], rtol=5e-4
-        )
-        if r["sanity"]["particles"] != n**3 or r["sanity"]["bad_count"] != 0:
-            raise ValueError("Invalid particle sanity report")
-        stats = r["stats"]
-        d1, d2 = stats["rms_disp_1_mpc"], stats["rms_disp_2_mpc"]
-        if not 0 < d2 < d1 or not np.isfinite([d1, d2]).all():
-            raise ValueError("Unexpected initial displacements")
-        family = (*pair, c["shape"])
-        np.testing.assert_allclose(d1, shared.setdefault(family, d1), rtol=1e-5)
         initial = initial_rms(p, c, r["growth"]["D1"])
-        np.testing.assert_allclose(d1, initial["displacement"], rtol=1.0e-5, atol=0.0)
+        check_receipt(p, c, r, parent[label], initial)
+        d1 = r["stats"]["rms_disp_1_mpc"]
+        np.testing.assert_allclose(d1, shared.setdefault((*pair, c["shape"]), d1), rtol=1e-5)
         rows[label] = dict(initial=initial)
         for z in p["redshifts"]:
             key = f"z{z:g}"
@@ -159,8 +164,7 @@ def validate(p, receipts, catalogs):
     return rows
 
 
-def freeze(root):
-    p = combined_plan()
+def read_catalogs(root, p):
     receipts = {}
     catalogs = {}
     for c in p["cases"]:
@@ -173,6 +177,12 @@ def freeze(root):
         receipts[label] = r
         with np.load(path) as f:
             catalogs.update({label + "_" + k: f[k] for k in f.files})
+    return receipts, catalogs
+
+
+def freeze(root):
+    p = combined_plan()
+    receipts, catalogs = read_catalogs(root, p)
     validate(p, receipts, catalogs)
     with tempfile.TemporaryDirectory(dir=INPUTS) as td:
         archive = Path(td) / PAIRS.name
