@@ -44,7 +44,13 @@
     "joint_sources.json": "ffbdf84987c297faf0c2bb117ddad135dc061596c05a6439a6de9925771d9337",
     "validate_plan.json": "e01fe731b3d1acbb378d88128aa8cbf6a7738cf8b44b69211af50d7e1ff0a559",
     "validate_pairs.npz": "0da841d250ba0019a9cb1d91d88846ba0dd16645e624fd0ec80dee1f1180a962",
-    "validate_sources.json": "84a8f3df386673ceaa6f8794430d13927fb3c4be193955aabf99a0f28ff87a2b"
+    "validate_sources.json": "84a8f3df386673ceaa6f8794430d13927fb3c4be193955aabf99a0f28ff87a2b",
+    "cold_plan.json": "f5146e60bb2dead17861e937f23c1d04bd92f9ed569fd8f5edbec6d0cb31e732",
+    "cold_sources.json": "f057ca0632e893042a16b8f9f95e3489156d05adb5cc0cb7777926244fff669b",
+    "cold_pairs.npz": "c3867889c749323160ee9af12518cbb91192fd41cc74340d852e0caf3bbea2e9",
+    "cold_repeat_plan.json": "fc07936c2ebc2f1d9b63878834d65a35e379da4562b0a783eed2db1921b400b4",
+    "cold_repeat_sources.json": "00d6edfadcb5c0c413aa13e7f86ab4bb4e0ac690a72bfa435947200261475525",
+    "cold_repeat_pairs.npz": "2a3ed248c56dad4a1e2dd213ff8d45a128f42acf323549471f73164855524096"
   },
   "repository": {
     "validation/joint_sampling_validation.json": "dee69c5fa7e102a6cdc641504422878641229de9be09c877509d4be99fa40be8",
@@ -134,12 +140,15 @@
     "paper/scripts/thermal_plan.py": "0bb1596efb3fe3d6eacb51e3b795fb8893cf93cf7001069be3fe17ff59a4098d",
     "paper/scripts/history_search.py": "7d1348cbc8faddb7da630d93b8053554ae739ab857714a5447d23ae11e237749",
     "paper/scripts/thermal_fit.py": "9d57eeeb508e1b6caadde524efb0983e157a529fd6ca269d5c5fa4705db48173",
-    "paper/scripts/thermal_audit.py": "0b91d5e8965f4b92a9e887b94f03a6309214b2b091cec4f38e4baddf3ff9d101",
+    "paper/scripts/thermal_audit.py": "6f270ea9e2972eae9978e25e78553648567ac515194bb01bf922b9750c10ab3d",
     "paper/scripts/thermal_table.py": "3f7b8d165a27114fe3ac8361442c541a5384b36c04e3db6dd761c2086972d58d",
     "paper/qa/history_search.json": "669a56cf58a3cdb45874f66d20a377b19bf55616abe2b09577daca548d6ddd59",
     "paper/qa/thermal_fit.json": "ccf182d31e7d8bdfb4e44ace9876746e1cce7c57086655127d72303861a3da6f",
     "paper/qa/thermal_audit.json": "2ddddde1fd319f5d0920adce00ab556643e92f1592620e749a4516e5f23b7315",
-    "paper/thermal_matches.tex": "118451750687e2894791caefd16af1b915edd6ebed160d71fd6b6722dcc1e9ea"
+    "paper/thermal_matches.tex": "118451750687e2894791caefd16af1b915edd6ebed160d71fd6b6722dcc1e9ea",
+    "paper/scripts/cold_plan.py": "2aa733d5fefdc42a79ed44ff1749232b9bea9df8ea7826057c418675746ccec7",
+    "paper/scripts/cold_calibration.py": "b215515ab2a5f1f3cacfe1d7d42fd906eb6617729b8d886849add24b921478cd",
+    "paper/qa/cold_calibration.json": "53b6d75bed19684ccca6e9cabd06478274aed72a7fd00bb7a54b079645897f45"
   },
   "training_checkpoints": {
     "mf10d_ft_8seed_v4.pt": "1ec122ce9e931f8aacda0048557e745381c643362c3e6bfddc5990bef203a9ea",

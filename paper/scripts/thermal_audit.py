@@ -93,7 +93,7 @@ def read(name, plan, directory=INPUTS):
     np.testing.assert_array_equal(v["seed"], [c["seeds"] for c in cases])
     if (
         not meta.get("record_thermal")
-        or (name != "validate" and not np.all(v["seed"] == v["seed"][0]))
+        or (name not in ("validate", "cold") and not np.all(v["seed"] == v["seed"][0]))
         or (v["seed"][:, 0] == v["seed"][:, 1]).any()
     ):
         raise ValueError("Need two shared initial phases")

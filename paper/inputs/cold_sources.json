@@ -1,0 +1,438 @@
+{
+  "plan": "f5146e60bb2dead17861e937f23c1d04bd92f9ed569fd8f5edbec6d0cb31e732",
+  "families": {
+    "cold_train_00": {
+      "job": "496458",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "47f55cefa23cfb8b210e3d5e0d784cbf6611153e6fd2da487cf9411cfbeb8b99"
+      }
+    },
+    "cold_train_01": {
+      "job": "496459",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "25e11dcc6f1088a7440e820d288efb9ff3c2fc6a31b8d9c248c55d50d98035a7"
+      }
+    },
+    "cold_train_02": {
+      "job": "496460",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "67d9e001eafc7e7d5b2823cd12b514ca03b9ae7829f0334dd66d4d601d54b973"
+      }
+    },
+    "cold_train_03": {
+      "job": "496461",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "f49f8ddd759b17d23f0032ef2be49e1dce4a305efadfa31922ad520586ea428f"
+      }
+    },
+    "cold_train_04": {
+      "job": "496462",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "2c221c038c1910eefc1cfff8d96e7061863e3175e8cd0b99a53f9bda3220dc55"
+      }
+    },
+    "cold_train_05": {
+      "job": "496463",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "2349f573a6005f89e7936868e54f4cfcceaed4c98e90b20bf9bbdb579289d2c0"
+      }
+    },
+    "cold_train_06": {
+      "job": "496464",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "8a8ceb5995e80d4823b80f2e110eb0895ff509ab19b65fa52f80896ca25e4ac7"
+      }
+    },
+    "cold_train_07": {
+      "job": "496456",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "1e6564acbe742482a8f4585b21b94288fb993f8796f87db528558901d848f109"
+      }
+    },
+    "cold_train_08": {
+      "job": "496465",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "e380171c6771d0b6f8793acbdd3b8ecdd68a8c9b4550f8783d2c0d3a432e91d5"
+      }
+    },
+    "cold_train_09": {
+      "job": "496466",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "2d05dd80bab89e8a7acd13511b55bcd66184408a7211bb4b78e27d9b93b2473b"
+      }
+    },
+    "cold_train_10": {
+      "job": "496469",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "7f84c052ef8e9654a468f1cee2ca50a53759da534ee12f5e99318ebb6fd7b52e"
+      }
+    },
+    "cold_train_11": {
+      "job": "496470",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "75ebb05175c51f234b941362712a5e81d066fef7dc73b5ee2e12660386d3ac7f"
+      }
+    },
+    "cold_train_12": {
+      "job": "496471",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "1767e256919e335883e0926327d86dd4fafe12146e4f837f88d0a8970f510450"
+      }
+    },
+    "cold_train_13": {
+      "job": "496472",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "f7ad16947132e28ce1365c2c526044400324eb9ba8c4ccca192d61de4a9556b1"
+      }
+    },
+    "cold_train_14": {
+      "job": "496473",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "3ae7581083af01ad77917d3c4611580b7e35ce6177f0583598251e6ab6f83394"
+      }
+    },
+    "cold_train_15": {
+      "job": "496457",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "1595b9494e6c526e31d8ca3e696c262cdbc709d629d76684da3ee8ab91b5d6d7"
+      }
+    },
+    "cold_test_00": {
+      "job": "496474",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "e78ef1aa744077b01fd0f70f400ab7e8fd4d3f0a2dbac50197b867572b631be2"
+      }
+    },
+    "cold_test_01": {
+      "job": "496475",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "3e6b6f16922a18a8c1072cc1dc3f6e57e66bcf55b0adc8e21b88b0b4ec39cdf0"
+      }
+    },
+    "cold_test_02": {
+      "job": "496476",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "5361437c565c5d4aab24ec28687bc9586959747f8409d89abefbbe390e8aab4d"
+      }
+    },
+    "cold_test_03": {
+      "job": "496477",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "342f0a7b9a8451010c8c127e0c5c0e1addea15108819bb935586cc738217fdf2"
+      }
+    },
+    "cold_test_04": {
+      "job": "496480",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "d763691cc2d5080581343b8209b6249eafa395a4f3643a89572c531ca802d11d"
+      }
+    },
+    "cold_test_05": {
+      "job": "496481",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "137949eb8651daaf69940ceb5b73d132bf061be85469ace3186cd54c74e8027b"
+      }
+    },
+    "cold_test_06": {
+      "job": "496482",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "ad953c4a02c975305d772d550b929b994ef8a44f80a09d0c51481f4ccc422260"
+      }
+    },
+    "cold_test_07": {
+      "job": "496468",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "e433e34dbf17e3ccad785b905d466f9b5625ae96027776ae1788dc78bbbd3516"
+      }
+    },
+    "cold_stress_00": {
+      "job": "496483",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "ca0f66a5b4959482e0db14ef416166ec1c68cd32a8df6707de6ff6bf1aef11b4"
+      }
+    },
+    "cold_stress_01": {
+      "job": "496484",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "a8ed783a04277f09767226bb3b56c1bd95a778a3ce36df873e87122a9baf0ba8"
+      }
+    },
+    "cold_stress_02": {
+      "job": "496485",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "d15894f6c172a5f6ed04f82e5d02ddbd7220ababfa40f8806e2ec02425b69be1"
+      }
+    },
+    "cold_stress_03": {
+      "job": "496486",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "8543f3a1eff0b34aee9cb3880182efcdd279ab5b47c4429862d1d6a9e9d330ba"
+      }
+    },
+    "cold_stress_04": {
+      "job": "496487",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "8ac0f4f8c8f1362ab5f2a23bb19e861a70996b1d41f45f3c25caa0ace2aff945"
+      }
+    },
+    "cold_stress_05": {
+      "job": "496489",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "6acbbd858d30c7fb278d3e6ae40137b85a607070840f367c18863b7ca32ed896"
+      }
+    },
+    "cold_stress_06": {
+      "job": "496491",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "69b5bc1464e7a75e80b5907b3eef0c01ce33b2a13a0ccc30bd102ac5f13d6002"
+      }
+    },
+    "cold_stress_07": {
+      "job": "496479",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "f53add27948a722301d09583bd94a1f49268168b63f52d07157855c80197a737"
+      }
+    }
+  },
+  "files": {
+    "tasks/task_000/spectra.npz": "aa82a98545e45b3618513c7cb33c0a8b543523493c15a9ffbc1778b94b191cea",
+    "tasks/task_000/report.json": "b654ae7679e36a9ce133d7ae6974e793a5c1973aa1635dc85e6588bf06e9f782",
+    "tasks/task_001/spectra.npz": "4cc9fafc4ecb73dc327cf4fa77a99cf5e0928904d2c7613108e870b2655e555b",
+    "tasks/task_001/report.json": "0b5fdb5de67bcdb9f40435c49e5b847245caae097fdc74968d11b36e641ca975",
+    "tasks/task_002/spectra.npz": "d78fb92f194b5b6314e38f7e7b13fac49ba221e2c48da0fcc9d485e58afab538",
+    "tasks/task_002/report.json": "d6f6a392a788696144b15b31a77da04fa194930a825313b22f7392d6a39ec18b",
+    "tasks/task_003/spectra.npz": "7016c610c6c58706b8cf4847c7f9f9254e5d7375ec7733d169cbd694a9ac81e7",
+    "tasks/task_003/report.json": "00e1464d0aa47599d43f6b4e74526be742d86fa3033dffe41b48e739a56f93db",
+    "tasks/task_004/spectra.npz": "a80b293fcf255db5a71745e474fab0becf59d3d4eb5135f4f090ea450c8960b9",
+    "tasks/task_004/report.json": "751271e2a4f22f721dd1d65f466d37b93aad27a82fc6c484f491d0c342bb4ec5",
+    "tasks/task_005/spectra.npz": "2449f608206ad0e8c8cf26aa2ce1fc9e761f6c062d0a9dd469812906faf7f7c2",
+    "tasks/task_005/report.json": "694e1c8eee6e7fcf39d8e648c38787f39cefa14098c0b4e3454f83cf8a5f5dab",
+    "tasks/task_006/spectra.npz": "0e67a63238c0e9a0a1b5cde14e63a9331ce9e547f6c6a54e6df0dd8482ad46b5",
+    "tasks/task_006/report.json": "b551e2dc424f52633b3380aff80015ed7af436fe99b31718f2ac51756e530062",
+    "tasks/task_007/spectra.npz": "2a97daa7214bf486c25ba6a11721a916155af5141c3a8c470fa63a86ddeb2a1c",
+    "tasks/task_007/report.json": "d8734efffab8c1027cd92e489b86fd67a449bfeb1c1edd06c2a461dc85d22297",
+    "tasks/task_008/spectra.npz": "9f8f26c6357a0e202d36fa6d476c680823e522156c829c97f1ba788c10c67666",
+    "tasks/task_008/report.json": "063e498ca4a4271ca0f5e9bf5fd2aeb4578eb1da08766629799870ecf6d1c462",
+    "tasks/task_009/spectra.npz": "e5be9f22034fea888ba3faae8683ea99ac45ab233a712edf21459ec31ec750a8",
+    "tasks/task_009/report.json": "70ab136c8eebec5e5d83f5678e52d0d9879963ff93ba37717028aa52036030aa",
+    "tasks/task_010/spectra.npz": "6fd872bb68a36d6de28e5d7640fc3e7167b3c33c302fe4e7f721d992b5102e6d",
+    "tasks/task_010/report.json": "b685c349d1183a662332180c6a3ff0029eb6a0981e455083ff7b3aec493c63c6",
+    "tasks/task_011/spectra.npz": "a3c7b842cc634e292da9c1a6ec1dee1694ea122fecb2c3e3af56bcd231ed5b53",
+    "tasks/task_011/report.json": "d80cc9d1c9f45f54b26995addd9ab02b1e050580ffac5cbc571c876e10472313",
+    "tasks/task_012/spectra.npz": "9f45445b7f0e03376be39dcb5964326ecba1563c92bc8974b1487fdc608c444a",
+    "tasks/task_012/report.json": "8716686529f48b67fe99b7eac19052ecae240d1f217eec2ed13a810533ebd9c6",
+    "tasks/task_013/spectra.npz": "d56cf6cdc4c56e952bf4a19db4a1593ef917aa67a4d1f4501d60612104dfb631",
+    "tasks/task_013/report.json": "79b3a1cc11b025056c9e2c2a465f6890c5b5516fbabecbd9e42e67df66b8f13e",
+    "tasks/task_014/spectra.npz": "9589bda54d5b38bb8fd6287469d3076a4594d41e9185480a2b6b6bf12a4e7f0d",
+    "tasks/task_014/report.json": "7ca941d5c32cac9164a38ba8a230eccd36ad4bba6b02f60b527506ff1d02bf6b",
+    "tasks/task_015/spectra.npz": "62151b904174ad8c5c82e654dfc54e23e28d902b5f95e996377ee99f330f077c",
+    "tasks/task_015/report.json": "73a585a075a173b1d2f78c7f1978a1ec25a932c802454521d74a0b42c1e6658b",
+    "tasks/task_016/spectra.npz": "af2a0bb909b75661d540d13410c3c15928ff36da807e31e0b6947b9d37b5fcd0",
+    "tasks/task_016/report.json": "2a73e294d09a39ed206757f184272e3770ed3c5a0970d4ebe5935d35c3d061ef",
+    "tasks/task_017/spectra.npz": "d05ce6aba91fa86ae4e808bc267f3d1b21f37dbf235142f755cf87cba74cce04",
+    "tasks/task_017/report.json": "7a906ce9be2c3d1e750cd17d4accfc1f88b9a431a17502c639cf42a3e7c42b71",
+    "tasks/task_018/spectra.npz": "6bb7aa12a68eda5297449c5560e7f18d04d35d883626e73380a3e194409bfbdc",
+    "tasks/task_018/report.json": "099da69522e0eae3d3a23fcfb9bc9af5f0e80b1362487fbad67d243493c965ae",
+    "tasks/task_019/spectra.npz": "7155c029d15f1686c484d1451d0ca5b2456239b97a40340a00ea073acaf02261",
+    "tasks/task_019/report.json": "90712d11fc0038473c2168718665fb979e5070f133df6b6caf1e657e39a50157",
+    "tasks/task_020/spectra.npz": "5f4a398f5f3e8e870a7d783a658cfa82d3746f6d64e7ac913c805e19399f6d4d",
+    "tasks/task_020/report.json": "4e7b28577fb76838cad2f308f48c292e34890f85cea8e4ee5d9151985426b2d6",
+    "tasks/task_021/spectra.npz": "10862078ba0f58620b604acfea8b5ec67c1e3311b443264268eb2f27e74468c6",
+    "tasks/task_021/report.json": "2dce1cc42ac170823517b2bdadcb79efea59c67166ed6b6dd1b1ba8393f305cb",
+    "tasks/task_022/spectra.npz": "c4f429d6342beaf117072ca8edefc5769b308b5fffab34f95a4d915b71f33207",
+    "tasks/task_022/report.json": "e6755be1a84109c8d0d0d1f050a1e9c3145663216f273092d6f602af7fb7179c",
+    "tasks/task_023/spectra.npz": "94bc647ceb0d32f096b061990e929d5cbfe37e614354c87c20f5b72303a198d4",
+    "tasks/task_023/report.json": "80b28902ca3c3cc5c73ea22e4a58df9a6d2bd9f39e6327568a44bf493b9ddbe3",
+    "tasks/task_024/spectra.npz": "46ed44a5c24bc1012ef9d3a2ce65ad0dd5d0711cf33c7febbf11d71dc179481e",
+    "tasks/task_024/report.json": "2bdf3b3affe42afeceb9152bad433d62ae36da74db545b28920835a94aa3cee2",
+    "tasks/task_025/spectra.npz": "b5bc3630534f94e9ca39ee8c96b93809faf008f0fb2c7ef9275c8e6458244a41",
+    "tasks/task_025/report.json": "386a646619ba0882aef1b45eaf2f81b34adc857af86bd7e7b5bba11a96fe9c1c",
+    "tasks/task_026/spectra.npz": "48e6a65ba0a0f2f02d8c3f8b7af7ee011b136074e89af0d22c8976841fcef7ce",
+    "tasks/task_026/report.json": "7ed71cc8580ee3378d828ad08e7b23d96d187fdb67d4d538e75494c402d93693",
+    "tasks/task_027/spectra.npz": "6b1de31ae18dea0cce84c78d2acd784a599c8ff7350259c6984512e3f50d0654",
+    "tasks/task_027/report.json": "a0a9d00686d3711d55efd3766735114cccbcc6a202f3964ec4a1feec51def4c1",
+    "tasks/task_028/spectra.npz": "2535edb538e37d9617ac7f92ff577630b435abb8f026ed1d89481e90065add16",
+    "tasks/task_028/report.json": "666f91730fa5957a473be1fa6d318abb1789e007f516d0228846517a97aeb501",
+    "tasks/task_029/spectra.npz": "9240be82324fd176bc6b994f389649bdb2abf904190bda66e542b0c0a619c244",
+    "tasks/task_029/report.json": "59ccefa4a9c0a0a3a455ed351b63be0d475ab0da9286dae8c8d1db2a8b8b0ef3",
+    "tasks/task_030/spectra.npz": "f41c159e6e13dfe5d1f17bec435794eb274aa8099f5327dec771bd4130512f28",
+    "tasks/task_030/report.json": "b9d044ad6c0a11640439e87ec428c7196bf953f9ca562d01c246392523e54c23",
+    "tasks/task_031/spectra.npz": "aafebf401c549a0d14542dbff96427976d99ce755454fd261806c360c1379424",
+    "tasks/task_031/report.json": "adf338cc7bd416c2094cca2f95a9f0eabb734345a00967fdb49ba0bb20d2e6ec",
+    "tasks/task_032/spectra.npz": "c90f879081ef3d7cac2fd8c3421ffa78fb6934f65753672ab86aa8b9cf7657f3",
+    "tasks/task_032/report.json": "d5599368c48ef55f0de0120a7623e9dc8557d4d36578b5a99315a386e46b7687",
+    "tasks/task_033/spectra.npz": "d549cd3c9d36453a8cf49a0144b7b9afa76881f1366d911d58d375d0536412fc",
+    "tasks/task_033/report.json": "8be74f32fe7f9315f174f1b4128690c38290b55d1be2e6f8d89220d5ac915610",
+    "tasks/task_034/spectra.npz": "3d84ab67d36e16e3378bf6e7d4d59a3770a244a203d8441fa7c0cc934ab231c3",
+    "tasks/task_034/report.json": "00b60358debe7cb665b07a122151f468a15098a9fe05d7379b426d965ffc6739",
+    "tasks/task_035/spectra.npz": "caf337e788a6b4714bd4b6cb05e6beb6f8706c03758d429d20e1d40b656e15ab",
+    "tasks/task_035/report.json": "b36599a069671bdea7765f00aad1a32c39e986f563e69ef13b04251aa45aa69c",
+    "tasks/task_036/spectra.npz": "8a7bfb1b42b14dc6dafb9e149f9a7403e68803f9755aee31ba64f331853c6ee8",
+    "tasks/task_036/report.json": "1331a71b5d2f076679e83b34469d0fcea90b7885d5fe6c1964c484cca95b58ec",
+    "tasks/task_037/spectra.npz": "6425e7e04eafa3bb33863de55b1fd9b8bbec497a28c784a19514f7ec5b52282d",
+    "tasks/task_037/report.json": "6133da6df1ac2dac59c0de6edd959652ce8a4a6753eb305d90d49556776af0fb",
+    "tasks/task_038/spectra.npz": "626b14e00e84939b9485407f23ed5377c51b0cb47055bf17e5fcb223e84b3fc1",
+    "tasks/task_038/report.json": "ce36ed55add4c6be48055f3cac2240b66285483df8e58943b3b35ce0a4166e73",
+    "tasks/task_039/spectra.npz": "ad01d59399d7ec339c42e37007741ed218186a3a2c1b94ff1beea1e8ee3cda98",
+    "tasks/task_039/report.json": "7150a8f2a8cd54980576703be160a7557990a7ff8d1181db620737782671f468",
+    "tasks/task_040/spectra.npz": "97f6ef945aafa31673727e03bd22457b53f2382be7c9c5bd543d491b09ba8cef",
+    "tasks/task_040/report.json": "27a7a04f1bedb4f57ec3c97373f7060f55a2602d56a2b36c4b1ed422f5e40df7",
+    "tasks/task_041/spectra.npz": "2aabfe912d78f412a3efb4a3bcbac2aecbcdba0984104968622e556c7d174682",
+    "tasks/task_041/report.json": "0d9759b99d6885fc4da41e94beb435b6fb5549623bf17e274fdcb7c13032d301",
+    "tasks/task_042/spectra.npz": "72a3efcc1e985e5d448fed389d643c6269e4ba662b697f46ac55b4126b492222",
+    "tasks/task_042/report.json": "68cb1e7f4494e1ed093c255c2f81a35faf92ad4fc395645eaf8f4672ad232f9e",
+    "tasks/task_043/spectra.npz": "a6977987d6ab351c8a87b40803535ae0598621c6ea1120ee7230cd8d3afe2501",
+    "tasks/task_043/report.json": "fed17014d1d97aca5a2ed89acbead30c6d8014f32e3f0ac2d4b69c153199b591",
+    "tasks/task_044/spectra.npz": "2d9e2353820014af9b4fec5e72829a4a64c96915c9f74b261ffaa459bd452d72",
+    "tasks/task_044/report.json": "c24e18e27ad8e13f3a2fce806a5c8da4a6b451b725b51456afec418b14f93e31",
+    "tasks/task_045/spectra.npz": "7d1bff71302d1e3222acd7904f0e4a127d63c9f51cce44385d9b5b629c9a780e",
+    "tasks/task_045/report.json": "27cdcfd23fb736906b8841b13ca59afd33547e0080a9f33495d4a5eb59754a18",
+    "tasks/task_046/spectra.npz": "c3dac66bad68bb1b2b7ec2ca77e30621f810290dd87723d3543f9e5210e0b6e8",
+    "tasks/task_046/report.json": "ebefd8dad7db0bb7c9ec9a3499c537e3d966b40d1d1b69ffed6af35e7957823b",
+    "tasks/task_047/spectra.npz": "8a56415fdd3eff4435a56c3b58805fcac33522502085f71970f91da147fa4c92",
+    "tasks/task_047/report.json": "c72e9859c6e755e2fa6d6259b56ab169dcd52881fe1e2e83c8aed1ffd6390f56",
+    "tasks/task_048/spectra.npz": "10e2bc285681b14622fe07a1ab81bd3752485131ada16febf3e698e8558de449",
+    "tasks/task_048/report.json": "673551801a9a1737ab92a8b6c79452e56876f0f4ef641fe05374169178a019db",
+    "tasks/task_049/spectra.npz": "02b6b6f482806dac5601d9278dc32a59dd77e3e4fcb91f7815b01be1219c64a1",
+    "tasks/task_049/report.json": "5af47846b586d93e723f51d7e15a90a47c1e0bf6aebc0a55d855246bb600f586",
+    "tasks/task_050/spectra.npz": "d171b7f713f2555cbef76bf287087c876eb2e00070756a0402d07042e923ce0c",
+    "tasks/task_050/report.json": "726d8cee697cef67c3c214ec8dde3b600b42420377ad105a20f89980a245e91c",
+    "tasks/task_051/spectra.npz": "a92c3e4582a05d3288a73e51f6911bba8deb77c1b3510db6316bde23c2b57651",
+    "tasks/task_051/report.json": "bc3ae079da7140e365367d965984a313d7f628de916182516c5581b98ba8d93a",
+    "tasks/task_052/spectra.npz": "75b90e64bcb7ddb6d91cdeb1c6db861c7e17605c3489dcfa5fb2316ad2472921",
+    "tasks/task_052/report.json": "482be580885c916f623a9ec1e2fa21d903af1f0ef73c00320cd891797e67fcd2",
+    "tasks/task_053/spectra.npz": "819332d10ee392c24e5589d1ad80d1ec59073df7797f97a691dc88fa53d8cb43",
+    "tasks/task_053/report.json": "eeb35d2f5047f8d95abb4f8eba816dc8b3a2be80641378f9beaa07be53f33b36",
+    "tasks/task_054/spectra.npz": "55dc446723c30ccb5072192e8daa2e1ff6a6ff753322e6e1f5b292b65c07bce1",
+    "tasks/task_054/report.json": "1db5e1cbf6a074846c97badd184fd65348304f3e35483f45610fa6287a989582",
+    "tasks/task_055/spectra.npz": "5c2eaf324ed7e85e2b25ebc680d593bf0c566e9102d120ec8b057a8230bc6048",
+    "tasks/task_055/report.json": "81bbc06a1ec9c6b0f529433be4334515df8e0d4575924eec0877d13ad1ac2494",
+    "tasks/task_056/spectra.npz": "a6b3bdeb043b18c2476467c6e39426803437406d6dac2f1758b876edb3f89376",
+    "tasks/task_056/report.json": "ef18ae227ea88c60f4ac78d269e42186baca6af7e04d580bbb0161a72b871d26",
+    "tasks/task_057/spectra.npz": "a1ff1b7a4b4e1a09b08870c9410affb6ed4c70ef785ced2f3aab1ec749362755",
+    "tasks/task_057/report.json": "4ee230c081701f4bec50cf5becc5b4c9b203db2cb50b1457caceea00f00eeb06",
+    "tasks/task_058/spectra.npz": "975ee3fffa0cdbc72621fcf4489863ea328d0300a25f6d24f44001dac44b89a6",
+    "tasks/task_058/report.json": "47b5c37595c25dc5c2da9733b1839be1e9d4d6a04f49ced763f488373796bc76",
+    "tasks/task_059/spectra.npz": "0633ee30fcf34cbcb4bb6124e3602d3016285c26b4ecec9428c7adb192a382c2",
+    "tasks/task_059/report.json": "e3bd4a31bce1745a34ec9051ac452afb9e511459ba6623139c45a10f55a6ac46",
+    "tasks/task_060/spectra.npz": "0a05157b6a1c974f255b04aeb6b76857700e6d0d907d589503576aeece6097af",
+    "tasks/task_060/report.json": "4d5e47e3356f594212089d7dfa392b401b8cfe54e81fd639e56e79b1e0e70aac",
+    "tasks/task_061/spectra.npz": "afce064d1a955f3daa0e1945342fd74d695438f86907d02b26bf5beb6a80dada",
+    "tasks/task_061/report.json": "65fef01cd35188fce489f81a8d914bf644ca9d593bfd8fd2fb3dfcd6ae788d4c",
+    "tasks/task_062/spectra.npz": "b31f5d44554bccada686ae05acbe869769372e1b9295c2af6792226f68fdea3e",
+    "tasks/task_062/report.json": "e898d4148b8c404bba8f0a5cd2bd1e370ffea103c75fe31e2015c04f5d73c9bc",
+    "tasks/task_063/spectra.npz": "60e49602ae0f9e5599523920870c112d2e46bf078f1409d4a8cd4b2c60da31d6",
+    "tasks/task_063/report.json": "2bf95cebffb8ccd57110b2704595f64f7739e8746d6abfd742fa4f0178c0c240"
+  },
+  "runner": "d60c955c8c647f7384aa9aec33138f427dfc3bd1e51a20d7c2be30195c538950",
+  "sources": {
+    "attribute_lightcone.py": "8b4c99debadbcb39b0fe51b68f46d0b2a84a43aff550709ae5eb1f5e6b028991",
+    "brightness.cu": "7fe3238fce87156b9bbf2650463426dd43080cf1df99527dc3341cba047af850",
+    "brightness_patch.py": "e5f19efec1d3f7b1a549d52e1bb2947033fb455ef838cefc4e7e99f80f95d521",
+    "brightness_runtime.py": "c5a6a751e9f7af50d84b66108759afb57545548eaa00765bd34802b9abcaa6d5",
+    "build.py": "34d8faef4ff191cd14acd357dd371076125622dd0efdf75e5bff658652386208",
+    "conditional.cu": "eb198f6e0b35e5a0552184ff2b53345118c2b0f4e5317043de8e596626115e30",
+    "conditional_gk61.cu": "0ca4f2a60b6f9b57a7191210885e6c0b2050bed1ba02cf65e71c6e724f341a9a",
+    "conditional_patch.py": "1fe7edd9ac5c37caac52bbedfcf4540ee78a318a902342967ab44cec7f42cbd8",
+    "conditional_runtime.py": "c28b7d22ef17b11b5b1e6829a98852eb392967a47c7f074d8b18976d2b5d6112",
+    "coupled.py": "54219b010200e9cb588aab19e1885df2f2ca444e391bf49b3ad3fdb0ead36c27",
+    "gk61_rule.py": "0e72d2358d71058f7d1e8767b00a375d52475818a165562ff129ac0d9edd8c79",
+    "gpu_heat_runtime.py": "0d8021f3a559f73d1a72ea62cb5fa76b6a13a824035527409663778510d26dac",
+    "gpu_perturb.py": "5b4c918e5aa3fa993526ad42c6b6c7567190f10132aa9dbd5cd24078f68a5bdd",
+    "guard_runtime.cu": "25ceb57ed65156e38451e6540d7bb5e38934a7c0dbd92630a4ac142247619787",
+    "guarded_resident.py": "e0121350ec23d6a10ac4ce7555c77717c5a1b03256ade58cb050bb3f3c3b01a7",
+    "heat_seed.cu": "6be9eac4764fdcf0972d403a73655a3a1f05166b8aad4ba595063532842c50dd",
+    "heat_seed.py": "58439f7484a44b4b193adbe9ab5f1ab7c39094bbb5300b07cd6acd370726d4cb",
+    "heat_seed_patch.py": "3be1a203fc43970811419a62a28df4cfa8cc3d2641c457b66dce312b7656d2a7",
+    "heat_table_cache_patch.py": "2a79b46820ac63a1b78da9e08dc3bd856546814503fb4391ba3a66d244d836c6",
+    "hmf.cu": "2a7cdf14def2e9e235ec2dc036e5189a0f4265c9fef3476df98416edc1b8f0e4",
+    "hmf_patch.py": "7c1696cf52b1d3d9800cc7a70b7ae9c32e4f7e3381c04549c837e957cf525513",
+    "hmf_runtime.py": "2e4a0332bb50742462493f1defb261d93c1935719c9b572d48b8bacb9ad88f78",
+    "host_backed.py": "e27e2d7bcd03083c76a6e1140c44d640e51af87e1742dd1c6fcad01cc47c298e",
+    "ic.cu": "fe73a59e376cc8cc1dae5cb198edfced25bf06b2513e81382cafc456ac76b57d",
+    "ic_patch.py": "9585f34e4026b9842e7febda6a18adcacb24e9640a1621fb850406067f8d4406",
+    "ic_reference_patch.py": "93b09e8a8d5c311798533f23b4ff7a2e659084a07a0067d4126b05393be8e45f",
+    "ic_runtime.py": "3247a04077409678d7a3a7fda94942debe39251a0e2482b080aed8679e288eee",
+    "ic_seed.cu": "0d7ac5c1e402d8f0e25363093846759687a03476b2455a7beadc96b0c55d572f",
+    "ic_seed_patch.py": "998d7d4fb89a1dbdade0e6b2b6fedd65564431e7113b133e85af78dc6f57da37",
+    "ic_seed_runtime.py": "211b2046554f8fe23505c4b7b8ec9be70304fe5ac65ff387189321f3a00776e6",
+    "ion.cu": "1b5abaee7cc27c6731a490115e424c6c0f15010dc6d1a9e80a00c564c9d7ed27",
+    "ion_hook.h": "89e73996681fdf53b0b8098571661c281908ff35055d3730bc304e8086bab830",
+    "ion_patch.py": "ecd9d4c4920cc0e298da897f0e290b1bc8b91c2fda10afaa34d811a8c4c37c2d",
+    "ion_poisson.cu": "6ea3e92386330f7da73959ca7afe2294c15d593119e65db10bfae697a886b11e",
+    "ion_poisson.py": "4ebd6a094448ace5f6f753ddf9e1a6530eab4a170278bb61c00d0f88a895b6a8",
+    "ion_runtime.py": "65341323a96fd2220602bd94e61d62dbd73a3472ccf2b8da3245ea89a886ac80",
+    "mhr.cu": "7469e2fe6161a8c776cb625c0477a7d3a588332894cd8dc998a84105bde905e8",
+    "mhr_patch.py": "0496b44e4921d33f382ae1f0958f5828d67c95f0da040dc313c27371bdda7f6d",
+    "mhr_runtime.py": "12f4c493435c0e799439f0f79121a82ec90455e99a6835bf8559afa914bd7371",
+    "native_profile.py": "600f53144a0e74dc66b91c50b44ffbcdefc87a5745bb026a7aad4cf047c6f397",
+    "parallel_lzf.py": "2bef4fb1477804c9fab5fba20c20daa0888de1b21413fe53413faa318d02efba",
+    "perturb.cu": "582e5b5c02230eece920eb9d4df9ed8e31847b0951e090ad2d9fd26390cc7857",
+    "resident_filter.cu": "95c10c5f94b07522a4b941bafcebaae0e21a4ff228e8467299a910783fe0b93c",
+    "run_large_lightcone.py": "a587fc897e3ee30d39803457f40664a6fe3e696f975c186f4661e2a5cd6d65d7",
+    "sigma.cu": "387d617fb3c6acf1166208b7847f36bac57231250c47ad9cf3b8d4b06139da4e",
+    "sigma_patch.py": "7d5ae3e494afe9630bfd09e513983cd9ef26af8e9ef3e3f147f9fb2f3314c712",
+    "sigma_runtime.py": "e165a70c7aaad5537245f6cefaa2d121c0b91c5d10f6359dcacd2d974bb47fe9",
+    "trajectory_patch.py": "891138ba37261a7f88373a2f72ad4f6dca7f7d3fb3a63e21ba421260a2af11b5",
+    "unguarded_resident.py": "990f2914633208d8e998556b75a801801b8662afc923fafcda2be7a8a3b5866a",
+    "update_stabilized.cu": "f28c60ad8a82328e2d4318a190a74675c0c1e5032346ee71c18dbb3405b169a7",
+    "verify_phase3a.py": "1d054a52e7ed845091c8050acf5e6f57e90816e1c68d43037b7d7831c9273b8d",
+    "xray.cu": "43488f184b65f8f098ae4ac766512cd33328270e5f07472129128e9672de6f56",
+    "xray_patch.py": "ebf879290fc59023d1f07e55eae9a955a3a6302482559f11b6e284c5f19f6c20",
+    "xray_quadrature.cu": "c81d109519fbac248f5667143c831ca5fa714ecfcdf6190be04633c51bef5c51",
+    "xray_runtime.py": "dccf1e799a295e2463589b38f8962f711585ce1bf2a130be9092d7c9c2865310"
+  },
+  "pins": {
+    "worker": "16945cac0b3554b020708d381125143321ae99cf0cf57ec5c481844a75a06fe7",
+    "point_config.json": "51150e3a86a562e0e60aa3eb1cf62ebe212ee1dd3c2a789df861c76237bcecf4",
+    "build.py": "34d8faef4ff191cd14acd357dd371076125622dd0efdf75e5bff658652386208",
+    "run_large_lightcone.py": "a587fc897e3ee30d39803457f40664a6fe3e696f975c186f4661e2a5cd6d65d7",
+    "gk61_rule.py": "0e72d2358d71058f7d1e8767b00a375d52475818a165562ff129ac0d9edd8c79"
+  },
+  "chunk_redshifts": [
+    5.239827529949599,
+    5.763328018755427,
+    6.355080302255717,
+    7.0275904053870715,
+    7.796356273681774,
+    8.68077182987795,
+    9.705366872436342,
+    10.901533641079478,
+    12.309971557921404,
+    13.984213637018854,
+    15.995819367625323,
+    18.442201161467995
+  ]
+}
