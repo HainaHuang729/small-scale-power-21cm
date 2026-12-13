@@ -33,6 +33,8 @@ The 10⁸ solar mass threshold corresponds to about 88 and 208 particles on the 
 
 These results apply to collisionless FoF halos with a sharp mass cut. The turnover parameter in the source model instead controls a smooth duty fraction. The comparison does not determine an effective turnover mass, validate the emissivity model, establish large-scale bias convergence or specify the physical cutoff of the initial spectrum. The production light cones and posterior weights remain unchanged.
 
+The [paired volume study](HALO_VOLUME.md) extends these tests to 8 h⁻¹ Mpc and 120 h/Mpc. It retains all 16 runs in this pilot and adds a separate measurement of halo clustering.
+
 ## Reproduction
 
 ```sh

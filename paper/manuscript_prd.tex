@@ -565,11 +565,42 @@ Changing $\log_{10}f_{\mathrm{esc},10}$ by $0.025$ dex in alternating directions
 
 \section{Particle resolution and input bandwidth}\label{app:halo}
 
+\begin{table*}[t]
+\caption{Sensitivity above $10^8\,M_\odot$. We vary the box side $L$ in $h^{-1}\,\mathrm{Mpc}$, particles per axis $n$, or initial cutoff $K$ in $h\,\mathrm{Mpc}^{-1}$. For each statistic the entries give the largest absolute percentage change over PL, BT10 and their ratio for either seed. Columns show number density $n_h$, collapsed mass fraction $f$, cell slope $b_c$ and cross bias in two bands $b_1$ and $b_2$. Bold entries exceed 10\%. Dots mark unavailable bands. The volume comparison holds particle mass fixed. All other rows use $L=8$.}
+\label{tab:halovol}
+\begin{ruledtabular}
+\begin{tabular}{llrrrrrrrrrr}
+& & \multicolumn{5}{c}{$z=10$} & \multicolumn{5}{c}{$z=8$} \\
+\cline{3-7}\cline{8-12}
+Change & Fixed & $n_h$ & $f$ & $b_c$ & $b_1$ & $b_2$ & $n_h$ & $f$ & $b_c$ & $b_1$ & $b_2$ \\
+\hline
+\input{halo_volume.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Resolution at fixed cutoff}
+
 The first PL fit in Appendix~\ref{app:thermal} reaches $M_{\rm turn}=10^8\,M_\odot$. To test halo counts near this scale we evolved collisionless particles in periodic boxes of side $4\,h^{-1}\,\mathrm{Mpc}$. For each of two seeds we used the same Gaussian modes for PL and BT10 at both particle resolutions. We normalized the full linear spectra to $\sigma_8=0.815$ before truncating the modes at $80\,h\,\mathrm{Mpc}^{-1}$. A first comparison with a cutoff of $40\,h\,\mathrm{Mpc}^{-1}$ on the coarser grid motivated six more runs to complete both grids and seeds at that cutoff.
 
 We initialized the particles at $z=149$ with second-order Lagrangian perturbation theory in ICU and used gravityCU with a $256^3$ mesh. We identified friends-of-friends groups of at least 32 particles with linking length 0.2 times the mean separation. We required at least 64 particles at each mass threshold and at least 20 qualifying halos per box. At fixed cutoff we tested whether the cumulative halo counts and collapsed mass fractions for both spectra and the two BT10/PL ratios each changed by at most 10\% for each seed.
 
 Five of six thresholds pass at both cutoffs (Table~\ref{tab:halos}). At $z=10$ above $10^9\,M_\odot$, PL yields only 16--18 halos at the higher cutoff. At the lower cutoff one PL count changes from 20 to 25. Above $10^8\,M_\odot$ all resolution changes are below 7\%, yet doubling the cutoff raises the BT10/PL count ratio by 34--48\% across the two redshifts. The low-mass enhancement remains sensitive to short initial modes. These small volumes cannot establish large-scale halo bias or calibrate the unresolved sources in the 21-cm calculation.
+
+\subsection{Volume and halo clustering}
+
+We doubled the box side to $8\,h^{-1}\,\mathrm{Mpc}$, keeping the particle mass of the $192^3$ run, the force softening and the mesh spacing fixed. We used the same Gaussian coefficients for all shared wavevectors, corresponding to even harmonics along all three axes of the larger box. The larger volume contains additional modes, including longer wavelengths. We extended both volumes to an initial cutoff of $120\,h\,\mathrm{Mpc}^{-1}$ and compared $384^3$ and $432^3$ particles in the larger box at the two higher cutoffs. The 28 new runs share the original two seeds on the common modes. The $432^3$ catalogs required more GPU memory. We therefore repeated one $384^3$ PL and BT10 pair at the highest cutoff on the second GPU partition. These two additional controls changed the measured statistics by less than 0.5\%.
+
+We measured the slope $b_c$ of halo number overdensity on matter overdensity in cells of side $1\,h^{-1}\,\mathrm{Mpc}$. For the new runs we also assigned halo centers and particles to cells of side $0.125\,h^{-1}\,\mathrm{Mpc}$ and measured
+\begin{equation}
+ b_j=\frac{\sum_{\mathbf{k}\in B_j}\mathrm{Re}[\delta_h(\mathbf{k})\delta_m^*(\mathbf{k})]}
+ {\sum_{\mathbf{k}\in B_j}|\delta_m(\mathbf{k})|^2}.
+\end{equation}
+The bands $B_1$ and $B_2$ cover $[\pi/4,\pi/2)$ and $[\pi/2,\pi)$ in $h\,\mathrm{Mpc}^{-1}$. Only the larger volume samples $B_1$. We repeated the measurement with twice the cell width. Each statistic in Table~\ref{tab:halovol} has a separate 10\% tolerance.
+
+In the larger volume with $384^3$ particles, raising the cutoff from 40 to $80\,h\,\mathrm{Mpc}^{-1}$ increases the BT10/PL number-density ratio by 31--45\% above $10^8\,M_\odot$. Raising it again to $120\,h\,\mathrm{Mpc}^{-1}$ reduces the ratio by 5.6--6.4\%. The response changes sign. With $432^3$ particles the latter reduction is 6.1--6.4\%. At fixed $K=80$ or 120 the change from $384^3$ to $432^3$ particles shifts each statistic in Table~\ref{tab:halovol} by less than 2.6\%. At all three cutoffs the more abundant BT10 halos have lower cross bias than PL in both bands.
+
+The volume comparison is less stable. At $z=10$ and $K=80$ the PL mass fraction above $10^8\,M_\odot$ rises by 26.0\% and 19.5\% for the two seeds. Halos above $10^9\,M_\odot$ account for 23.8 and 17.3 percentage points of those increases. At $K=120$ the largest change in $b_2$ at $z=10$ is 18.9\%. Restricting both volumes to the same 26 signed wavevectors still gives 15.7\%. The two volumes do not establish convergence of the collapsed fraction or large-scale bias.
 
 \bibliography{manuscript_prd}
 \end{document}

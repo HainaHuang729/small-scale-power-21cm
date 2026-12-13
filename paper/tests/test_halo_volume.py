@@ -1,4 +1,5 @@
 """Band-limited initial conditions, matched volumes, finite-scale bias and data guards."""
+from itertools import product
 import json
 import struct
 
@@ -9,10 +10,12 @@ from scipy.fft import rfftn
 from halo_audit import combined_plan
 from halo_clustering import bands, block_sum, cross_bias, measure
 from halo_plan import SEEDS, SHAPES
-from halo_volume_audit import shells, validate
+from halo_volume_audit import CATALOGS, batches, report, shells, validate
 from halo_volume_plan import VOLUME, experiment
 from halo_volume_stats import assess, changes, contrasts, mass_contributions, trial
+from halo_volume_table import rows, supplement
 from halo_worker import noise, reduce_snapshot, settings
+from products import PAPER, QA
 
 
 def test_pairs_match_in_mass_and_physical_force_scale():
@@ -167,3 +170,60 @@ def test_mass_changes_are_additive_across_bins():
         mass_contributions(a, b[:-1])
     with pytest.raises(ValueError):
         mass_contributions(a, cumulative([0.2, 0.05, 0.1]))
+
+
+def test_partition_check_is_not_a_third_phase():
+    p = experiment()
+    main, high, repeats = list(batches(p))
+    assert len(main[2]) == 20 and len(high[2]) == 8
+    assert all(c["grid"] == 432 for c in high[2])
+    assert repeats[2] == p["cases"][4:6]
+    assert {c["shape"] for c in repeats[2]} == set(SHAPES)
+    assert all(c["seed"] == SEEDS[0] and c["cutoff"] == 120 and c["grid"] == 384 for c in repeats[2])
+
+
+def test_frozen_volume_results_and_tables():
+    r = report()
+    saved = json.loads((QA / "halo_volume.json").read_text())
+    assert r["sources_sha"] == saved["sources_sha"]
+    assert len(r["runs"]) == 30 and len(r["hardware"]) == 6
+    assert len(r["thresholds"]) == 6 and len(r["volume_mass_contributions"]) == 24
+    assert rows(r) == (PAPER / "halo_volume.tex").read_text()
+    assert supplement(r) == (QA / "halo_volume_summary.md").read_text()
+    for entry, archive in zip(r["thresholds"], saved["thresholds"], strict=True):
+        comparisons = entry["comparisons"]
+        assert set(comparisons) == {key for key, _, _ in contrasts()}
+        for key, result in comparisons.items():
+            for label, stat in result["checks"].items():
+                original = archive["comparisons"][key]["checks"][label]
+                assert stat["decision"] == original["decision"]
+                for name in ("max_change", "mesh_change"):
+                    if stat[name] is not None:
+                        assert stat[name] == pytest.approx(original[name], abs=1e-11)
+                    else:
+                        assert original[name] is None
+        if entry["mass"] == 1e8:
+            assert comparisons["volume_80"]["checks"]["per_mpc3"]["decision"] == "pass"
+            assert comparisons["volume_80"]["checks"]["fcoll"]["decision"] == "fail"
+            assert comparisons["cutoff_384_80"]["checks"]["abundance"]["decision"] == "pass"
+    for block in r["volume_mass_contributions"]:
+        assert sum(block["relative"]) == pytest.approx(sum(block["second"]) / sum(block["first"]) - 1)
+
+
+def test_low_band_against_direct_mode_sums():
+    """Evaluate the low band of a real catalog without FFTs or a halo histogram."""
+    case = experiment()["cases"][4]
+    label = case["label"]
+    reported = json.loads((QA / "halo_volume.json").read_text())["runs"][label]["z10"][0]
+    with np.load(CATALOGS) as catalogs:
+        centers = catalogs[label + "_z10_centers"][: reported["halos"]].astype(float)
+        matter = catalogs[label + "_z10_matter"].reshape((64,) * 3)
+    modes = np.array([v for v in product((-1, 0, 1), repeat=3) if any(v)])
+    # Evaluate the three Cartesian sums at cell centers and count each halo once.
+    m = []
+    for v in modes:
+        wx, wy, wz = np.exp(-2j * np.pi * np.outer(v, np.arange(64) + 0.5) / 64)
+        m.append((wx @ ((matter @ wz) @ wy)) / matter.sum())
+    h = np.exp(-2j * np.pi * ((centers + 0.5) @ modes.T) / 64).mean(axis=0)
+    b = sum(np.real(h * np.conj(m))) / sum(np.abs(m) ** 2)
+    assert b == pytest.approx(reported["fine"]["low"]["bias"], rel=1e-11)

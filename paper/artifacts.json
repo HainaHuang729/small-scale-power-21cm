@@ -56,7 +56,9 @@
     "halo_catalogs.npz": "0742f500ae38a169a6cff6a08e18479303ec1d7ec94959dded050e32c5093a22",
     "halo_sources.json": "eb2acabacb99dbe828880e1baebd2c05d27b3cc25bdacbf27e052228fa57ad8e",
     "halo_confirm.json": "b6f0934bb8eef1ac08ad43451ef933826cd237330952fdea9e161a4095176487",
-    "halo_volume_plan.json": "528f65fb97759bcb0c40ee38173e3d3e6f045293c1be6a86b0c3a71a0735fcdd"
+    "halo_volume_plan.json": "528f65fb97759bcb0c40ee38173e3d3e6f045293c1be6a86b0c3a71a0735fcdd",
+    "halo_volume_catalogs.npz": "f818beb5f2047e391f45401d29700fb70c9cf11e52747e41e7b3c21697b4569a",
+    "halo_volume_sources.json": "5d820c810bbf6cf2a32e4585b8d1b4a586232bd15f339759f97013843d66409e"
   },
   "repository": {
     "validation/joint_sampling_validation.json": "dee69c5fa7e102a6cdc641504422878641229de9be09c877509d4be99fa40be8",
@@ -167,7 +169,10 @@
     "paper/scripts/halo_volume_audit.py": "70ca633e057319baf5ab73541e6b3911c5917b1aefb0e04b72125ba56ab543e4",
     "paper/scripts/halo_clustering.py": "05937170aa946c76dc0543cf1dc2dcb123bb8851304fd3f59bde92bcc41d1f6e",
     "paper/scripts/halo_volume_stats.py": "5e8f7e8ddddeb75801cd776067453de96eb1fd1a219eee055abd6563ba0f4c4d",
-    "paper/scripts/halo_volume_table.py": "1f22b3b984bbbd39fdb76fabdc334609f9bfe55eba3e88513f5b0bb837a71a13"
+    "paper/scripts/halo_volume_table.py": "1f22b3b984bbbd39fdb76fabdc334609f9bfe55eba3e88513f5b0bb837a71a13",
+    "paper/qa/halo_volume.json": "3abc7d1b08c3953a15bb42f5157af7e9fde06bc0337d0d6641fe83874dfc3109",
+    "paper/qa/halo_volume_summary.md": "37816c0772e4454b6e621b36056bed14a5c9f6c09c67e0044a785114ce2bbaca",
+    "paper/halo_volume.tex": "1d6c6a322919aba828a5eca0c4c1cc23bed3c3df44cf5428a90d5885af998529"
   },
   "training_checkpoints": {
     "mf10d_ft_8seed_v4.pt": "1ec122ce9e931f8aacda0048557e745381c643362c3e6bfddc5990bef203a9ea",
