@@ -54,8 +54,8 @@ def shells(seed, spec):
     return counts
 
 
-def initial_from_shells(weights, side, shape, cutoff, growth, h):
-    k = np.sqrt(np.arange(len(weights))) * (2 * np.pi / 8)
+def initial_from_shells(weights, side, shape, cutoff, growth, h, lattice_side=8):
+    k = np.sqrt(np.arange(len(weights))) * (2 * np.pi / lattice_side)
     keep = (k > 0) & (k <= cutoff)
     k = k[keep]
     with np.load(SPECTRA) as f:

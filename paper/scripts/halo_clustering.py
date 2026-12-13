@@ -15,16 +15,19 @@ def block_sum(counts, out):
 
 @lru_cache(maxsize=8)
 def bands(side, mesh):
-    """Signed frequencies. common selects identical physical modes in both volumes."""
-    if side not in (4, 8) or mesh <= side:
+    """Signed frequencies. Only the 4/8 pair shares wavevectors in these bands."""
+    if side not in (4, 8, 25) or mesh <= side:
         raise ValueError("Invalid side or Nyquist limit")
     m = np.rint(np.fft.fftfreq(mesh) * mesh).astype(int)
     x, y, z = np.meshgrid(m, m, m, indexing="ij", sparse=True)
     q = x * x + y * y + z * z
-    mid = (q >= (side // 4) ** 2) & (q < (side // 2) ** 2)
+    mid = (16 * q >= side**2) & (4 * q < side**2)
     result = {"mid": np.flatnonzero(mid)}
-    if side == 8:
-        result["low"] = np.flatnonzero((q >= 1) & (q < 4))
+    if side >= 8:
+        result["low"] = np.flatnonzero((64 * q >= side**2) & (16 * q < side**2))
+    if side == 25:
+        result["long"] = np.flatnonzero((q > 0) & (64 * q < side**2))
+    elif side == 8:
         result["common"] = np.flatnonzero(mid & ((x % 2 == 0) & (y % 2 == 0) & (z % 2 == 0)))
     else:
         result["common"] = result["mid"]

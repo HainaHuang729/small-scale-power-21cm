@@ -602,5 +602,31 @@ In the larger volume with $384^3$ particles, raising the cutoff from 40 to $80\,
 
 The volume comparison is less stable. At $z=10$ and $K=80$ the PL mass fraction above $10^8\,M_\odot$ rises by 26.0\% and 19.5\% for the two seeds. Halos above $10^9\,M_\odot$ account for 23.8 and 17.3 percentage points of those increases. At $K=120$ the largest change in $b_2$ at $z=10$ is 18.9\%. Restricting both volumes to the same 26 signed wavevectors still gives 15.7\%. The two volumes do not establish convergence of the collapsed fraction or large-scale bias.
 
+\begin{table*}[t]
+\caption{Massive halos in boxes of side $25\,h^{-1}\,\mathrm{Mpc}$. Ranges give the two seeds' PL counts and BT10/PL ratios of number density ($R_n$), collapsed fraction ($R_f$) and cross bias ($R_{b_0}$) at $2\pi/25\le k<\pi/4$ in $h\,\mathrm{Mpc}^{-1}$. The last five columns give the maximum absolute percentage change from 8 to $25\,h^{-1}\,\mathrm{Mpc}$ over both spectra, their ratio, both seeds and both small-box force meshes, with notation as in Table~\ref{tab:halovol}. Bold entries exceed 10\%.}
+\label{tab:halo25}
+\begin{ruledtabular}
+\begin{tabular}{crrrrrrrrrr}
+& & \multicolumn{4}{c}{$L=25$} & \multicolumn{5}{c}{$L=8\to25$ (\%)} \\
+\cline{3-6}\cline{7-11}
+$z$ & $M_{\min}/M_\odot$ & $N_{\rm PL}$ & $R_n$ & $R_f$ & $R_{b_0}$ & $n_h$ & $f$ & $b_c$ & $b_1$ & $b_2$ \\
+\hline
+\input{halo_box25.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Massive halos in a larger volume}
+
+To follow the halos that drive the change in collapsed mass, we increased the box side to $25\,h^{-1}\,\mathrm{Mpc}$ at $K=80$. We used $750^3$ particles in this volume and $240^3$ in new $8\,h^{-1}\,\mathrm{Mpc}$ controls, with matched softening and particle mass $4.67\times10^6\,M_\odot$. The two higher cuts correspond to 64 and 214 particles. At $10^8\,M_\odot$ only 21 particles would represent a halo, below our resolution threshold. Matching the earlier $384^3$ sampling at $L=8$ would require $1200^3$ particles at $L=25$. We ran both spectra with the same two seeds and assigned particles and groups to $0.25\,h^{-1}\,\mathrm{Mpc}$ cells for the Fourier measurements, repeating them at twice that spacing.
+
+The $512^3$ force mesh at $L=25$ has a spacing between those of the $128^3$ and $256^3$ meshes at $L=8$. Changing between these latter meshes changes the five statistics by at most 5.7\%. At $L=8$ with a $512^3$ force mesh, increasing particle sampling from $240^3$ to $384^3$ changes them by at most 8.7\%. To save GPU memory we identified groups after the evolution. Applying both procedures to the $240^3$ runs at this last mesh gave identical memberships at both redshifts.
+
+Both boxes use the same Gaussian coefficients at wavevectors $2\pi\mathbf{j}\,h\,\mathrm{Mpc}^{-1}$ for integer triplets $\mathbf{j}$. None lies in $B_1$ or $B_2$. The new band $B_0=[2\pi/25,\pi/4)$ in $h\,\mathrm{Mpc}^{-1}$ has 122 signed modes at $L=25$. Opposite modes give identical real cross products.
+
+At $z=10$ above $10^9\,M_\odot$, each large PL box contains over 5000 halos (Table~\ref{tab:halo25}). For the first seed the PL collapsed fraction falls by 16.9--19.4\% on increasing the volume, depending on the force mesh of the smaller box. The PL cross bias in $B_1$ rises by 25.0--28.9\%. For the second seed the mass fraction falls by 5.1--5.6\% and the bias falls by 13.6--15.2\%. The $B_1$ sample grows from 26 to 898 signed modes.
+
+Across the two thresholds and redshifts, the largest changes in the BT10/PL ratios are 4.10\% in number density, 9.29\% in collapsed fraction and 8.92\% in clustering. In $B_0$ the BT10 halos have lower cross bias than PL in every pair. Only the $3\times10^8\,M_\odot$ cut at $z=8$ meets the 10\% criterion for all five statistics in both spectra and their ratios for both choices of the small-box mesh. These tests leave the volume dependence of the lower-mass source population unresolved.
+
 \bibliography{manuscript_prd}
 \end{document}

@@ -29,6 +29,8 @@ python paper/scripts/halo_audit.py
 python paper/scripts/halo_table.py
 python paper/scripts/halo_volume_audit.py
 python paper/scripts/halo_volume_table.py
+python paper/scripts/halo_box25_audit.py
+python paper/scripts/halo_box25_table.py
 python paper/scripts/noise_release.py
 python paper/scripts/noise_table.py
 python -m pytest -q paper/tests
@@ -90,9 +92,9 @@ The [native follow-up](NATIVE_NOISE.md) uses the same six histories and observat
 
 The [history controls](HISTORY_CHECKS.md) test the two BT10 examples at fixed galaxy parameters and after a constrained PL refit. They also diagnose the cold BT3 light cone. Use `python paper/scripts/forecast.py --benchmark bt3 --consistent-chunks` for an experimental interpolation constraint on common wavenumbers. This option leaves the mock and the historical releases unchanged.
 
-The [local BT3 check](COLD_CHECKS.md) uses 80 native simulations. Its optional predictor fixes all parameters except the X-ray luminosity and energy threshold. The [halo pilot](HALO_PILOT.md) compares 16 collisionless runs with shared phases at two particle resolutions and two input cutoffs. The [paired volume study](HALO_VOLUME.md) adds 28 runs and two hardware checks. It tests halo counts, collapsed mass and finite-scale halo clustering at matched particle mass as the box side doubles. The CPU commands above regenerate the reports and Tables XIII and XIV without raw particle files.
+The [local BT3 check](COLD_CHECKS.md) uses 80 native simulations. Its optional predictor fixes all parameters except the X-ray luminosity and energy threshold. The [halo pilot](HALO_PILOT.md) compares 16 collisionless runs with shared phases at two particle resolutions and two input cutoffs. The [paired volume study](HALO_VOLUME.md) adds 28 runs and two hardware checks. It tests halo counts, collapsed mass and finite-scale halo clustering at matched particle mass as the box side doubles. The [25 h⁻¹ Mpc extension](HALO_BOX25.md) adds four large boxes and twelve controls at 8 h⁻¹ Mpc, including four group-finder comparisons. It tests the two higher mass cuts at 80 h/Mpc. The CPU commands above regenerate the reports and Tables XIII–XV without raw particle files.
 
-**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require broader history and source-model tests, halo abundance and bias convergence beyond the 8 h⁻¹ Mpc box and 120 h/Mpc cutoff tested here, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
+**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require broader history and source-model tests, joint convergence of halo abundance and bias with volume, particle sampling and initial bandwidth at 10⁸ solar masses, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
 
 ## Rebuilding from original archives
 

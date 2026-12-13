@@ -50,6 +50,8 @@ The [complete tables](qa/halo_volume_summary.md) include every comparison. In th
 
 The original sample shortage above 10⁹ solar masses at redshift 10 is relieved in the larger box. For example, at 80 h/Mpc the two 384³ PL runs have 193 and 182 qualifying halos compared with 18 and 17 in the matched small boxes. The cross-volume test still includes the small counts and stays unresolved at this threshold. Agreement at a fixed box size does not settle the volume or longer-wavelength dependence. The light-cone source prescription and all likelihood weights remain unchanged.
 
+The [25 h⁻¹ Mpc extension](HALO_BOX25.md) uses new 8 h⁻¹ Mpc controls at the same particle mass as the 25 h⁻¹ Mpc runs. It follows the two higher mass cuts and adds a band below π/4 h/Mpc.
+
 ## Hardware and checks
 
 The 432³ runs reached the memory limit on the 24 GB nodes during the first FoF step. Both models of the first seed stopped, and the other six tasks on those nodes were retired after replacements started. The complete 432³ set runs on 48 GB nodes with the same executables, plan, PM mesh and FoF settings. As a check on changing partitions, the PL and BT10 runs for seed 2026121341 at 384³ and 120 h/Mpc are repeated on the second partition. The two extra runs are diagnostics selected after the memory failure. They are excluded from the 28 planned runs and all primary comparisons. The matched runs have identical input and binary digests. Their catalogs differ slightly. Across both redshifts and all mass thresholds, the largest change in number density, collapsed fraction, cell slope or band bias, including the BT10/PL ratios and common modes, is 0.481%. The largest change above 10⁸ solar masses is 0.155%. This checks one seed at the highest input cutoff.

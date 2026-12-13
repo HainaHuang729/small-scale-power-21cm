@@ -24,7 +24,7 @@ def settings(plan, case):
         plan,
         length_hmpc=float(side),
         cells=side,
-        pm=plan["pm_per_hmpc"] * side,
+        pm=case["pm"] if "pm" in case else plan["pm_per_hmpc"] * side,
         analysis_mesh=plan["mesh_per_hmpc"] * side,
     )
 
@@ -36,6 +36,19 @@ def draw(seed, base):
 
 def nested_draw(seed, length, params):
     """Use the pilot draw on common physical modes and fresh independent modes elsewhere."""
+    if length == 25:
+        # 8 and 25 are coprime. Shared physical k = 2 pi j means indices 8j and 25j.
+        r = params["shared_cutoff"] / (2 * np.pi)
+        if 2 * r >= min(params["base"] / 8, params["large_base"] / 25):
+            raise ValueError("Common modes overlap the Nyquist plane")
+        m = np.arange(-int(r), int(r) + 1)
+        z = np.arange(int(r) + 1)
+        q2 = m[:, None, None] ** 2 + m[None, :, None] ** 2 + z[None, None, :] ** 2
+        small = nested_draw(seed, 8, params)[np.ix_(8 * m, 8 * m, 8 * z)]
+        f = draw(seed + params["large_offset"], params["large_base"])
+        idx = np.ix_(25 * m, 25 * m, 25 * z)
+        f[idx] = np.where(q2 <= r**2, small, f[idx])
+        return f
     if length not in (4, 8):
         raise ValueError("Unsupported side")
     base = params["base"]
@@ -56,7 +69,7 @@ def noise(seed, n, cutoff, length, base=128, nested=None):
     """Draw on a common Fourier lattice and zero-pad without rescaling retained modes."""
     radius = cutoff * length / (2 * np.pi)
     if nested:
-        base = nested["base"] * length / 8
+        base = nested["large_base"] if length == 25 else nested["base"] * length / 8
     if not 0 < radius < min(base, n) / 2:
         raise ValueError("Band must fit both grids")
     f = nested_draw(seed, length, nested) if nested else draw(seed, base)
@@ -161,7 +174,8 @@ def run(plan, index, icu, gravity, out, tmp, smoke):
     c = p["cases"][index]
     p = settings(p, c)
     if smoke:
-        c = dict(c, label="smoke", grid=64, cutoff=20 if "nested" in p else 32)
+        cutoff = 6 if p["length_hmpc"] == 25 else (20 if "nested" in p else 32)
+        c = dict(c, label="smoke", grid=64, cutoff=cutoff)
         p["pm"] = 64
     folder = out / c["label"]
     folder.mkdir(parents=True, exist_ok=False)
@@ -211,16 +225,20 @@ def run(plan, index, icu, gravity, out, tmp, smoke):
         modes=sha(tmp / "modes.bin"),
         noise=sha(tmp / "wn.bin"),
     )
+    offline = "offline_slabs" in p
+    if offline:
+        library = gravity.with_name("grav_cuda_fof.so")
+        inputs["fof"] = sha(library)
     z0, z1 = p["redshifts"]
     env = dict(
         os.environ,
-        GRAV_NUM_GPUS="1",
+        GRAV_NUM_GPUS=str(c.get("gpus", 1)),
         GRAV_PM_GRID=str(p["pm"]),
         GRAV_DOMAIN_MODE="1d_slab",
         GRAV_DYNAMIC_PM="1",
         GRAV_LAZY_TREE="1",
         GRAV_SPLIT_FORCE="1",
-        GRAV_RUN_FOF="1",
+        GRAV_RUN_FOF="0" if offline and not p.get("check_fof") else "1",
         GRAV_FOF_LINK_RATIO=str(p["link_ratio"]),
         GRAV_FOF_MIN_SIZE=str(p["min_group"]),
         GRAV_COSMO_H0=str(100 * p["h"]),
@@ -244,6 +262,12 @@ def run(plan, index, icu, gravity, out, tmp, smoke):
         raise ValueError("Failed gravityCU particle sanity check")
     data = {}
     for z, file in [(z0, "snap_0000.bin"), (z1, "final.bin")]:
+        if offline:
+            from halo_offline import find_groups
+
+            match = find_groups(library, tmp / file, p, c, z)
+            if match:
+                inputs[f"membership_z{z:g}"] = match
         d = reduce_snapshot(tmp / file, z, p, c, mp)
         data.update({f"z{z:g}_{key}": v for key, v in d.items()})
         print("FoF", z, len(d["sizes"]), d["sizes"].sum(), flush=True)
@@ -276,10 +300,16 @@ if __name__ == "__main__":
     source = p.add_mutually_exclusive_group()
     source.add_argument("--confirm", action="store_true")
     source.add_argument("--volume", action="store_true")
+    source.add_argument("--box25", action="store_true")
+    source.add_argument("--box25-check", action="store_true")
     a = p.parse_args()
     plan = INPUTS / "halo_confirm.json" if a.confirm else PLAN
     if a.volume:
         plan = INPUTS / "halo_volume_plan.json"
+    if a.box25:
+        plan = INPUTS / "halo_box25_plan.json"
+    if a.box25_check:
+        plan = INPUTS / "halo_box25_check.json"
     with tempfile.TemporaryDirectory(
         prefix="ssp21_halo_", dir=os.getenv("SLURM_TMPDIR", "/var/tmp")
     ) as scratch:

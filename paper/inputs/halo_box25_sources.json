@@ -1,0 +1,952 @@
+{
+  "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+  "check": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
+  "catalogs": "5e97dea6f7219be7ac5638d959d52b44429db31dcf7ef3ecb71ea404c7be7c10",
+  "reference": "5d820c810bbf6cf2a32e4585b8d1b4a586232bd15f339759f97013843d66409e",
+  "runs": {
+    "L25_PL_s41_n750_pm512": {
+      "case": {
+        "label": "L25_PL_s41_n750_pm512",
+        "side": 25,
+        "grid": 750,
+        "pm": 512,
+        "gpus": 2,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "3607edfe4adbab15524e51b8efbe9320b1afa2b535a43a5ff2de84cb8fbb990d",
+        "noise": "482d915a9e70964629d23c33627cdbebbe5c583549e553848b0021d16ede72f2",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496595",
+      "particle_mass": 4669577.2530000005,
+      "box": 36.87315634218289,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.05677685996,
+        "rms_disp_2_mpc": 0.0001692729055,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.1622608577,
+        "rms_vel_kms": 26.19418478
+      },
+      "sanity": {
+        "particles": 421875000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 112.504956054,
+        "pot_mean": -2075.0357202,
+        "pot_min": -49121.2265625,
+        "pot_max": 18613.6152344
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "82ad5dd22f749edff621db96a4f420f378f03d65fbb061253c395714cedf2344",
+      "smoke": false
+    },
+    "L25_BT10_s41_n750_pm512": {
+      "case": {
+        "label": "L25_BT10_s41_n750_pm512",
+        "side": 25,
+        "grid": 750,
+        "pm": 512,
+        "gpus": 2,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "3607edfe4adbab15524e51b8efbe9320b1afa2b535a43a5ff2de84cb8fbb990d",
+        "noise": "482d915a9e70964629d23c33627cdbebbe5c583549e553848b0021d16ede72f2",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496596",
+      "particle_mass": 4669577.2530000005,
+      "box": 36.87315634218289,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.05696971223,
+        "rms_disp_2_mpc": 0.0002040171615,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.1681656049,
+        "rms_vel_kms": 26.28317405
+      },
+      "sanity": {
+        "particles": 421875000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 113.114733884,
+        "pot_mean": -2098.1446024,
+        "pot_min": -48600.3203125,
+        "pot_max": 18613.9082031
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "094ee973025004a3cf6c0783f15c65b0b2c81f1110ef62f01e05b046e32aff11",
+      "smoke": false
+    },
+    "L25_PL_s42_n750_pm512": {
+      "case": {
+        "label": "L25_PL_s42_n750_pm512",
+        "side": 25,
+        "grid": 750,
+        "pm": 512,
+        "gpus": 2,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "aaf6c9d1842ab53afb52c16cb8f636fcca3e27da309d519ed097cb36d409bf26",
+        "noise": "19e74922cb32b623c4d3957d393f3db104ad077804d877252565ef7657b4b625",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496597",
+      "particle_mass": 4669577.2530000005,
+      "box": 36.87315634218289,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.06220998618,
+        "rms_disp_2_mpc": 0.0001612095493,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.1596270359,
+        "rms_vel_kms": 28.68915367
+      },
+      "sanity": {
+        "particles": 421875000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 121.386294965,
+        "pot_mean": -2426.80995802,
+        "pot_min": -42216.7148438,
+        "pot_max": 20085.9941406
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "21689fbb058d1e8176b41be3654210b96b8f9f9c99e6b801fa256ed7d3dd674d",
+      "smoke": false
+    },
+    "L25_BT10_s42_n750_pm512": {
+      "case": {
+        "label": "L25_BT10_s42_n750_pm512",
+        "side": 25,
+        "grid": 750,
+        "pm": 512,
+        "gpus": 2,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "aaf6c9d1842ab53afb52c16cb8f636fcca3e27da309d519ed097cb36d409bf26",
+        "noise": "19e74922cb32b623c4d3957d393f3db104ad077804d877252565ef7657b4b625",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496593",
+      "particle_mass": 4669577.2530000005,
+      "box": 36.87315634218289,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.06238596727,
+        "rms_disp_2_mpc": 0.0001972813583,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.1643494419,
+        "rms_vel_kms": 28.77038889
+      },
+      "sanity": {
+        "particles": 421875000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 121.955126757,
+        "pot_mean": -2449.98283639,
+        "pot_min": -42205.046875,
+        "pot_max": 20087.140625
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "fdac67918244b51aba410e9a0eb6e556ed69c60f324fc159faf0256fbe51c010",
+      "smoke": false
+    },
+    "L8_PL_s41_n240_pm256": {
+      "case": {
+        "label": "L8_PL_s41_n240_pm256",
+        "side": 8,
+        "grid": 240,
+        "pm": 256,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496598",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03790685399,
+        "rms_disp_2_mpc": 0.0001689090343,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08547499717,
+        "rms_vel_kms": 17.49634806
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 79.3819915406,
+        "pot_mean": -1014.06927611,
+        "pot_min": -19762.953125,
+        "pot_max": 3625.79760742
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "80b9f10ff6e16b4779e568c89c21c3de5a7ca3dc8be6353d832e24baba055c2c",
+      "smoke": false
+    },
+    "L8_BT10_s41_n240_pm256": {
+      "case": {
+        "label": "L8_BT10_s41_n240_pm256",
+        "side": 8,
+        "grid": 240,
+        "pm": 256,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496599",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03819534639,
+        "rms_disp_2_mpc": 0.000204315939,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08998333528,
+        "rms_vel_kms": 17.62937371
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 80.1914877723,
+        "pot_mean": -1036.28970212,
+        "pot_min": -18972.5546875,
+        "pot_max": 3623.61816406
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "19f4f34fb583af618ebeab5d30971ea4432f9305b78a58167fffdafca17b2870",
+      "smoke": false
+    },
+    "L8_PL_s42_n240_pm256": {
+      "case": {
+        "label": "L8_PL_s42_n240_pm256",
+        "side": 8,
+        "grid": 240,
+        "pm": 256,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496600",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.02965054261,
+        "rms_disp_2_mpc": 0.0001250295238,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07140190882,
+        "rms_vel_kms": 13.68367778
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 61.2634966978,
+        "pot_mean": -606.332373134,
+        "pot_min": -10692.4648438,
+        "pot_max": 2789.54418945
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "11e6277369d15715095ef4c2442d6673e5b29ac70fae6abb3b07928e8fc1a0cb",
+      "smoke": false
+    },
+    "L8_BT10_s42_n240_pm256": {
+      "case": {
+        "label": "L8_BT10_s42_n240_pm256",
+        "side": 8,
+        "grid": 240,
+        "pm": 256,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496601",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03001779466,
+        "rms_disp_2_mpc": 0.0001686769396,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07902825194,
+        "rms_vel_kms": 13.85310437
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 62.3539189971,
+        "pot_mean": -629.230694014,
+        "pot_min": -10531.4042969,
+        "pot_max": 2788.52832031
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "4115f9088a4d55ab5f68b76dd9b5c1c7d8d657791ab24b9b22268e507fa2cd03",
+      "smoke": false
+    },
+    "L8_PL_s41_n240_pm128": {
+      "case": {
+        "label": "L8_PL_s41_n240_pm128",
+        "side": 8,
+        "grid": 240,
+        "pm": 128,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496602",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03790685399,
+        "rms_disp_2_mpc": 0.0001689090343,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08547499717,
+        "rms_vel_kms": 17.49634806
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 79.3671930365,
+        "pot_mean": -1013.67257949,
+        "pot_min": -19626.796875,
+        "pot_max": 3626.65527344
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "3bbc40d83bf20b01afd9c236e4c9afe303148612e75430e707e4c66dbb53cf21",
+      "smoke": false
+    },
+    "L8_BT10_s41_n240_pm128": {
+      "case": {
+        "label": "L8_BT10_s41_n240_pm128",
+        "side": 8,
+        "grid": 240,
+        "pm": 128,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496603",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03819534639,
+        "rms_disp_2_mpc": 0.000204315939,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08998333528,
+        "rms_vel_kms": 17.62937371
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 80.1771521462,
+        "pot_mean": -1035.89821402,
+        "pot_min": -19127.625,
+        "pot_max": 3623.8125
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "c9d78be96485b826a69d058634898d54433e84563c0ceffd83249dedf14fe0bf",
+      "smoke": false
+    },
+    "L8_PL_s42_n240_pm128": {
+      "case": {
+        "label": "L8_PL_s42_n240_pm128",
+        "side": 8,
+        "grid": 240,
+        "pm": 128,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496604",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.02965054261,
+        "rms_disp_2_mpc": 0.0001250295238,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07140190882,
+        "rms_vel_kms": 13.68367778
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 61.2486537042,
+        "pot_mean": -605.985705992,
+        "pot_min": -10764.9833984,
+        "pot_max": 2789.12890625
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "6360822ccf5046c9af9ae40b98b21b41fcdff63127d7d38912ba9b93800a95b4",
+      "smoke": false
+    },
+    "L8_BT10_s42_n240_pm128": {
+      "case": {
+        "label": "L8_BT10_s42_n240_pm128",
+        "side": 8,
+        "grid": 240,
+        "pm": 128,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79"
+      },
+      "job": "496594",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03001779466,
+        "rms_disp_2_mpc": 0.0001686769396,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07902825194,
+        "rms_vel_kms": 13.85310437
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 62.338608766,
+        "pot_mean": -628.879085165,
+        "pot_min": -10611.0087891,
+        "pot_max": 2788.88085938
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "e5ffe9a6b681d33f4ccdb502435356795b6463cc1c982d32a14a4c16f085c6ba",
+      "smoke": false
+    },
+    "L8_PL_s41_n240_pm512": {
+      "case": {
+        "label": "L8_PL_s41_n240_pm512",
+        "side": 8,
+        "grid": 240,
+        "pm": 512,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79",
+        "membership_z10": {
+          "inline": "29ccd39f8a821bdf283443dfea054f3a9a24bb466353730457d35fbd5c80033b",
+          "offline": "29ccd39f8a821bdf283443dfea054f3a9a24bb466353730457d35fbd5c80033b"
+        },
+        "membership_z8": {
+          "inline": "0b950303e3fc7d9e6e0ca38eb30fe8da97849f061c21127399b7aeceadb8e278",
+          "offline": "0b950303e3fc7d9e6e0ca38eb30fe8da97849f061c21127399b7aeceadb8e278"
+        }
+      },
+      "job": "496617",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03790685399,
+        "rms_disp_2_mpc": 0.0001689090343,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08547499717,
+        "rms_vel_kms": 17.49634806
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 79.3927129664,
+        "pot_mean": -1014.43979002,
+        "pot_min": -19682.5039062,
+        "pot_max": 3626.00927734
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "4594ee414367d6af0b3c8fa850cbb2e0df58251fab204f7c7e011397c39df49e",
+      "smoke": false
+    },
+    "L8_BT10_s41_n240_pm512": {
+      "case": {
+        "label": "L8_BT10_s41_n240_pm512",
+        "side": 8,
+        "grid": 240,
+        "pm": 512,
+        "gpus": 1,
+        "seed": 2026121341,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "9b91cea7adc4fa9a5f918447284f712492b31c66f6cc970920c0a5d52be38356",
+        "noise": "dae83b7a83a6569ddda36aa54cf53f0bd3b64c1f02dbc7630e585d2053838020",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79",
+        "membership_z10": {
+          "inline": "873ca809cb55bd394b5f2cff20f965ca454faa80870311b7a38b997340eb0459",
+          "offline": "873ca809cb55bd394b5f2cff20f965ca454faa80870311b7a38b997340eb0459"
+        },
+        "membership_z8": {
+          "inline": "0c24b9b798c5fddffbf252ef6ade0f8517930933346e6710033442a771349398",
+          "offline": "0c24b9b798c5fddffbf252ef6ade0f8517930933346e6710033442a771349398"
+        }
+      },
+      "job": "496618",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03819534639,
+        "rms_disp_2_mpc": 0.000204315939,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.08998333528,
+        "rms_vel_kms": 17.62937371
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 80.2021833936,
+        "pot_mean": -1036.68364147,
+        "pot_min": -19139.9648438,
+        "pot_max": 3623.84130859
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "d5625a7350f901d256d3836995aeac8ed18aa361ac27390bfa5d2582e5cf0e30",
+      "smoke": false
+    },
+    "L8_PL_s42_n240_pm512": {
+      "case": {
+        "label": "L8_PL_s42_n240_pm512",
+        "side": 8,
+        "grid": 240,
+        "pm": 512,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "PL"
+      },
+      "inputs": {
+        "plan": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79",
+        "membership_z10": {
+          "inline": "edaba749cc530826f29cb384d0687b49d0dc4abc59174abb3fc172a17d5dccfc",
+          "offline": "edaba749cc530826f29cb384d0687b49d0dc4abc59174abb3fc172a17d5dccfc"
+        },
+        "membership_z8": {
+          "inline": "0a095e518f1ae262f0e5df9f207bdc1fe44b3cd85dc90ebf0cdd0a869bd8365d",
+          "offline": "0a095e518f1ae262f0e5df9f207bdc1fe44b3cd85dc90ebf0cdd0a869bd8365d"
+        }
+      },
+      "job": "496619",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.02965054261,
+        "rms_disp_2_mpc": 0.0001250295238,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07140190882,
+        "rms_vel_kms": 13.68367778
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 61.26499587,
+        "pot_mean": -606.540474803,
+        "pot_min": -10773.0185547,
+        "pot_max": 2788.83691406
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "7da20a8a4e6034dd4c3be05de111c643a92c0162facb6caf6e6b553886d3b8a1",
+      "smoke": false
+    },
+    "L8_BT10_s42_n240_pm512": {
+      "case": {
+        "label": "L8_BT10_s42_n240_pm512",
+        "side": 8,
+        "grid": 240,
+        "pm": 512,
+        "gpus": 1,
+        "seed": 2026121342,
+        "cutoff": 80,
+        "shape": "BT10"
+      },
+      "inputs": {
+        "plan": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
+        "spectrum": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+        "icu": "2094dd8b52e0b6f99dd304bea08df6da90cfc736afa538df31794eeff8858766",
+        "gravity": "e77fd759a799da5fa6abd7fd5f023b85b714df8cd6f7839dc0967cd204e696e4",
+        "icu_sources": "efa8accd0e388fcc4ea259c48bf6a7b5fd24f38d925a569a27d2f41b24c221b8",
+        "modes": "ddca6297cfaae3cf53811a7ccd2f67d1f9191fc8753d578eb5ff7231a9c4f930",
+        "noise": "9ca8b5b0a834c2811d58ad5ad7b357d58b0828632c53f491deef8c7d7cfc58f8",
+        "fof": "65a602f5425cb16c16d43008e045aeb1f3490f8baae19926156f4d75ab158f79",
+        "membership_z10": {
+          "inline": "6230c7b945a3c40995426d8279ef4ff751b1c688aba899704162eb728601fdea",
+          "offline": "6230c7b945a3c40995426d8279ef4ff751b1c688aba899704162eb728601fdea"
+        },
+        "membership_z8": {
+          "inline": "94dd650d3dafdc5924cfd29ed8c95670145c03900ca0c998318da3b4f20e2fc0",
+          "offline": "94dd650d3dafdc5924cfd29ed8c95670145c03900ca0c998318da3b4f20e2fc0"
+        }
+      },
+      "job": "496616",
+      "particle_mass": 4669577.2530000005,
+      "box": 11.799410029498524,
+      "eps": 0.0014749262536873156,
+      "stats": {
+        "rms_disp_1_mpc": 0.03001779466,
+        "rms_disp_2_mpc": 0.0001686769396,
+        "rms_disp_3s_mpc": 0,
+        "rms_disp_3c_mpc": 0,
+        "max_disp_mpc": 0.07902825194,
+        "rms_vel_kms": 13.85310437
+      },
+      "sanity": {
+        "particles": 13824000,
+        "bad_count": 0,
+        "v_rms_kms_internal": 62.3555430682,
+        "pot_mean": -629.460364028,
+        "pot_min": -10596.0791016,
+        "pot_max": 2788.50952148
+      },
+      "growth": {
+        "D1": 0.008506206901,
+        "D2": 3.100952407e-05,
+        "D3a": 2.051571114e-07,
+        "D3b": 2.930815879e-07,
+        "D3c": 8.79244763e-08,
+        "f1": 0.9999996369,
+        "f2": 1.999999288,
+        "f3a": 2.99999894,
+        "f3b": 2.999998941,
+        "f3c": 2.999998939,
+        "H_kms_mpc": 69126.10477
+      },
+      "catalog": "7a4792b41a90b4ff5b2d67e8da02941246364185708129581b1b6290a8667b64",
+      "smoke": false
+    }
+  }
+}
