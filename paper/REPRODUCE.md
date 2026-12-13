@@ -24,6 +24,9 @@ python paper/scripts/native_audit.py
 python paper/scripts/chunk_consistency.py
 python paper/scripts/thermal_audit.py
 python paper/scripts/thermal_table.py
+python paper/scripts/cold_calibration.py
+python paper/scripts/halo_audit.py
+python paper/scripts/halo_table.py
 python paper/scripts/noise_release.py
 python paper/scripts/noise_table.py
 python -m pytest -q paper/tests
@@ -85,7 +88,9 @@ The [native follow-up](NATIVE_NOISE.md) uses the same six histories and observat
 
 The [history controls](HISTORY_CHECKS.md) test the two BT10 examples at fixed galaxy parameters and after a constrained PL refit. They also diagnose the cold BT3 light cone. Use `python paper/scripts/forecast.py --benchmark bt3 --consistent-chunks` for an experimental interpolation constraint on common wavenumbers. This option leaves the mock and the historical releases unchanged.
 
-**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require broader history and source-model tests, independent halo abundance and bias convergence, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
+The [local BT3 check](COLD_CHECKS.md) uses 80 native simulations. Its optional predictor fixes all parameters except the X-ray luminosity and energy threshold. The [halo pilot](HALO_PILOT.md) compares 16 collisionless runs with shared phases at two particle resolutions and two input cutoffs. The CPU commands above reproduce both reports and Table XIII from the compact inputs.
+
+**Research decision.** Evidence for an independent primordial spatial imprint remains inconclusive. A standalone claim would require broader history and source-model tests, halo abundance and bias convergence across larger volumes and a wider band of initial modes, validated response windows, well-sampled native tail corrections and noise trials over a representative distribution of histories and simulator realizations. Neither the fixed-template distances nor the sensitivity to a high-k saturation cap can settle those questions. The [two independent restarts](qa/p0_horizons.json) resolve the original conditional mixing failures. The missed RT interval and the native BT10 miss remain.
 
 ## Rebuilding from original archives
 

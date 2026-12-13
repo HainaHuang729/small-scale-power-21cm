@@ -50,7 +50,12 @@
     "cold_pairs.npz": "c3867889c749323160ee9af12518cbb91192fd41cc74340d852e0caf3bbea2e9",
     "cold_repeat_plan.json": "fc07936c2ebc2f1d9b63878834d65a35e379da4562b0a783eed2db1921b400b4",
     "cold_repeat_sources.json": "00d6edfadcb5c0c413aa13e7f86ab4bb4e0ac690a72bfa435947200261475525",
-    "cold_repeat_pairs.npz": "2a3ed248c56dad4a1e2dd213ff8d45a128f42acf323549471f73164855524096"
+    "cold_repeat_pairs.npz": "2a3ed248c56dad4a1e2dd213ff8d45a128f42acf323549471f73164855524096",
+    "halo_plan.json": "6799e07b3a118ca6ccfae48e7f8541259b87ef277575f8b0c617139faeea6ee1",
+    "halo_power.npz": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+    "halo_catalogs.npz": "0742f500ae38a169a6cff6a08e18479303ec1d7ec94959dded050e32c5093a22",
+    "halo_sources.json": "eb2acabacb99dbe828880e1baebd2c05d27b3cc25bdacbf27e052228fa57ad8e",
+    "halo_confirm.json": "b6f0934bb8eef1ac08ad43451ef933826cd237330952fdea9e161a4095176487"
   },
   "repository": {
     "validation/joint_sampling_validation.json": "dee69c5fa7e102a6cdc641504422878641229de9be09c877509d4be99fa40be8",
@@ -148,7 +153,15 @@
     "paper/thermal_matches.tex": "118451750687e2894791caefd16af1b915edd6ebed160d71fd6b6722dcc1e9ea",
     "paper/scripts/cold_plan.py": "2aa733d5fefdc42a79ed44ff1749232b9bea9df8ea7826057c418675746ccec7",
     "paper/scripts/cold_calibration.py": "b215515ab2a5f1f3cacfe1d7d42fd906eb6617729b8d886849add24b921478cd",
-    "paper/qa/cold_calibration.json": "53b6d75bed19684ccca6e9cabd06478274aed72a7fd00bb7a54b079645897f45"
+    "paper/qa/cold_calibration.json": "53b6d75bed19684ccca6e9cabd06478274aed72a7fd00bb7a54b079645897f45",
+    "paper/scripts/halo_plan.py": "f61db7c8b154314a8984ab40fc86f8c70da0e596132818a0b8000e43e88c166b",
+    "paper/scripts/halo_worker.py": "a8cd8bfdd9aa7b81dc176d37426ed6c1ddd6cb293f0a792b4f415b07bcb96795",
+    "paper/scripts/halo_audit.py": "9ff5d1bd0a6b72018b1c9b9eb6e2c8710637a28bf7a532ee68f6bddfaf4a1d69",
+    "paper/scripts/halo_table.py": "ba8ec32fd023ee08e02e82d25c43e888bac0497f9705560a098b9db3969297f5",
+    "paper/scripts/halo_build.sbatch": "e721959c38966e09ebc8d954f9fdbb9c5af86748e1675d00c25e3d614bc31475",
+    "paper/scripts/halo.sbatch": "af2545e4eef38260c40a95f617f4d1d9d6ab6a716a6b4c0b8e1bf1d14bba0d93",
+    "paper/qa/halo_pilot.json": "d9a0f5c3351d4e4b98c144201c6cfece45251f6879726ae9185e334712bd6e9d",
+    "paper/halo_thresholds.tex": "52b2e5056f2b7654db71a37ff70a59609c276ec02ccd06bf00df1f4813d1ffde"
   },
   "training_checkpoints": {
     "mf10d_ft_8seed_v4.pt": "1ec122ce9e931f8aacda0048557e745381c643362c3e6bfddc5990bef203a9ea",

@@ -1,0 +1,95 @@
+{
+  "power_sha": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+  "h": 0.678,
+  "om": 0.308,
+  "ob": 0.0484,
+  "ns": 0.968,
+  "sigma8": 0.815,
+  "length_hmpc": 4.0,
+  "z_initial": 149.0,
+  "redshifts": [
+    10.0,
+    8.0
+  ],
+  "min_group": 32,
+  "link_ratio": 0.2,
+  "thresholds_msun": [
+    100000000.0,
+    300000000.0,
+    1000000000.0
+  ],
+  "cells": 4,
+  "pm": 256,
+  "cases": [
+    {
+      "label": "PL_s41_n192_k80",
+      "seed": 2026121341,
+      "grid": 192,
+      "shape": "PL",
+      "cutoff": 80
+    },
+    {
+      "label": "BT10_s41_n192_k80",
+      "seed": 2026121341,
+      "grid": 192,
+      "shape": "BT10",
+      "cutoff": 80
+    },
+    {
+      "label": "PL_s41_n256_k80",
+      "seed": 2026121341,
+      "grid": 256,
+      "shape": "PL",
+      "cutoff": 80
+    },
+    {
+      "label": "BT10_s41_n256_k80",
+      "seed": 2026121341,
+      "grid": 256,
+      "shape": "BT10",
+      "cutoff": 80
+    },
+    {
+      "label": "PL_s42_n192_k80",
+      "seed": 2026121342,
+      "grid": 192,
+      "shape": "PL",
+      "cutoff": 80
+    },
+    {
+      "label": "BT10_s42_n192_k80",
+      "seed": 2026121342,
+      "grid": 192,
+      "shape": "BT10",
+      "cutoff": 80
+    },
+    {
+      "label": "PL_s42_n256_k80",
+      "seed": 2026121342,
+      "grid": 256,
+      "shape": "PL",
+      "cutoff": 80
+    },
+    {
+      "label": "BT10_s42_n256_k80",
+      "seed": 2026121342,
+      "grid": 256,
+      "shape": "BT10",
+      "cutoff": 80
+    },
+    {
+      "label": "PL_s41_n192_k40",
+      "seed": 2026121341,
+      "grid": 192,
+      "shape": "PL",
+      "cutoff": 40
+    },
+    {
+      "label": "BT10_s41_n192_k40",
+      "seed": 2026121341,
+      "grid": 192,
+      "shape": "BT10",
+      "cutoff": 40
+    }
+  ]
+}

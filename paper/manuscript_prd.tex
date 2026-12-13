@@ -64,7 +64,7 @@ Over the past decade, deep Hubble Space Telescope (HST) surveys \cite{Bouwens201
 
 Redshifted 21-cm interferometry can trace those faint, UV-unobserved atomic-cooling halos through their radiative and thermal imprint on the intergalactic medium (IGM), tracking Ly$\alpha$ coupling, X-ray heating, and ionized-bubble percolation across cosmic dawn and the EoR \cite{Greig2015,Park2019}. First-phase Hydrogen Epoch of Reionization Array (HERA) upper limits at $z \approx 7.9$ and $10.4$ already disfavor unheated-IGM models \cite{HERA2023}, and deeper observations could help constrain cosmology and astrophysics jointly. However, sampling all eight astrophysical parameters jointly with small-scale spectral parameters $(k_p, m_s)$ across hundreds of thousands of 3D lightcones is computationally prohibitive via direct simulations alone, motivating recent advances in validated neural surrogates \cite{Breitman2024,Breitman2026}.
 
-We first use observed galaxy counts and integral constraints on reionization to study the degeneracy between halo abundance and star formation (Secs.~\ref{sec:model} and \ref{sec:lf_reion}). A 55-run parameter atlas illustrates how the same degeneracy affects the thermal and ionization history (Sec.~\ref{sec:atlas}). We then ask how a synthetic power spectrum changes the inference, distinguishing recovery of a chosen universe from a forecast conditioned on current observations (Sec.~\ref{sec:mf10d}). Appendices~\ref{app:provenance}--\ref{app:thermal} cover validation, sampling, noise and matched histories.
+We first use observed galaxy counts and integral constraints on reionization to study the degeneracy between halo abundance and star formation (Secs.~\ref{sec:model} and \ref{sec:lf_reion}). A 55-run parameter atlas illustrates how the same degeneracy affects the thermal and ionization history (Sec.~\ref{sec:atlas}). We then ask how a synthetic power spectrum changes the inference, distinguishing recovery of a chosen universe from a forecast conditioned on current observations (Sec.~\ref{sec:mf10d}). Appendices~\ref{app:provenance}--\ref{app:halo} cover validation, sampling, noise, matched histories and halo counts.
 
 \section{Physical Model, Observations, and Inference Framework}\label{sec:model}
 
@@ -322,7 +322,7 @@ Two independent runs of 512 particles on the same injections give $p_+=0.977$ an
 
 For each BT injection we varied eight PL parameters from eight starts, retaining the same cuts and allowing $\ln\mathcal L_{D_0}$ to fall by at most two. All four injections admit a PL fit with rms $x_{\rm HI}$ difference below 0.02 at integer redshifts 6--15. Two admit a match below 0.01. The surrogate fits constrain only the neutral fraction. Appendix~\ref{app:thermal} tests both BT10 cases directly with additional temperature constraints.
 
-Current HERA upper limits \cite{HERA2023} do not enter $D_0$. The archived noise and diagonal error assumptions may be optimistic. Correlated-error tests and grid changes are summarized in Appendix~\ref{app:systematics}. A break in matter power affects the observed 21-cm field through integrals over halo mass, radiation and ionization history. Distinguishing a change in halo abundance from a change in source efficiency requires tests at matched histories and an independently calibrated prescription for unresolved halos. The present priors extend into regions where those assumptions are uncertain.
+Current HERA upper limits \cite{HERA2023} do not enter $D_0$. The archived noise and diagonal error assumptions may be optimistic. Correlated-error tests and grid changes are summarized in Appendix~\ref{app:systematics}. A break in matter power affects the observed 21-cm field through integrals over halo mass, radiation and ionization history. Distinguishing a change in halo abundance from a change in source efficiency requires tests at matched histories and an independently calibrated prescription for unresolved halos. Near the lower prior boundary in $M_{\rm turn}$, halo counts in our particle simulations depend on the highest initial wavenumber retained (Appendix~\ref{app:halo}).
 
 \section{Conclusions and Data Availability}\label{sec:conclusions}
 
@@ -334,7 +334,7 @@ Our analysis separates three sources of information and one outstanding limitati
 \item The repeat checks in Appendix~\ref{app:targeted} recover all six noiseless surrogate inputs. With native light cones, the second BT10 history falls outside the pointwise intervals under both priors. Noise trials at these same parameters also show a large difference in recovery between the two BT10 histories (Appendix~\ref{app:native}). Neither an exact PL rejection nor a calibrated reach in matter wavenumber follows from these calculations.
 \end{enumerate}
 
-The project repository is \url{https://github.com/HainaHuang729/small-scale-power-21cm}. The accompanying \texttt{paper/REPRODUCE.md} describes the inference tensors, frozen inputs, scale-resolved power supplement, ordered-chain checks and figure regeneration. The compact data products include selected checkpoints, per-phase spectra and the follow-up results in Appendices~\ref{app:targeted}--\ref{app:thermal}. The full ordered chains require access to the original computing archives. Their checksums are provided separately.
+The project repository is \url{https://github.com/HainaHuang729/small-scale-power-21cm}. The accompanying \texttt{paper/REPRODUCE.md} describes the inference tensors, frozen inputs, scale-resolved power supplement, ordered-chain checks and figure regeneration. The compact data products include selected checkpoints, per-phase spectra and the follow-up results in Appendices~\ref{app:targeted}--\ref{app:halo}. The full ordered chains require access to the original computing archives. Their checksums are provided separately.
 
 \begin{acknowledgments}
 Computations were carried out on the Central High Performance Computing (CHPC) cluster and Department of Physics GPU facilities at The Chinese University of Hong Kong (CUHK).
@@ -535,6 +535,18 @@ We froze these two PL choices and repeated both cosmologies on two independent p
 
 The rms criteria allow local differences. At $x_{\rm HI}=0.75$ the first selected match reaches the same stage at $z=9.19$ as BT10 at 9.03. The norm of the difference between the coeval spectra is 53\% of the BT10 norm, with mean power across the 32 bins of 1.63 and $1.06\,{\rm mK}^2$, respectively. The discrepancy falls to 3\% at $x_{\rm HI}=0.50$. These unweighted coeval differences can persist even when the light-cone power vectors carry little separation in the forecast metric.
 
+\begin{table*}[t]
+\caption{Cumulative halo statistics in the paired PL and BT10 boxes. For an initial cutoff of $c\,h\,\mathrm{Mpc}^{-1}$, $d_c$ is the largest absolute percentage change from $192^3$ to $256^3$ particles over six statistics and two seeds. Sparse indicates fewer than 20 halos in at least one run. For halo counts ($N$) and collapsed mass fractions ($f$), $R_X=(X_{\rm BT10}/X_{\rm PL})_{80}/(X_{\rm BT10}/X_{\rm PL})_{40}$. Ranges span the four correlated comparisons at fixed seed and particle number.}
+\label{tab:halos}
+\begin{ruledtabular}
+\begin{tabular}{ccrrrr}
+$z$ & $M_{\min}/M_\odot$ & $d_{80}$ (\%) & $d_{40}$ (\%) & $R_N$ & $R_f$ \\
+\hline
+\input{halo_thresholds.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
 \subsection{Cold gas in the last light-cone chunks}
 
 For BT3 history 2 the coeval neutral fractions vanish at both $z=5.9$ and 6. The earlier chunk at $z=6.355$ still contains a neutral fraction of 0.0065. It contributes with interpolation weights 0.231 and 0.400. At fixed phases, increasing $L_X$ tenfold raises the mean gas temperature there from 8.2 to 34.6 K and reduces the two-row quadratic penalty from 140.13 to 0.13. Raising only the cutoff energy from 418 to 1200 eV increases the penalty to 484.23. Doing both gives 132.42. The observed-data likelihood changes by less than 0.001. These interventions single out weak heating during the last stages of ionization as a source of large surrogate errors.
@@ -542,6 +554,22 @@ For BT3 history 2 the coeval neutral fractions vanish at both $z=5.9$ and 6. The
 The nonnegative chunk powers bound the ratio of the two interpolants, $p(6)/p(5.9)$, between 0.780 and 1.732 wherever the denominator is positive. The labels satisfy the constraint for all 512 training and 120 blind families. The ensemble means violate it in 98 blind families, often at very low power. Projecting onto the nearest feasible pair in observational-error units reduces the median blind two-row penalty from 0.0101 to 0.0090 with the variance fixed at each label. At the BT3 point, five unpaired bins alone contribute 84.46. With the prediction-dependent variance the full penalty changes only from 150.44 to 146.57.
 
 Reweighting the six native centroid fits with this projection preserves the interval recovery decisions at both test scales. For BT3 history 2 the lower endpoint at $20\,h\,\mathrm{Mpc}^{-1}$ shifts from 0.271 to 0.175 dex for the log-uniform break prior and from 0.066 dex to nearly zero for the uniform prior. The original likelihood is retained throughout the main analysis.
+
+\subsection{Local X-ray calibration}
+
+We fixed eight parameters at BT3 history 2 and varied $\log_{10}L_X$ from 38.0 to 38.8 and $E_0$ from 250 to 1200 eV. On a $4\times4$ grid we averaged the power of two new phases in each of the last two chunks. We interpolated the square roots of these averages bilinearly, squared the results and interpolated in redshift. This replaces 53 bins, including the five unpaired bins, and leaves 219 unchanged.
+
+We tested eight interior points with an independent phase pair per point. With the variance fixed at the simulated power, the median two-row penalty fell from 36.22 to 5.01 and its 90th percentile from 107.30 to 24.80. Six points improved. Repeating these points with the training phases gave a median of 0.57. At the original injection, with variance evaluated at each prediction, the full penalty fell from 150.44 to 11.91.
+
+Changing $\log_{10}f_{\mathrm{esc},10}$ by $0.025$ dex in alternating directions at the same test points exposed the limit of this calibration. Applying it outside the training plane raised the 90th percentile from 94.51 to 144.42. We restrict this interpolation to the fixed BT3 plane and leave the ten-dimensional posteriors unchanged.
+
+\section{Particle resolution and input bandwidth}\label{app:halo}
+
+The first PL fit in Appendix~\ref{app:thermal} reaches $M_{\rm turn}=10^8\,M_\odot$. To test halo counts near this scale we evolved collisionless particles in periodic boxes of side $4\,h^{-1}\,\mathrm{Mpc}$. For each of two seeds we used the same Gaussian modes for PL and BT10 at both particle resolutions. We normalized the full linear spectra to $\sigma_8=0.815$ before truncating the modes at $80\,h\,\mathrm{Mpc}^{-1}$. A first comparison with a cutoff of $40\,h\,\mathrm{Mpc}^{-1}$ on the coarser grid motivated six more runs to complete both grids and seeds at that cutoff.
+
+We initialized the particles at $z=149$ with second-order Lagrangian perturbation theory in ICU and used gravityCU with a $256^3$ mesh. We identified friends-of-friends groups of at least 32 particles with linking length 0.2 times the mean separation. We required at least 64 particles at each mass threshold and at least 20 qualifying halos per box. At fixed cutoff we tested whether the cumulative halo counts and collapsed mass fractions for both spectra and the two BT10/PL ratios each changed by at most 10\% for each seed.
+
+Five of six thresholds pass at both cutoffs (Table~\ref{tab:halos}). At $z=10$ above $10^9\,M_\odot$, PL yields only 16--18 halos at the higher cutoff. At the lower cutoff one PL count changes from 20 to 25. Above $10^8\,M_\odot$ all resolution changes are below 7\%, yet doubling the cutoff raises the BT10/PL count ratio by 34--48\% across the two redshifts. The low-mass enhancement remains sensitive to short initial modes. These small volumes cannot establish large-scale halo bias or calibrate the unresolved sources in the 21-cm calculation.
 
 \bibliography{manuscript_prd}
 \end{document}
