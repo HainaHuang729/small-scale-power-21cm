@@ -1,10 +1,34 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig7_10d_kpms_and_pk.pdf",
-  "auditable": true,
+  "sha256": "b84bb6f8f06fd069e2f3bd7158d8ceed01ca6e8b82b2cf53c9ff8da696d60970",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 62,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 76,
+  "width_mm": 168.0,
+  "bbox": {
+    "text_count": 35,
+    "tick_label_count": 20,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        41.907401574803146,
+        34.724409448818896,
+        229.26256112722749,
+        200.01259842519684
+      ],
+      [
+        281.72200580190633,
+        34.724409448818896,
+        469.07716535433065,
+        200.01259842519684
+      ]
+    ],
+    "errors": []
+  }
 }

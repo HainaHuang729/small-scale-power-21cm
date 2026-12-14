@@ -1,10 +1,52 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig2_lf.pdf",
-  "auditable": true,
+  "sha256": "23c6edcce34d91f517207bf6ff2dab386071eb228f8384ffab237a57cac3d0b6",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 53,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 63,
+  "width_mm": 86.0,
+  "bbox": {
+    "text_count": 36,
+    "tick_label_count": 18,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        57.288188976377945,
+        242.55118110236216,
+        141.58578261829422,
+        321.44881889763775
+      ],
+      [
+        153.38744572816248,
+        242.55118110236216,
+        237.68503937007873,
+        321.44881889763775
+      ],
+      [
+        57.288188976377945,
+        139.98425196850394,
+        141.58578261829422,
+        218.8818897637795
+      ],
+      [
+        153.38744572816248,
+        139.98425196850394,
+        237.68503937007873,
+        218.8818897637795
+      ],
+      [
+        57.288188976377945,
+        37.417322834645695,
+        141.58578261829422,
+        116.31496062992126
+      ]
+    ],
+    "errors": []
+  }
 }

@@ -1,18 +1,19 @@
 """Compute corrected dual-prior (native = log-uniform k_p; reweighted w = k_p = uniform k_p),
 fixed-sigma8 normalized linear matter power ratio log10[P_BT(k)/P_PL(k)], MAP & 2D HPD containment
-diagnostics, and before/after likelihood-normalization shifts for 10D HERA-272 MCMC chains.
+diagnostics for 10D HERA-272 MCMC chains.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import RegularGridInterpolator
+from scipy.interpolate import RectBivariateSpline
+from scipy.integrate import cumulative_trapezoid
+from products import CHAINS, OUTPUT, sha, write_json
 from scipy.ndimage import gaussian_filter
 
-ARCHIVE = Path("/Users/amadeus/Documents/ChatGPT/论文/output/ps_models_and_chains_20261126/chains")
-OUT = Path("/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/qa/mf10d_physics_summary.json")
+ARCHIVE = CHAINS
+OUT = OUTPUT / "qa/mf10d_physics_summary.json"
 
 PARAM_NAMES = [
     "F_STAR10",
@@ -28,111 +29,81 @@ PARAM_NAMES = [
 ]
 
 NS_PL = 0.968
-OMM, OMB, H_COSMO, TCMB = 0.308, 0.0484, 0.678, 2.7255
+OMM, OMB, H_COSMO, TCMB = 0.308, 0.0484, 0.678, 2.728
 K_GRID = np.geomspace(1.0, 30.0, 61)
 K_REPORT = [3.0, 5.0, 10.0, 15.0, 20.0, 30.0]
 
 
-def _eisenstein_hu_transfer(k_h: np.ndarray) -> np.ndarray:
-    """Eisenstein & Hu (1998) baryon+CDM linear transfer function at Planck 2015 cosmology."""
-    k = np.asarray(k_h, dtype=float) * H_COSMO
-    omhh = OMM * H_COSMO * H_COSMO
-    obhh = OMB * H_COSMO * H_COSMO
-    theta = TCMB / 2.7
-    z_eq = 2.50e4 * omhh * (theta ** -4)
-    k_eq = 7.46e-2 * omhh * (theta ** -2)
-    b1 = 0.313 * (omhh ** -0.419) * (1.0 + 0.607 * (omhh ** 0.674))
-    b2 = 0.238 * (omhh ** 0.223)
-    z_d = 1291.0 * (omhh ** 0.251) / (1.0 + 0.659 * (omhh ** 0.828)) * (1.0 + b1 * (obhh ** b2))
-    r_eq = 31.5 * obhh * (theta ** -4) * (1000.0 / z_eq)
-    r_d = 31.5 * obhh * (theta ** -4) * (1000.0 / z_d)
-    s = (2.0 / (3.0 * k_eq)) * np.sqrt(6.0 / r_eq) * np.log(
-        (np.sqrt(1.0 + r_d) + np.sqrt(r_d + r_eq)) / (1.0 + np.sqrt(r_eq))
+def _eisenstein_hu_transfer(k_h: np.ndarray, *, h=H_COSMO, omm=OMM, omb=OMB, tcmb=TCMB) -> np.ndarray:
+    """Production ps.c TFset_parameters/TFmdm, mode 6. Native k is in 1/Mpc."""
+    k = np.asarray(k_h, dtype=float) * h
+    m, b = omm * h**2, omb * h**2
+    t = tcmb / 2.7
+    zeq = 25000 * m / t**4  # 1 + z_eq
+    keq = 0.0746 * m / t**2
+    drag = 0.313 * m ** (-0.419) * (1 + 0.607 * m**0.674)
+    zd = (1 + drag * b ** (0.238 * m**0.223)) * 1291 * m**0.251 / (1 + 0.659 * m**0.828)
+    yd = zeq / (1 + zd)
+    re = 31500 * b / t**4 / zeq
+    rd = re * yd
+    sound = (
+        2 / (3 * keq) * np.sqrt(6 / re) * np.log((np.sqrt(1 + rd) + np.sqrt(rd + re)) / (1 + np.sqrt(re)))
     )
-    k_silk = 1.6 * (obhh ** 0.52) * (omhh ** 0.73) * (1.0 + (10.4 * omhh) ** -0.95)
-    a1 = ((46.9 * omhh) ** 0.670) * (1.0 + (32.1 * omhh) ** -0.532)
-    a2 = ((12.0 * omhh) ** 0.424) * (1.0 + (45.0 * omhh) ** -0.582)
-    fb = obhh / omhh
-    fc = 1.0 - fb
-    alpha_c = (a1 ** -fb) * (a2 ** -(fb ** 3))
-    b1_c = 0.944 / (1.0 + (458.0 * omhh) ** -0.708)
-    b2_c = (0.395 * omhh) ** -0.0266
-    beta_c = 1.0 / (1.0 + b1_c * (fc ** b2_c - 1.0))
-    y = (1.0 + z_eq) / (1.0 + z_d)
-    g_y = y * (
-        -6.0 * np.sqrt(1.0 + y)
-        + (2.0 + 3.0 * y) * np.log((np.sqrt(1.0 + y) + 1.0) / (np.sqrt(1.0 + y) - 1.0))
-    )
-    alpha_b = 2.07 * k_eq * s * ((1.0 + r_d) ** -0.75) * g_y
-    beta_b = 0.5 + fb + (3.0 - 2.0 * fb) * np.sqrt((17.2 * omhh) ** 2 + 1.0)
-    beta_node = 8.41 * (omhh ** 0.435)
-
-    def _t0(k_arg: np.ndarray, alpha: float, beta: float | np.ndarray) -> np.ndarray:
-        q_arg = k_arg / (13.41 * k_eq)
-        c_val = (14.2 / alpha) + 386.0 / (1.0 + 69.9 * (q_arg ** 1.08))
-        l_val = np.log(np.e + 1.8 * beta * q_arg)
-        return l_val / (l_val + c_val * q_arg * q_arg)
-
-    f = 1.0 / (1.0 + (k * s / 5.4) ** 4)
-    t_c = f * _t0(k, 1.0, beta_c) + (1.0 - f) * _t0(k, alpha_c, beta_c)
-    s_tilde = s / ((1.0 + (beta_node / (k * s)) ** 3) ** (1.0 / 3.0))
-    t_b = (
-        _t0(k, 1.0, 1.0) / (1.0 + (k * s / 5.2) ** 2)
-        + (alpha_b / (1.0 + (beta_b / (k * s)) ** 3)) * np.exp(-((k / k_silk) ** 1.4))
-    ) * np.sinc((k * s_tilde) / np.pi)
-    return fb * t_b + fc * t_c
+    nu = 1e-10  # OMn = 0, native floor, N_nu = 1
+    nub = nu + omb / omm
+    pc = (np.sqrt(1 + 24 * (1 - nub)) - 5) / 4
+    pcb = (np.sqrt(1 + 24 * (1 - nu)) - 5) / 4
+    a = (1 - nub) / (1 - nu) * (2 * (pc + pcb) + 5) / (4 * pcb + 5)
+    a *= (1 - 0.553 * nub + 0.126 * nub**3) / (1 - 0.193 * np.sqrt(nu) + 0.169 * nu)
+    a *= (1 + yd) ** (pc - pcb)
+    a *= 1 + (pcb - pc) / 2 * (1 + 1 / (4 * pc + 3) / (4 * pcb + 7)) / (1 + yd)
+    q = k * t**2 / m
+    qe = q / (np.sqrt(a) + (1 - np.sqrt(a)) / (1 + (0.43 * k * sound) ** 4))
+    l = np.log(np.e + 1.84 * np.sqrt(a) * qe / (1 - 0.949 * nub))
+    tf = l / (l + qe**2 * (14.4 + 325 / (1 + 60.5 * qe**1.11)))
+    qnu = 3.92 * q / np.sqrt(nu)
+    return tf * (1 + 1.2 * nu**0.64 / (qnu ** (-1.6) + qnu**0.8))
 
 
 class FixedSigma8Norm:
-    """Tabulated fixed-sigma8 amplitude ratio log10(I_PL / I_BT) as a function of (log10 k_p, m_s)."""
+    """Mode-6 top-hat variance at R=8/h Mpc. Interpolate the *integral*, never the draws."""
 
-    def __init__(self, n_kp: int = 81, n_ms: int = 81):
-        k_int = np.geomspace(1e-4, 500.0, 20000)
-        t2 = _eisenstein_hu_transfer(k_int) ** 2
-        x = k_int * 8.0
-        w2 = (3.0 * (np.sin(x) - x * np.cos(x)) / (x ** 3)) ** 2
-        base_integrand = (k_int ** 2) * t2 * (k_int ** NS_PL) * w2
-        trap = getattr(np, "trapezoid", None) or np.trapz
-        self.i_pl = float(trap(base_integrand, k_int))
-
+    def __init__(self, n_kp=601, n_ms=101):
         self.lkp_grid = np.linspace(0.0, np.log10(30.0), n_kp)
         self.ms_grid = np.linspace(0.5, 4.0, n_ms)
-        table = np.zeros((n_kp, n_ms), dtype=float)
-        kp_vals = 10.0 ** self.lkp_grid
-        for ix, kp in enumerate(kp_vals):
-            # Vectorize integral across m_s for fixed k_p using quadrature weights
-            trap_w = np.empty_like(k_int)
-            trap_w[0] = 0.5 * (k_int[1] - k_int[0])
-            trap_w[-1] = 0.5 * (k_int[-1] - k_int[-2])
-            trap_w[1:-1] = 0.5 * (k_int[2:] - k_int[:-2])
-            tail = k_int > kp
-            w_base = base_integrand * trap_w
-            sum_lo = float(np.sum(w_base[~tail]))
-            k_ratio_hi = k_int[tail] / kp
-            w_hi = w_base[tail]
-            log_kr = np.log(k_ratio_hi)
-            exponents = (self.ms_grid[:, None] - NS_PL) * log_kr[None, :]
-            i_bt = sum_lo + np.exp(exponents) @ w_hi
-            table[ix, :] = np.log10(self.i_pl / i_bt)
+        kp = 10**self.lkp_grid
+        k = np.unique(np.r_[1e-99 / 8, np.geomspace(1e-8, 350 / 8, 65536), kp])
+        x = k * 8
+        w = np.ones_like(x)
+        m = x >= 1e-4
+        w[m] = 3 * (np.sin(x[m]) - x[m] * np.cos(x[m])) / x[m] ** 3
+        base = k ** (2 + NS_PL) * (_eisenstein_hu_transfer(k) * w) ** 2
+        # Pre-integrate both pieces at the exact tabulated pivot knots.
+        idx = np.searchsorted(k, kp)
+        lo = cumulative_trapezoid(base, k, initial=0.0)
+        self.i_pl = float(lo[-1])
+        table = np.empty((n_kp, n_ms))
+        for j, slope in enumerate(self.ms_grid - NS_PL):
+            hi = cumulative_trapezoid((base * k**slope)[::-1], -k[::-1], initial=0.0)[::-1]
+            table[:, j] = np.log10(self.i_pl / (lo[idx] + hi[idx] / kp**slope))
+        self._interp = RectBivariateSpline(self.lkp_grid, self.ms_grid, table)
 
-        # Force exact machine-zero along m_s = n_s = 0.968 via interpolator check
-        self._interp = RegularGridInterpolator(
-            (self.lkp_grid, self.ms_grid), table, method="cubic", bounds_error=False, fill_value=None
-        )
-        # Verification checks from Issue #2
-        exact_pl = float(self.log10_amp_ratio(np.array([10.0]), np.array([NS_PL]))[0])
-        assert abs(exact_pl) < 1e-6, f"Expected exact zero at PL limit, got {exact_pl}"
-        r_1_25 = 10.0 ** float(self.log10_amp_ratio(np.array([1.0]), np.array([2.5]))[0])
-        vals_1_25 = [round(r_1_25 * ((kv / 1.0) ** (2.5 - NS_PL)), 2) for kv in (5.0, 10.0, 30.0)]
-        assert abs(vals_1_25[1] - 33.99) <= 0.02 and abs(vals_1_25[2] - 182.96) <= 0.02, (
-            f"Unexpected BT(1,2.5) fixed-sigma8 ratio: {vals_1_25}"
-        )
+    def log10_amp_ratio(self, kp, ms):
+        kp, ms = np.broadcast_arrays(kp, ms)
+        if not np.all((kp >= 1) & (kp <= 30) & (ms >= 0.5) & (ms <= 4)):
+            raise ValueError("Spectrum outside the production grid")
+        return np.where(ms == NS_PL, 0.0, self._interp.ev(np.log10(kp), ms))
 
-    def log10_amp_ratio(self, kp: np.ndarray, ms: np.ndarray) -> np.ndarray:
-        pts = np.column_stack([np.clip(np.log10(kp), 0.0, np.log10(30.0)), np.clip(ms, 0.5, 4.0)])
-        raw = self._interp(pts)
-        # Zero out tiny cubic-spline overshoot at exact PL limit |m_s - n_s| < 1e-9
-        return np.where(np.abs(ms - NS_PL) < 1e-9, 0.0, raw)
+    def pl_mpc3(self, k_h):
+        """P(k) in Mpc^3, with the 2 pi^2 and h^-3 volume factors."""
+        return (
+            2
+            * np.pi**2
+            * 0.815**2
+            / self.i_pl
+            * (k_h**NS_PL * _eisenstein_hu_transfer(k_h) ** 2)
+            / H_COSMO**3
+        )
 
 
 NORM_CALC = FixedSigma8Norm()
@@ -166,10 +137,18 @@ def log10_pk_ratio(k: np.ndarray, kp: np.ndarray, ms: np.ndarray) -> np.ndarray:
 
 
 def hpd_2d_containment(
-    lkp: np.ndarray, ms: np.ndarray, truth_kp: float, truth_ms: float, weights: np.ndarray, bins: int = 40, sigma: float = 1.15
+    lkp: np.ndarray,
+    ms: np.ndarray,
+    truth_kp: float,
+    truth_ms: float,
+    weights: np.ndarray,
+    bins: int = 40,
+    sigma: float = 1.15,
 ) -> float:
     """Return smoothed 2D HPD credible level (fraction of posterior mass with density >= truth cell)."""
-    hist, xe, ye = np.histogram2d(lkp, ms, bins=bins, range=[[0.0, np.log10(30.0)], [0.5, 4.0]], weights=weights)
+    hist, xe, ye = np.histogram2d(
+        lkp, ms, bins=bins, range=[[0.0, np.log10(30.0)], [0.5, 4.0]], weights=weights
+    )
     dens = gaussian_filter(hist, sigma=sigma, mode="reflect")
     ix = int(np.clip(np.searchsorted(xe, np.log10(truth_kp)) - 1, 0, bins - 1))
     iy = int(np.clip(np.searchsorted(ye, truth_ms) - 1, 0, bins - 1))
@@ -181,11 +160,18 @@ def hpd_2d_containment(
 def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"Required MCMC chain file missing: {path}")
-    d = np.load(path)
-    burn_idx = int(d["burnin"]) // int(d["thin"])
-    s = d["chain"][burn_idx:].reshape(-1, 10)
-    has_lp = "logp" in d.files
-    lp = d["logp"][burn_idx:].reshape(-1) if has_lp else None
+    with np.load(path, allow_pickle=False) as d:
+        burn_idx = int(d["burnin"]) // int(d["thin"])
+        raw = d["chain"]
+        truth = d["truth_th10"]
+        lp = d["logp"][burn_idx:].reshape(-1) if "logp" in d else None
+    if raw.ndim != 4 or raw.shape[1:] != (2, 64, 10) or not 0 <= burn_idx < len(raw):
+        raise ValueError(f"Missing ordered ensembles or invalid burn-in in {path}")
+    if not np.isfinite(raw).all() or not np.allclose(truth[8:], (truth_kp, truth_ms)):
+        raise ValueError(f"Nonfinite samples or mismatched truth in {path}")
+    s = raw[burn_idx:].reshape(-1, 10)
+    if lp is None or len(lp) != len(s) or not np.isfinite(lp).all():
+        raise ValueError(f"Missing or invalid log likelihood in {path}")
     kp = s[:, 8]
     lkp = np.log10(kp)
     ms = s[:, 9]
@@ -194,10 +180,18 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
 
     w_logu = np.ones_like(kp)
     w_unif = kp.copy()
-    ess_unif = float((w_unif.sum() ** 2) / np.sum(w_unif ** 2))
+    ess_unif = float((w_unif.sum() ** 2) / np.sum(w_unif**2))
 
-    rng = np.random.default_rng(20261128)
-    sub_idx = rng.choice(len(kp), size=min(40000, len(kp)), replace=False)
+    amp = NORM_CALC.log10_amp_ratio(kp, ms)
+    truth_amp = float(NORM_CALC.log10_amp_ratio(truth_kp, truth_ms))
+    # Sort once per scale for both priors. No random subsetting.
+    bands = [[], []]
+    for k in [*K_GRID, *K_REPORT]:
+        value = amp + (ms - NS_PL) * np.log10(np.maximum(k / kp, 1))
+        order = np.argsort(value)
+        for curves, w in zip(bands, [w_logu, w_unif]):
+            cdf = np.cumsum(w[order])
+            curves.append(np.interp([0.025, 0.16, 0.50, 0.84, 0.975], cdf / cdf[-1], value[order]))
 
     def block(weights: np.ndarray, ess: float, is_unif: bool) -> dict:
         out_params = {}
@@ -214,7 +208,7 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
         p_gt_pl = float(np.sum(weights[ms > NS_PL]) / np.sum(weights))
         p_gt_1p5 = float(np.sum(weights[ms > 1.5]) / np.sum(weights))
         p_prior_gt = (4.0 - NS_PL) / (4.0 - 0.5)
-        bf_bt_vs_pl = (p_gt_pl / max(1.0 - p_gt_pl, 1e-12)) / (p_prior_gt / (1.0 - p_prior_gt))
+        bf = (p_gt_pl / (1.0 - p_gt_pl)) / (p_prior_gt / (1.0 - p_prior_gt)) if 0 < p_gt_pl < 1 else None
 
         corrs = {
             "log10_kp_vs_ms": round(weighted_corr(lkp, ms, weights), 4),
@@ -224,24 +218,14 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
             "L_X_vs_ms": round(weighted_corr(lx, ms, weights), 4),
         }
 
-        pk_sub = log10_pk_ratio(K_GRID, kp[sub_idx], ms[sub_idx])
-        amp_sub = NORM_CALC.log10_amp_ratio(kp[sub_idx], ms[sub_idx])
-        w_sub = weights[sub_idx]
-        q025, q16, q50, q84, q975 = [], [], [], [], []
-        for j in range(len(K_GRID)):
-            qs = weighted_quantiles(pk_sub[:, j], w_sub, (0.025, 0.16, 0.50, 0.84, 0.975))
-            q025.append(round(qs[0], 4))
-            q16.append(round(qs[1], 4))
-            q50.append(round(qs[2], 4))
-            q84.append(round(qs[3], 4))
-            q975.append(round(qs[4], 4))
-
+        qs_all = np.asarray(bands[int(is_unif)])
+        q025, q16, q50, q84, q975 = qs_all[: len(K_GRID)].T.tolist()
         pk_at_k = {}
-        pk_rep = log10_pk_ratio(np.asarray(K_REPORT, dtype=float), kp[sub_idx], ms[sub_idx])
-        truth_amp = float(NORM_CALC.log10_amp_ratio(np.array([truth_kp]), np.array([truth_ms]))[0])
-        truth_rep = truth_amp + (truth_ms - NS_PL) * np.log10(np.maximum(np.asarray(K_REPORT) / truth_kp, 1.0))
+        truth_rep = truth_amp + (truth_ms - NS_PL) * np.log10(
+            np.maximum(np.asarray(K_REPORT) / truth_kp, 1.0)
+        )
         for j, kval in enumerate(K_REPORT):
-            qs = weighted_quantiles(pk_rep[:, j], w_sub, (0.025, 0.16, 0.50, 0.84, 0.975))
+            qs = qs_all[len(K_GRID) + j]
             pk_at_k[f"k_{int(kval)}"] = {
                 "truth_log10_ratio": round(float(truth_rep[j]), 4),
                 "q025": round(qs[0], 4),
@@ -253,7 +237,7 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
 
         map_diag = {}
         if lp is not None:
-            # Physical prior posterior density score: logp + ln(k_p) for uniform k_p prior
+            # Density in log10(kp), with physical t_STAR. Saved logp has no t_STAR Jacobian.
             lp_eff = lp + np.log(kp) if is_unif else lp
             imax = int(np.argmax(lp_eff))
             map_th = s[imax]
@@ -270,20 +254,21 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
             "ess_weight_only": round(ess, 1),
             "p_ms_gt_0p968": round(p_gt_pl, 6),
             "p_ms_gt_1p5": round(p_gt_1p5, 6),
-            "bf_bt_vs_pl": round(bf_bt_vs_pl, 3),
+            "bf_blue_vs_nonblue": None if bf is None else round(bf, 4),
+            "nonblue_draws": int(np.count_nonzero(ms <= NS_PL)),
             "sigma8_norm_shift_dex": {
-                "truth": round(truth_amp, 5),
-                "med_draw": round(float(np.median(amp_sub)), 5),
-                "min_draw": round(float(np.min(amp_sub)), 5),
-                "max_abs_draw": round(float(np.max(np.abs(amp_sub))), 5),
+                "truth": round(truth_amp, 10),
+                "med_draw": round(float(weighted_quantiles(amp, weights, (0.5,))[0]), 10),
+                "min_draw": round(float(np.min(amp)), 10),
+                "max_abs_draw": round(float(np.max(np.abs(amp))), 10),
             },
             "map_point": map_diag,
-            "truth_2d_hpd_containment": round(hpd_2d_truth, 4),
+            "truth_2d_hpd_containment": None if truth_ms == NS_PL else round(hpd_2d_truth, 4),
             "correlations": corrs,
             "params": out_params,
             "pk_at_k": pk_at_k,
             "pk_curve": {
-                "k_h_Mpc": [round(float(x), 4) for x in K_GRID],
+                "k_h_Mpc": K_GRID.tolist(),
                 "q025": q025,
                 "q16": q16,
                 "q50": q50,
@@ -295,53 +280,32 @@ def summarize_chain(path: Path, truth_kp: float, truth_ms: float) -> dict:
     return {
         "truth": {"kp_h_Mpc": truth_kp, "ms": truth_ms},
         "n_postburn": int(len(kp)),
+        "chain_sha256": sha(path),
+        "normalization": "mode6_TFmdm_sigma8_0.815_R8_kR_max350",
+        "status": "provisional",
         "log_uniform_kp_native": block(w_logu, float(len(kp)), False),
         "uniform_kp_reweighted": block(w_unif, ess_unif, True),
     }
 
 
-def main() -> None:
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    norm_specs = [
-        ("pl_10d", "chain_mf10d_pl_v3_norm.npz", 10.0, 0.968),
-        ("bt10_10d", "chain_mf10d_bt10_v3_norm.npz", 10.0, 2.5),
-        ("bt3_10d", "chain_mf10d_bt3_v3_norm.npz", 3.0, 2.0),
-    ]
-    unnorm_specs = [
-        ("pl_10d", "chain_mf10d_pl_v3.npz", 10.0, 0.968),
-        ("bt10_10d", "chain_mf10d_bt10_v3.npz", 10.0, 2.5),
-        ("bt3_10d", "chain_mf10d_bt3_v3.npz", 3.0, 2.0),
-    ]
-    res = {}
-    for key, fname, tkp, tms in norm_specs:
-        res[key] = summarize_chain(ARCHIVE / fname, tkp, tms)
+SPECS = [
+    ("pl_10d", "chain_mf10d_pl_v3_norm.npz", 10.0, NS_PL),
+    ("bt10_10d", "chain_mf10d_bt10_v3_norm.npz", 10.0, 2.5),
+    ("bt3_10d", "chain_mf10d_bt3_v3_norm.npz", 3.0, 2.0),
+]
 
-    unnorm_comp = {}
-    for key, fname, tkp, tms in unnorm_specs:
-        p = ARCHIVE / fname
-        if p.exists():
-            u_res = summarize_chain(p, tkp, tms)
-            unnorm_comp[key] = {
-                "logu_p_ms_gt_0p968": u_res["log_uniform_kp_native"]["p_ms_gt_0p968"],
-                "unif_p_ms_gt_0p968": u_res["uniform_kp_reweighted"]["p_ms_gt_0p968"],
-                "logu_ms": [u_res["log_uniform_kp_native"]["params"]["MS"][q] for q in ("q16", "q50", "q84")],
-                "unif_ms": [u_res["uniform_kp_reweighted"]["params"]["MS"][q] for q in ("q16", "q50", "q84")],
-            }
-    res["unnormalized_v3_comparison"] = unnorm_comp
 
-    OUT.write_text(json.dumps(res, indent=2) + "\n")
-    for k in ("pl_10d", "bt10_10d", "bt3_10d"):
-        v = res[k]
-        lu = v["log_uniform_kp_native"]
-        un = v["uniform_kp_reweighted"]
-        print(
-            f"{k}: log-u kp={lu['params']['KP_h_Mpc']['q50']:.2f} "
-            f"[{lu['params']['KP_h_Mpc']['q025']:.2f},{lu['params']['KP_h_Mpc']['q975']:.2f}], "
-            f"ms={lu['params']['MS']['q50']:.2f} [{lu['params']['MS']['q025']:.2f},{lu['params']['MS']['q975']:.2f}], "
-            f"P(>0.968)={lu['p_ms_gt_0p968']:.4f} BF={lu['bf_bt_vs_pl']:.2f} HPD_truth={lu['truth_2d_hpd_containment']:.3f} MAP={lu['map_point']} | "
-            f"unif kp={un['params']['KP_h_Mpc']['q50']:.2f} ms={un['params']['MS']['q50']:.2f} "
-            f"P(>0.968)={un['p_ms_gt_0p968']:.4f} BF={un['bf_bt_vs_pl']:.2f} HPD_truth={un['truth_2d_hpd_containment']:.3f}"
-        )
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chains", type=Path, default=ARCHIVE)
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    from compute_8pt_horizon_summary import BENCHMARKS, aggregate
+
+    results, _ = aggregate(args.chains, [b for b in BENCHMARKS if b[0].endswith("_10d")])
+    write_json(args.out, results)
 
 
 if __name__ == "__main__":

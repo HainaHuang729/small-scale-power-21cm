@@ -9,7 +9,6 @@ with a complete 2x2 upper-right observable quartet:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
@@ -32,14 +31,12 @@ from style_prd import (
     apply_prd_style,
     export_prd_figure,
     format_box_axes,
-    hpd_levels_2d,
 )
 
-BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
-CH_DIR = BASE / "output/ps_models_and_chains_20261126/chains"
-ATLAS_DIR = BASE / "21cm-reionization-3d/atlas-data"
-PS_JSON = BASE / "output/merged_ab_prd_manuscript/qa/hera272_benchmark_ps.json"
-OUT_DIR = BASE / "output/merged_ab_prd_manuscript/figures"
+from products import INPUTS, OUTPUT
+OUT_DIR = OUTPUT / "figures"
+from benchmark import production
+ATLAS_DIR = INPUTS / "atlas"
 
 BT10_COL = "#1b7f6e"
 CRIMSON = "#b44332"
@@ -54,16 +51,6 @@ PARAM_SPECS = [
 ]
 
 
-def _load_chain(fname: str, col_order: list[int], max_n: int = 80000) -> np.ndarray:
-    d = np.load(CH_DIR / fname)
-    b = int(d["burnin"]) // int(d["thin"])
-    s = d["chain"][b:].reshape(-1, d["chain"].shape[-1])[:, col_order]
-    if len(s) > max_n:
-        rng = np.random.default_rng(20261128)
-        s = s[rng.choice(len(s), size=max_n, replace=False)]
-    return s
-
-
 def _smooth_1d(x: np.ndarray, lo: float, hi: float, bins: int = 56, sigma: float = 1.4) -> tuple[np.ndarray, np.ndarray]:
     hist, edges = np.histogram(x, bins=bins, range=(lo, hi), density=True)
     xc = 0.5 * (edges[:-1] + edges[1:])
@@ -73,10 +60,11 @@ def _smooth_1d(x: np.ndarray, lo: float, hi: float, bins: int = 56, sigma: float
 
 
 def draw_fig4_park_corner() -> dict[str, str]:
-    s_lf = _load_chain("pl_lf_only_chain.npz", [0, 1, 2, 3])
-    s_non21 = _load_chain("pl_lf_tau_xhi_chain.npz", [0, 1, 2, 3, 4, 5])
-    s_pl21 = _load_chain("hera272_pl_kp10_ms0p968_80k_chain.npz", [0, 1, 4, 5, 2, 3])
-    s_bt10 = _load_chain("hera272_bt_kp10_ms2p5_80k_chain.npz", [0, 1, 4, 5, 2, 3])
+    with np.load(INPUTS / "corner.npz") as archive:
+        curves = dict(archive)
+
+    def density(tag, i, j):
+        return [curves[f"{tag}_{i}_{j}_{a}"] for a in range(4)]
 
     fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 174.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
@@ -97,14 +85,14 @@ def draw_fig4_park_corner() -> dict[str, str]:
 
             if i == j:
                 if i < 4:
-                    xc, y = _smooth_1d(s_lf[:, i], lo_x, hi_x)
+                    xc, y = curves[f"lf_{i}"]
                     ax.plot(xc, y, color=SLATE, ls="--", lw=1.05, zorder=2.0)
-                xc, y = _smooth_1d(s_non21[:, i], lo_x, hi_x)
+                xc, y = curves[f"non21_{i}"]
                 ax.plot(xc, y, color=AMBER, ls="-.", lw=1.15, zorder=2.5)
-                xc, y = _smooth_1d(s_pl21[:, i], lo_x, hi_x)
+                xc, y = curves[f"pl21_{i}"]
                 ax.fill_between(xc, 0, y, color=BAND_95, alpha=0.65, lw=0, zorder=1.5)
                 ax.plot(xc, y, color=NAVY, ls="-", lw=1.30, zorder=3.0)
-                xc, y = _smooth_1d(s_bt10[:, i], lo_x, hi_x)
+                xc, y = curves[f"bt10_{i}"]
                 ax.plot(xc, y, color=BT10_COL, ls="-", lw=1.10, zorder=3.3)
                 ax.axvline(truth_x, color=INK, ls=":", lw=0.75, alpha=0.75, zorder=4.0)
                 ax.set(xlim=(lo_x, hi_x), ylim=(0.0, 1.12), xticks=ticks_x, yticks=[])
@@ -115,17 +103,17 @@ def draw_fig4_park_corner() -> dict[str, str]:
                 ax.tick_params(axis="x", direction="in", length=2.5, width=0.65, labelsize=7.5)
             else:
                 if i < 4 and j < 4:
-                    xc, yc, d, lv = hpd_levels_2d(s_lf[:, j], s_lf[:, i], (lo_x, hi_x), (lo_y, hi_y), bins=34, sigma=1.1)
+                    xc, yc, d, lv = density("lf", i, j)
                     ax.contour(xc, yc, d, levels=[lv[1]], colors=[SLATE], linewidths=0.85, linestyles=["--"], zorder=2.0)
-                xc, yc, d, lv = hpd_levels_2d(s_non21[:, j], s_non21[:, i], (lo_x, hi_x), (lo_y, hi_y), bins=34, sigma=1.1)
+                xc, yc, d, lv = density("non21", i, j)
                 ax.contour(xc, yc, d, levels=[lv[1]], colors=[AMBER], linewidths=0.95, linestyles=["-."], zorder=2.4)
 
-                xc, yc, d, lv = hpd_levels_2d(s_pl21[:, j], s_pl21[:, i], (lo_x, hi_x), (lo_y, hi_y), bins=36, sigma=1.1)
+                xc, yc, d, lv = density("pl21", i, j)
                 top_l = float(np.max(d)) * 1.05 + 1e-12
                 ax.contourf(xc, yc, d, levels=[lv[0], lv[1], top_l], colors=[BAND_95, BAND_68], alpha=0.78, zorder=1.6)
                 ax.contour(xc, yc, d, levels=[lv[0], lv[1]], colors=[NAVY, NAVY], linewidths=[0.7, 1.1], linestyles=["-", "-"], zorder=2.8)
 
-                xc, yc, d, lv = hpd_levels_2d(s_bt10[:, j], s_bt10[:, i], (lo_x, hi_x), (lo_y, hi_y), bins=36, sigma=1.1)
+                xc, yc, d, lv = density("bt10", i, j)
                 ax.contour(xc, yc, d, levels=[lv[1]], colors=[BT10_COL], linewidths=1.05, linestyles=["-"], zorder=3.2)
 
                 ax.plot(truth_x, truth_y, marker="*", ms=4.5, mfc=INK, mec="white", mew=0.35, ls="none", zorder=4.2)
@@ -206,7 +194,7 @@ def draw_fig4_park_corner() -> dict[str, str]:
     format_box_axes(ax_xhi, top_ticks=True, right_ticks=True, minor_x=False, minor_y=False, tick_size=7.4)
 
     # Bottom-right: Aligned z=10 HERA-272 21-cm PS
-    ps = json.loads(PS_JSON.read_text())
+    ps = production()
     z272 = np.asarray(ps["z_272"], dtype=float)
     k272 = np.asarray(ps["k_272"], dtype=float)
     sig272 = np.asarray(ps["sigma_hera"], dtype=float)

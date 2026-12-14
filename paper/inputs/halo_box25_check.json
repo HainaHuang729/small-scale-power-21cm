@@ -1,0 +1,78 @@
+{
+  "power_sha": "58e47a32df7ff0aeae5b739f0b55f78c005e6011be9250011ec2f5657a589a81",
+  "h": 0.678,
+  "om": 0.308,
+  "ob": 0.0484,
+  "ns": 0.968,
+  "sigma8": 0.815,
+  "z_initial": 149.0,
+  "redshifts": [
+    10.0,
+    8.0
+  ],
+  "min_group": 32,
+  "link_ratio": 0.2,
+  "thresholds_msun": [
+    300000000.0,
+    1000000000.0
+  ],
+  "cases": [
+    {
+      "label": "L8_PL_s41_n240_pm512",
+      "side": 8,
+      "grid": 240,
+      "pm": 512,
+      "gpus": 1,
+      "seed": 2026121341,
+      "cutoff": 80,
+      "shape": "PL"
+    },
+    {
+      "label": "L8_BT10_s41_n240_pm512",
+      "side": 8,
+      "grid": 240,
+      "pm": 512,
+      "gpus": 1,
+      "seed": 2026121341,
+      "cutoff": 80,
+      "shape": "BT10"
+    },
+    {
+      "label": "L8_PL_s42_n240_pm512",
+      "side": 8,
+      "grid": 240,
+      "pm": 512,
+      "gpus": 1,
+      "seed": 2026121342,
+      "cutoff": 80,
+      "shape": "PL"
+    },
+    {
+      "label": "L8_BT10_s42_n240_pm512",
+      "side": 8,
+      "grid": 240,
+      "pm": 512,
+      "gpus": 1,
+      "seed": 2026121342,
+      "cutoff": 80,
+      "shape": "BT10"
+    }
+  ],
+  "pilot": "eb2acabacb99dbe828880e1baebd2c05d27b3cc25bdacbf27e052228fa57ad8e",
+  "nested": {
+    "base": 320,
+    "offset": 20,
+    "shared_cutoff": 80,
+    "pilot_base": 128,
+    "large_base": 640,
+    "large_offset": 40
+  },
+  "mesh_per_hmpc": 4,
+  "tolerance": 0.1,
+  "min_halos": 20,
+  "min_particles": 64,
+  "reference": "528f65fb97759bcb0c40ee38173e3d3e6f045293c1be6a86b0c3a71a0735fcdd",
+  "offline_slabs": 16,
+  "check_fof": true,
+  "parent": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39"
+}

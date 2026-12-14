@@ -15,4 +15,5 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):component_metadata(c,r)
  def test_endpoint_quantile_and_accuracy_reports(self):
   c,r=self.fixture();s=summary(c,[r]);self.assertEqual(s['by_split']['train']['xHI_zmin']['q50'],.2);m=endpoint_metrics(c,[r],np.array([r['global_xHI']]),{});self.assertEqual(m['endpoint_accuracy']['5.0']['RMSE'],0)
-unittest.main()
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,3251 @@
+{
+  "sources_sha": "eb2acabacb99dbe828880e1baebd2c05d27b3cc25bdacbf27e052228fa57ad8e",
+  "thresholds": [
+    {
+      "z": 10.0,
+      "mass": 100000000.0,
+      "decision": "pass",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 0.9606003752345216,
+            "BT10_halos": 0.9772619611558503,
+            "enhancement_halos": 1.0173449712813831,
+            "PL_fcoll": 0.9958992302508027,
+            "BT10_fcoll": 0.9782572017454436,
+            "enhancement_fcoll": 0.9822853277023658
+          },
+          "decision": "pass"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 1.0038240917782026,
+            "BT10_halos": 0.9703228869895536,
+            "enhancement_halos": 0.9666264188486412,
+            "PL_fcoll": 1.0005013833050111,
+            "BT10_fcoll": 0.9791509949994697,
+            "enhancement_fcoll": 0.9786603110582283
+          },
+          "decision": "pass"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "pass",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.0506329113924051,
+              "BT10_halos": 0.9842476914720261,
+              "enhancement_halos": 0.9368140677866272,
+              "PL_fcoll": 1.061443938442211,
+              "BT10_fcoll": 0.990248250437136,
+              "enhancement_fcoll": 0.9329256257192794
+            },
+            "decision": "pass"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.0584615384615386,
+              "BT10_halos": 0.9923705722070845,
+              "enhancement_halos": 0.937559406881693,
+              "PL_fcoll": 1.0650660124644653,
+              "BT10_fcoll": 0.9913991772245638,
+              "enhancement_fcoll": 0.930833549866601
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 1.6867088607594938,
+            "BT10_halos": 2.2933188484519285,
+            "enhancement_halos": 1.359641193453676,
+            "PL_fcoll": 1.2288851665736087,
+            "BT10_fcoll": 1.5932679021956657,
+            "enhancement_fcoll": 1.2965148783087952
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.5421686746987953,
+            "BT10_halos": 2.2770419426048565,
+            "enhancement_halos": 1.4765193846578366,
+            "PL_fcoll": 1.153000876573301,
+            "BT10_fcoll": 1.5739748077764582,
+            "enhancement_fcoll": 1.365111544801496
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.6092307692307692,
+            "BT10_halos": 2.2953678474114443,
+            "enhancement_halos": 1.4263758134009927,
+            "PL_fcoll": 1.1990835536647912,
+            "BT10_fcoll": 1.5710212721314714,
+            "enhancement_fcoll": 1.3101849886356265
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.5261627906976745,
+            "BT10_halos": 2.244371224601867,
+            "enhancement_halos": 1.4705975262153188,
+            "PL_fcoll": 1.1263947399503917,
+            "BT10_fcoll": 1.5516121831765721,
+            "enhancement_fcoll": 1.3775030441325637
+          }
+        }
+      ]
+    },
+    {
+      "z": 10.0,
+      "mass": 300000000.0,
+      "decision": "pass",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 1.0454545454545454,
+            "BT10_halos": 0.9861111111111112,
+            "enhancement_halos": 0.9432367149758454,
+            "PL_fcoll": 1.0394256294516602,
+            "BT10_fcoll": 0.9876204888347673,
+            "enhancement_fcoll": 0.9501598390986162
+          },
+          "decision": "pass"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 0.9819819819819819,
+            "BT10_halos": 1.0215827338129497,
+            "enhancement_halos": 1.0403273711306182,
+            "PL_fcoll": 0.9779630898688383,
+            "BT10_fcoll": 1.0096711483780088,
+            "enhancement_fcoll": 1.0324225513597074
+          },
+          "decision": "pass"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "pass",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.0737704918032787,
+              "BT10_halos": 0.9964973730297724,
+              "enhancement_halos": 0.9280357214475741,
+              "PL_fcoll": 1.0783275665732306,
+              "BT10_fcoll": 0.9886485056276618,
+              "enhancement_fcoll": 0.916835047414622
+            },
+            "decision": "pass"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.072072072072072,
+              "BT10_halos": 0.9783333333333334,
+              "enhancement_halos": 0.9125630252100841,
+              "PL_fcoll": 1.0844199976799533,
+              "BT10_fcoll": 0.9864821376916402,
+              "enhancement_fcoll": 0.9096864128309651
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 1.0819672131147542,
+            "BT10_halos": 1.0087565674255692,
+            "enhancement_halos": 0.9323356153478743,
+            "PL_fcoll": 0.9911495237353682,
+            "BT10_fcoll": 0.9617521800851754,
+            "enhancement_fcoll": 0.9703401525741522
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.0534351145038168,
+            "BT10_halos": 0.9982425307557118,
+            "enhancement_halos": 0.9476070400652047,
+            "PL_fcoll": 0.9553926371958185,
+            "BT10_fcoll": 0.9607521306377707,
+            "enhancement_fcoll": 1.0056097286427526
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.0,
+            "BT10_halos": 0.9266666666666666,
+            "enhancement_halos": 0.9266666666666667,
+            "PL_fcoll": 0.9391998084090467,
+            "BT10_fcoll": 0.9107999115179772,
+            "enhancement_fcoll": 0.9697616027635511
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 0.9159663865546218,
+            "BT10_halos": 0.9676320272572402,
+            "enhancement_halos": 1.0564056077395558,
+            "PL_fcoll": 0.846999085779504,
+            "BT10_fcoll": 0.9322098773697217,
+            "enhancement_fcoll": 1.1006031683160522
+          }
+        }
+      ]
+    },
+    {
+      "z": 10.0,
+      "mass": 1000000000.0,
+      "decision": "sparse",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 0.9444444444444444,
+            "BT10_halos": 1.0,
+            "enhancement_halos": 1.0588235294117647,
+            "PL_fcoll": 0.9922666519151822,
+            "BT10_fcoll": 1.006062202224315,
+            "enhancement_fcoll": 1.013903067570099
+          },
+          "decision": "sparse"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 0.9411764705882353,
+            "BT10_halos": 0.975609756097561,
+            "enhancement_halos": 1.0365853658536586,
+            "PL_fcoll": 0.9424140418369801,
+            "BT10_fcoll": 1.005814661471018,
+            "enhancement_fcoll": 1.0672746975527396
+          },
+          "decision": "sparse"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "fail",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.25,
+              "BT10_halos": 0.9818181818181818,
+              "enhancement_halos": 0.7854545454545455,
+              "PL_fcoll": 1.250460602125757,
+              "BT10_fcoll": 0.967429808234261,
+              "enhancement_fcoll": 0.773658767489076
+            },
+            "decision": "fail"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.0476190476190477,
+              "BT10_halos": 0.9782608695652174,
+              "enhancement_halos": 0.933794466403162,
+              "PL_fcoll": 1.0611114152405337,
+              "BT10_fcoll": 0.9892290380142755,
+              "enhancement_fcoll": 0.9322574649619014
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 0.9,
+            "BT10_halos": 0.9818181818181818,
+            "enhancement_halos": 1.0909090909090908,
+            "PL_fcoll": 0.9132842597688497,
+            "BT10_fcoll": 0.9464025900827097,
+            "enhancement_fcoll": 1.0362628940109426
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 0.68,
+            "BT10_halos": 1.0,
+            "enhancement_halos": 1.4705882352941175,
+            "PL_fcoll": 0.7247101693145026,
+            "BT10_fcoll": 0.9841953037473993,
+            "enhancement_fcoll": 1.3580536681006443
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 0.8095238095238095,
+            "BT10_halos": 0.8913043478260869,
+            "enhancement_halos": 1.101023017902813,
+            "PL_fcoll": 0.8406548982616898,
+            "BT10_fcoll": 0.8891009704066084,
+            "enhancement_fcoll": 1.057628965518545
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 0.7272727272727273,
+            "BT10_halos": 0.8888888888888888,
+            "enhancement_halos": 1.2222222222222223,
+            "PL_fcoll": 0.7466180922021912,
+            "BT10_fcoll": 0.9040078254861857,
+            "enhancement_fcoll": 1.2108035352046784
+          }
+        }
+      ]
+    },
+    {
+      "z": 8.0,
+      "mass": 100000000.0,
+      "decision": "pass",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 0.9885892116182573,
+            "BT10_halos": 0.9832788077062886,
+            "enhancement_halos": 0.9946283007648082,
+            "PL_fcoll": 0.9901389028555985,
+            "BT10_fcoll": 0.9800150597533824,
+            "enhancement_fcoll": 0.9897753304379632
+          },
+          "decision": "pass"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 0.9814090019569471,
+            "BT10_halos": 0.9696750902527076,
+            "enhancement_halos": 0.9880438108058497,
+            "PL_fcoll": 0.9888826686071569,
+            "BT10_fcoll": 0.974723027157008,
+            "enhancement_fcoll": 0.9856811713870031
+          },
+          "decision": "pass"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "pass",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.016778523489933,
+              "BT10_halos": 1.0011801730920535,
+              "enhancement_halos": 0.9846590481235378,
+              "PL_fcoll": 1.0180395329808183,
+              "BT10_fcoll": 0.9899668400816519,
+              "enhancement_fcoll": 0.9724247517019604
+            },
+            "decision": "pass"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.0144230769230769,
+              "BT10_halos": 1.0,
+              "enhancement_halos": 0.9857819905213271,
+              "PL_fcoll": 1.0265997389479284,
+              "BT10_fcoll": 0.9922760917191189,
+              "enhancement_fcoll": 0.9665656965157765
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 1.6174496644295302,
+            "BT10_halos": 2.1644374508261213,
+            "enhancement_halos": 1.3381791708427055,
+            "PL_fcoll": 1.2096654020725153,
+            "BT10_fcoll": 1.4354840247291378,
+            "enhancement_fcoll": 1.186678582581372
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.5726072607260726,
+            "BT10_halos": 2.1257367387033397,
+            "enhancement_halos": 1.3517276638554292,
+            "PL_fcoll": 1.1765130284513463,
+            "BT10_fcoll": 1.4210536204969453,
+            "enhancement_fcoll": 1.2078520051473545
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.6378205128205128,
+            "BT10_halos": 2.194928684627575,
+            "enhancement_halos": 1.340152151866543,
+            "PL_fcoll": 1.2163388338325027,
+            "BT10_fcoll": 1.4378587030112513,
+            "enhancement_fcoll": 1.1821201979392308
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.584518167456556,
+            "BT10_halos": 2.1283676703645007,
+            "enhancement_halos": 1.3432270541781943,
+            "PL_fcoll": 1.1716507868621349,
+            "BT10_fcoll": 1.4124234165463487,
+            "enhancement_fcoll": 1.2054986284172957
+          }
+        }
+      ]
+    },
+    {
+      "z": 8.0,
+      "mass": 300000000.0,
+      "decision": "pass",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 0.9781021897810219,
+            "BT10_halos": 0.9688755020080321,
+            "enhancement_halos": 0.9905667445903016,
+            "PL_fcoll": 0.993915334417376,
+            "BT10_fcoll": 0.9765294096221291,
+            "enhancement_fcoll": 0.982507640044171
+          },
+          "decision": "pass"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 1.0,
+            "BT10_halos": 0.998992950654582,
+            "enhancement_halos": 0.998992950654582,
+            "PL_fcoll": 0.9882602010700889,
+            "BT10_fcoll": 0.9884116135280094,
+            "enhancement_fcoll": 1.0001532111257305
+          },
+          "decision": "pass"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "pass",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.0172413793103448,
+              "BT10_halos": 0.9766734279918864,
+              "enhancement_halos": 0.9601196410767696,
+              "PL_fcoll": 1.0225868865247547,
+              "BT10_fcoll": 0.9786987320080233,
+              "enhancement_fcoll": 0.9570812464983932
+            },
+            "decision": "pass"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.0077220077220077,
+              "BT10_halos": 0.9851337958374629,
+              "enhancement_halos": 0.9775848778616969,
+              "PL_fcoll": 1.0251263101776902,
+              "BT10_fcoll": 0.9850735362302132,
+              "enhancement_fcoll": 0.9609289376832651
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 1.1810344827586208,
+            "BT10_halos": 1.0101419878296145,
+            "enhancement_halos": 0.8553027050236153,
+            "PL_fcoll": 1.0597190200693103,
+            "BT10_fcoll": 0.9693449163470802,
+            "enhancement_fcoll": 0.9147188056355549
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.1355932203389831,
+            "BT10_halos": 1.0020768431983385,
+            "enhancement_halos": 0.8824258768462983,
+            "PL_fcoll": 1.0300063477248054,
+            "BT10_fcoll": 0.9671963270438428,
+            "enhancement_fcoll": 0.9390197732084813
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.057915057915058,
+            "BT10_halos": 0.9841427155599604,
+            "enhancement_halos": 0.930266289525656,
+            "PL_fcoll": 1.0274825513433141,
+            "BT10_fcoll": 0.9588475303505729,
+            "enhancement_fcoll": 0.9332007916796164
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.049808429118774,
+            "BT10_halos": 0.9979879275653923,
+            "enhancement_halos": 0.9506381353816328,
+            "PL_fcoll": 0.9905317059031915,
+            "BT10_fcoll": 0.9620967366843053,
+            "enhancement_fcoll": 0.9712932266080685
+          }
+        }
+      ]
+    },
+    {
+      "z": 8.0,
+      "mass": 1000000000.0,
+      "decision": "pass",
+      "resolution": [
+        {
+          "seed": 2026121341,
+          "ratios": {
+            "PL_halos": 1.0862068965517242,
+            "BT10_halos": 1.015748031496063,
+            "enhancement_halos": 0.9351331083614547,
+            "PL_fcoll": 1.033208380044843,
+            "BT10_fcoll": 1.0064418872579077,
+            "enhancement_fcoll": 0.9740938098220095
+          },
+          "decision": "pass"
+        },
+        {
+          "seed": 2026121342,
+          "ratios": {
+            "PL_halos": 0.9636363636363636,
+            "BT10_halos": 1.024,
+            "enhancement_halos": 1.062641509433962,
+            "PL_fcoll": 0.9795712393392134,
+            "BT10_fcoll": 0.9990344417994322,
+            "enhancement_fcoll": 1.0198691036226706
+          },
+          "decision": "pass"
+        }
+      ],
+      "lower_cutoff": {
+        "decision": "pass",
+        "resolution": [
+          {
+            "seed": 2026121341,
+            "ratios": {
+              "PL_halos": 1.0491803278688525,
+              "BT10_halos": 1.006896551724138,
+              "enhancement_halos": 0.9596982758620689,
+              "PL_fcoll": 1.0431382590354115,
+              "BT10_fcoll": 0.9929070460488484,
+              "enhancement_fcoll": 0.9518460639790819
+            },
+            "decision": "pass"
+          },
+          {
+            "seed": 2026121342,
+            "ratios": {
+              "PL_halos": 1.04,
+              "BT10_halos": 0.9714285714285714,
+              "enhancement_halos": 0.9340659340659342,
+              "PL_fcoll": 1.0453222772646007,
+              "BT10_fcoll": 0.98171989991085,
+              "enhancement_fcoll": 0.9391552454806706
+            },
+            "decision": "pass"
+          }
+        ]
+      },
+      "cutoff_changes": [
+        {
+          "seed": 2026121341,
+          "grid": 192,
+          "initial": true,
+          "ratios": {
+            "PL_halos": 0.9508196721311475,
+            "BT10_halos": 0.8758620689655172,
+            "enhancement_halos": 0.9211652794292509,
+            "PL_fcoll": 0.9769196446679917,
+            "BT10_fcoll": 0.8898580045079266,
+            "enhancement_fcoll": 0.9108814725599532
+          }
+        },
+        {
+          "seed": 2026121341,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 0.984375,
+            "BT10_halos": 0.8835616438356164,
+            "enhancement_halos": 0.8975864318330071,
+            "PL_fcoll": 0.9676201162775437,
+            "BT10_fcoll": 0.9019881297170821,
+            "enhancement_fcoll": 0.9321717423435248
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 192,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.1,
+            "BT10_halos": 0.8928571428571429,
+            "enhancement_halos": 0.8116883116883118,
+            "PL_fcoll": 1.0219383194278904,
+            "BT10_fcoll": 0.9324278839593548,
+            "enhancement_fcoll": 0.9124111174159257
+          }
+        },
+        {
+          "seed": 2026121342,
+          "grid": 256,
+          "initial": false,
+          "ratios": {
+            "PL_halos": 1.0192307692307692,
+            "BT10_halos": 0.9411764705882353,
+            "enhancement_halos": 0.9234184239733629,
+            "PL_fcoll": 0.9576581384162107,
+            "BT10_fcoll": 0.9488730651728176,
+            "enhancement_fcoll": 0.9908265038524895
+          }
+        }
+      ]
+    }
+  ],
+  "runs": {
+    "PL_s41_n192_k80": {
+      "initial": {
+        "displacement": 0.018699642509603445,
+        "density": 0.06066023447196036
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 533,
+          "per_mpc3": 2.5955913408750004,
+          "fcoll": 0.01865754304108796,
+          "cell_slope": 4.355420934917962,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634892,
+              "fraction": 0.00031658927817644573
+            },
+            {
+              "n_cells": 42,
+              "particles": 4386934,
+              "fraction": 0.008819371342263184
+            },
+            {
+              "n_cells": 13,
+              "particles": 2056062,
+              "fraction": 0.04531234953031572
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 132,
+          "per_mpc3": 0.6428106135000001,
+          "fcoll": 0.010790789568865741,
+          "cell_slope": 5.532127806005628,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634892,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 4386934,
+              "fraction": 0.0038133694283980567
+            },
+            {
+              "n_cells": 13,
+              "particles": 2056062,
+              "fraction": 0.029010311945845992
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 18,
+          "per_mpc3": 0.08765599275000001,
+          "fcoll": 0.003751260262948495,
+          "cell_slope": 5.2182795813288205,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634892,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 4386934,
+              "fraction": 0.0016136554595988907
+            },
+            {
+              "n_cells": 13,
+              "particles": 2056062,
+              "fraction": 0.009470531530663958
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 964,
+          "per_mpc3": 4.6944653895,
+          "fcoll": 0.04495931554723669,
+          "cell_slope": 3.0713284815760127,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051136,
+              "fraction": 0.004701580004870921
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527128,
+              "fraction": 0.021607664933056017
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499624,
+              "fraction": 0.0948390637951948
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 274,
+          "per_mpc3": 1.33431900075,
+          "fcoll": 0.03123615406177662,
+          "cell_slope": 3.9916424098406837,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051136,
+              "fraction": 0.0005013623356064296
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527128,
+              "fraction": 0.011715480697043033
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499624,
+              "fraction": 0.0717055845199118
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 58,
+          "per_mpc3": 0.28244708775000005,
+          "fcoll": 0.0170135498046875,
+          "cell_slope": 4.847350092639882,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051136,
+              "fraction": 0.00011987031173891866
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527128,
+              "fraction": 0.003540274126711591
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499624,
+              "fraction": 0.043129286644711363
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s41_n192_k80": {
+      "initial": {
+        "displacement": 0.019274980707784394,
+        "density": 0.14753567632338677
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 4222,
+          "per_mpc3": 20.560200077250002,
+          "fcoll": 0.11045766759801794,
+          "cell_slope": 2.2930353590551347,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 635699,
+              "fraction": 0.03496623401955957
+            },
+            {
+              "n_cells": 42,
+              "particles": 4388252,
+              "fraction": 0.08753531018729098
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053937,
+              "fraction": 0.18279625908681718
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 576,
+          "per_mpc3": 2.8049917680000003,
+          "fcoll": 0.040201822916666664,
+          "cell_slope": 3.7142957077249084,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 635699,
+              "fraction": 0.003468622728681341
+            },
+            {
+              "n_cells": 42,
+              "particles": 4388252,
+              "fraction": 0.023762992644907357
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053937,
+              "fraction": 0.08669253243892096
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 54,
+          "per_mpc3": 0.26296797825,
+          "fcoll": 0.010201065628616899,
+          "cell_slope": 5.686947243046315,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 635699,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 4388252,
+              "fraction": 0.003493190454878161
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053937,
+              "fraction": 0.027689749003986002
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 5502,
+          "per_mpc3": 26.793515117250003,
+          "fcoll": 0.17019455521195023,
+          "cell_slope": 1.7224441114113647,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051696,
+              "fraction": 0.0708664861328749
+            },
+            {
+              "n_cells": 34,
+              "particles": 3528101,
+              "fraction": 0.13885855308564013
+            },
+            {
+              "n_cells": 15,
+              "particles": 2498091,
+              "fraction": 0.25626808631070686
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 996,
+          "per_mpc3": 4.8502982655,
+          "fcoll": 0.0814573499891493,
+          "cell_slope": 2.6610797261536425,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051696,
+              "fraction": 0.018163043312896504
+            },
+            {
+              "n_cells": 34,
+              "particles": 3528101,
+              "fraction": 0.051291615517809724
+            },
+            {
+              "n_cells": 15,
+              "particles": 2498091,
+              "fraction": 0.1507078805375785
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 127,
+          "per_mpc3": 0.6184617266250001,
+          "fcoll": 0.029953285499855323,
+          "cell_slope": 4.269404398219144,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051696,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 34,
+              "particles": 3528101,
+              "fraction": 0.011338110785377177
+            },
+            {
+              "n_cells": 15,
+              "particles": 2498091,
+              "fraction": 0.06885417704959507
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s41_n256_k80": {
+      "initial": {
+        "displacement": 0.018699642509603445,
+        "density": 0.06066023447196036
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 512,
+          "per_mpc3": 2.493326016,
+          "fcoll": 0.018581032752990723,
+          "cell_slope": 4.422587336527196,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1505222,
+              "fraction": 0.00045973285003806746
+            },
+            {
+              "n_cells": 42,
+              "particles": 10397875,
+              "fraction": 0.00853232030583172
+            },
+            {
+              "n_cells": 13,
+              "particles": 4874119,
+              "fraction": 0.045613986855881035
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 138,
+          "per_mpc3": 0.6720292777500001,
+          "fcoll": 0.011216223239898682,
+          "cell_slope": 5.58308273887605,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1505222,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10397875,
+              "fraction": 0.003954942716660856
+            },
+            {
+              "n_cells": 13,
+              "particles": 4874119,
+              "fraction": 0.03017037540527837
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 17,
+          "per_mpc3": 0.08278621537500001,
+          "fcoll": 0.003722250461578369,
+          "cell_slope": 5.347213844798327,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1505222,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10397875,
+              "fraction": 0.0014851111404974573
+            },
+            {
+              "n_cells": 13,
+              "particles": 4874119,
+              "fraction": 0.009644204419301212
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 953,
+          "per_mpc3": 4.640897838375,
+          "fcoll": 0.04451596736907959,
+          "cell_slope": 3.0996628227508216,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491323,
+              "fraction": 0.004597557201535088
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359721,
+              "fraction": 0.021437796787715763
+            },
+            {
+              "n_cells": 15,
+              "particles": 5926172,
+              "fraction": 0.09385249027534132
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 268,
+          "per_mpc3": 1.3051003365000002,
+          "fcoll": 0.03104609251022339,
+          "cell_slope": 4.0148889518794775,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491323,
+              "fraction": 0.0003134880543389998
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359721,
+              "fraction": 0.011680413736295745
+            },
+            {
+              "n_cells": 15,
+              "particles": 5926172,
+              "fraction": 0.07128395868361566
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 63,
+          "per_mpc3": 0.306795974625,
+          "fcoll": 0.017578542232513428,
+          "cell_slope": 4.601560543283391,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491323,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359721,
+              "fraction": 0.004344522981089919
+            },
+            {
+              "n_cells": 15,
+              "particles": 5926172,
+              "fraction": 0.04363693797615054
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s41_n256_k80": {
+      "initial": {
+        "displacement": 0.019274980707784394,
+        "density": 0.14753567632338677
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 4126,
+          "per_mpc3": 20.09270144925,
+          "fcoll": 0.10805600881576538,
+          "cell_slope": 2.2828549915510012,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1506224,
+              "fraction": 0.03416224943965838
+            },
+            {
+              "n_cells": 42,
+              "particles": 10402119,
+              "fraction": 0.08570744095505925
+            },
+            {
+              "n_cells": 13,
+              "particles": 4868873,
+              "fraction": 0.1786622900207091
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 568,
+          "per_mpc3": 2.7660335490000003,
+          "fcoll": 0.03970414400100708,
+          "cell_slope": 3.661959277846066,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1506224,
+              "fraction": 0.0040219781387097805
+            },
+            {
+              "n_cells": 42,
+              "particles": 10402119,
+              "fraction": 0.02352885984096125
+            },
+            {
+              "n_cells": 13,
+              "particles": 4868873,
+              "fraction": 0.08530043810959949
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 54,
+          "per_mpc3": 0.26296797825,
+          "fcoll": 0.010262906551361084,
+          "cell_slope": 5.5021325978019995,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1506224,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10402119,
+              "fraction": 0.003612437042875591
+            },
+            {
+              "n_cells": 13,
+              "particles": 4868873,
+              "fraction": 0.027646233532893548
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 5410,
+          "per_mpc3": 26.345495598750002,
+          "fcoll": 0.16679322719573975,
+          "cell_slope": 1.7108495331101266,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2493170,
+              "fraction": 0.06976981112399075
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362419,
+              "fraction": 0.13549811364391093
+            },
+            {
+              "n_cells": 15,
+              "particles": 5921627,
+              "fraction": 0.251837206227275
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 965,
+          "per_mpc3": 4.6993351668750005,
+          "fcoll": 0.07954549789428711,
+          "cell_slope": 2.662904647195226,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2493170,
+              "fraction": 0.016389977418306813
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362419,
+              "fraction": 0.04945614420899024
+            },
+            {
+              "n_cells": 15,
+              "particles": 5921627,
+              "fraction": 0.14862739581537304
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 129,
+          "per_mpc3": 0.6282012813750001,
+          "fcoll": 0.030146241188049316,
+          "cell_slope": 4.378688475077287,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2493170,
+              "fraction": 4.5724920482758894e-05
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362419,
+              "fraction": 0.010740193716674565
+            },
+            {
+              "n_cells": 15,
+              "particles": 5921627,
+              "fraction": 0.07022428126594261
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s42_n192_k80": {
+      "initial": {
+        "displacement": 0.017639128096373212,
+        "density": 0.060022631750156305
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 523,
+          "per_mpc3": 2.546893567125,
+          "fcoll": 0.017043926097728587,
+          "cell_slope": 4.464275919866749,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 807729,
+              "fraction": 0.001580975797575672
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383494,
+              "fraction": 0.010980510067995986
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886665,
+              "fraction": 0.03775180013409906
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 111,
+          "per_mpc3": 0.5405452886250001,
+          "fcoll": 0.008865215160228588,
+          "cell_slope": 4.584681849454078,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 807729,
+              "fraction": 2.2284701923541188e-05
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383494,
+              "fraction": 0.005731044687183329
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886665,
+              "fraction": 0.019933056477965085
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 17,
+          "per_mpc3": 0.08278621537500001,
+          "fcoll": 0.003525627983940972,
+          "cell_slope": 4.758416157755511,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 807729,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383494,
+              "fraction": 0.0022600692506936247
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886665,
+              "fraction": 0.007975448741562493
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 1022,
+          "per_mpc3": 4.976912477250001,
+          "fcoll": 0.04458335593894676,
+          "cell_slope": 3.2105083785196773,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899674,
+              "fraction": 0.004252651515993571
+            },
+            {
+              "n_cells": 37,
+              "particles": 3871382,
+              "fraction": 0.026204079060139246
+            },
+            {
+              "n_cells": 14,
+              "particles": 2306832,
+              "fraction": 0.09115705001491223
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 274,
+          "per_mpc3": 1.33431900075,
+          "fcoll": 0.02968060528790509,
+          "cell_slope": 3.7932223882082012,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899674,
+              "fraction": 0.002291941303183153
+            },
+            {
+              "n_cells": 37,
+              "particles": 3871382,
+              "fraction": 0.01502331725466513
+            },
+            {
+              "n_cells": 14,
+              "particles": 2306832,
+              "fraction": 0.0649605172808423
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 55,
+          "per_mpc3": 0.267837755625,
+          "fcoll": 0.015505755389178241,
+          "cell_slope": 4.308582122893532,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899674,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 37,
+              "particles": 3871382,
+              "fraction": 0.007260972954877612
+            },
+            {
+              "n_cells": 14,
+              "particles": 2306832,
+              "fraction": 0.03538965993188928
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s42_n192_k80": {
+      "initial": {
+        "displacement": 0.018245763871479435,
+        "density": 0.14704051615841263
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 4212,
+          "per_mpc3": 20.511502303500002,
+          "fcoll": 0.10790210300021702,
+          "cell_slope": 2.4143737637047935,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808529,
+              "fraction": 0.037192234292152786
+            },
+            {
+              "n_cells": 41,
+              "particles": 4380462,
+              "fraction": 0.09278861453426603
+            },
+            {
+              "n_cells": 12,
+              "particles": 1888897,
+              "fraction": 0.17321802088732208
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 556,
+          "per_mpc3": 2.7075962205,
+          "fcoll": 0.03781269214771412,
+          "cell_slope": 3.630346526235866,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808529,
+              "fraction": 0.006181596454796303
+            },
+            {
+              "n_cells": 41,
+              "particles": 4380462,
+              "fraction": 0.02760074165693025
+            },
+            {
+              "n_cells": 12,
+              "particles": 1888897,
+              "fraction": 0.07503426602932822
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 41,
+          "per_mpc3": 0.19966087237500002,
+          "fcoll": 0.007831573486328125,
+          "cell_slope": 4.8226876799624385,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808529,
+              "fraction": 0.0006505641727136565
+            },
+            {
+              "n_cells": 41,
+              "particles": 4380462,
+              "fraction": 0.0050138547029970814
+            },
+            {
+              "n_cells": 12,
+              "particles": 1888897,
+              "fraction": 0.017439807464356184
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 5540,
+          "per_mpc3": 26.978566657500004,
+          "fcoll": 0.1698313112612124,
+          "cell_slope": 1.7911830843615486,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 982880,
+              "fraction": 0.06727372619241413
+            },
+            {
+              "n_cells": 36,
+              "particles": 3786347,
+              "fraction": 0.14554846663551968
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308661,
+              "fraction": 0.2533191317391336
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 993,
+          "per_mpc3": 4.835688933375001,
+          "fcoll": 0.08108011881510417,
+          "cell_slope": 2.7804554217135995,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 982880,
+              "fraction": 0.012729936513104346
+            },
+            {
+              "n_cells": 36,
+              "particles": 3786347,
+              "fraction": 0.05805595736471063
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308661,
+              "fraction": 0.14794029959357394
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 125,
+          "per_mpc3": 0.6087221718750001,
+          "fcoll": 0.028963159631799767,
+          "cell_slope": 3.8413110996128528,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 982880,
+              "fraction": 0.0017764121764610125
+            },
+            {
+              "n_cells": 36,
+              "particles": 3786347,
+              "fraction": 0.015412744790691397
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308661,
+              "fraction": 0.06276105500114569
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s42_n256_k80": {
+      "initial": {
+        "displacement": 0.017639128096373212,
+        "density": 0.060022631750156305
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 525,
+          "per_mpc3": 2.5566331218750005,
+          "fcoll": 0.01705247163772583,
+          "cell_slope": 4.255563662202036,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1914775,
+              "fraction": 0.0015772088104346463
+            },
+            {
+              "n_cells": 42,
+              "particles": 10718859,
+              "fraction": 0.011801349378697864
+            },
+            {
+              "n_cells": 11,
+              "particles": 4143582,
+              "fraction": 0.03778759537038244
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 109,
+          "per_mpc3": 0.5308057338750001,
+          "fcoll": 0.008669853210449219,
+          "cell_slope": 4.803693595153184,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1914775,
+              "fraction": 4.9091929861210845e-05
+            },
+            {
+              "n_cells": 42,
+              "particles": 10718859,
+              "fraction": 0.005821328557451871
+            },
+            {
+              "n_cells": 11,
+              "particles": 4143582,
+              "fraction": 0.020022289893140765
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 16,
+          "per_mpc3": 0.077916438,
+          "fcoll": 0.003322601318359375,
+          "cell_slope": 4.784280194827446,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1914775,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10718859,
+              "fraction": 0.0022189861812717195
+            },
+            {
+              "n_cells": 11,
+              "particles": 4143582,
+              "fraction": 0.0077128918891915255
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 1003,
+          "per_mpc3": 4.8843867071250004,
+          "fcoll": 0.04408770799636841,
+          "cell_slope": 3.2287874052597045,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328311,
+              "fraction": 0.005077070889584767
+            },
+            {
+              "n_cells": 36,
+              "particles": 8981102,
+              "fraction": 0.025990129050978375
+            },
+            {
+              "n_cells": 14,
+              "particles": 5467803,
+              "fraction": 0.09042534999889353
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 274,
+          "per_mpc3": 1.33431900075,
+          "fcoll": 0.02933216094970703,
+          "cell_slope": 3.827778264475053,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328311,
+              "fraction": 0.002474755305455328
+            },
+            {
+              "n_cells": 36,
+              "particles": 8981102,
+              "fraction": 0.01501497255013917
+            },
+            {
+              "n_cells": 14,
+              "particles": 5467803,
+              "fraction": 0.06428523485575467
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 53,
+          "per_mpc3": 0.258098200875,
+          "fcoll": 0.015188992023468018,
+          "cell_slope": 4.327933132982558,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328311,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 36,
+              "particles": 8981102,
+              "fraction": 0.007371367121763009
+            },
+            {
+              "n_cells": 14,
+              "particles": 5467803,
+              "fraction": 0.03449758522755849
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s42_n256_k80": {
+      "initial": {
+        "displacement": 0.018245763871479435,
+        "density": 0.14704051615841263
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 4087,
+          "per_mpc3": 19.902780131625,
+          "fcoll": 0.10565245151519775,
+          "cell_slope": 2.4341567545592646,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916217,
+              "fraction": 0.03547614910002364
+            },
+            {
+              "n_cells": 41,
+              "particles": 10382604,
+              "fraction": 0.0908981985636744
+            },
+            {
+              "n_cells": 12,
+              "particles": 4478395,
+              "fraction": 0.16988541653873765
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 568,
+          "per_mpc3": 2.7660335490000003,
+          "fcoll": 0.03817838430404663,
+          "cell_slope": 3.56241885111833,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916217,
+              "fraction": 0.006058290892941666
+            },
+            {
+              "n_cells": 41,
+              "particles": 10382604,
+              "fraction": 0.028445754070944053
+            },
+            {
+              "n_cells": 12,
+              "particles": 4478395,
+              "fraction": 0.07448583700187232
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 40,
+          "per_mpc3": 0.19479109500000003,
+          "fcoll": 0.007877111434936523,
+          "cell_slope": 4.655821991336405,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916217,
+              "fraction": 0.0006648516321481336
+            },
+            {
+              "n_cells": 41,
+              "particles": 10382604,
+              "fraction": 0.004748616050462871
+            },
+            {
+              "n_cells": 12,
+              "particles": 4478395,
+              "fraction": 0.018216124303461395
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 5372,
+          "per_mpc3": 26.1604440585,
+          "fcoll": 0.165538489818573,
+          "cell_slope": 1.7933691809076184,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2329226,
+              "fraction": 0.06570208300954909
+            },
+            {
+              "n_cells": 36,
+              "particles": 8976365,
+              "fraction": 0.14250879949734666
+            },
+            {
+              "n_cells": 14,
+              "particles": 5471625,
+              "fraction": 0.2458189294770749
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 992,
+          "per_mpc3": 4.8308191560000004,
+          "fcoll": 0.08014053106307983,
+          "cell_slope": 2.7400488931239355,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2329226,
+              "fraction": 0.013133118040069964
+            },
+            {
+              "n_cells": 36,
+              "particles": 8976365,
+              "fraction": 0.05800956177695537
+            },
+            {
+              "n_cells": 14,
+              "particles": 5471625,
+              "fraction": 0.14497155780960866
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 128,
+          "per_mpc3": 0.623331504,
+          "fcoll": 0.02893519401550293,
+          "cell_slope": 3.8659110668209693,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2329226,
+              "fraction": 0.0018216351697946014
+            },
+            {
+              "n_cells": 36,
+              "particles": 8976365,
+              "fraction": 0.015988431842956476
+            },
+            {
+              "n_cells": 14,
+              "particles": 5471625,
+              "fraction": 0.06171676604299454
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s41_n192_k40": {
+      "initial": {
+        "displacement": 0.018680385877118205,
+        "density": 0.051770407376210525
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 316,
+          "per_mpc3": 1.5388496505000002,
+          "fcoll": 0.0151824951171875,
+          "cell_slope": 4.660223388698106,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634690,
+              "fraction": 3.308701885960075e-05
+            },
+            {
+              "n_cells": 42,
+              "particles": 4387464,
+              "fraction": 0.006373157705681459
+            },
+            {
+              "n_cells": 13,
+              "particles": 2055734,
+              "fraction": 0.038661130282419805
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 122,
+          "per_mpc3": 0.5941128397500001,
+          "fcoll": 0.01088714599609375,
+          "cell_slope": 5.303130946206324,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634690,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 4387464,
+              "fraction": 0.004184193876006732
+            },
+            {
+              "n_cells": 13,
+              "particles": 2055734,
+              "fraction": 0.02855427793673695
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 20,
+          "per_mpc3": 0.09739554750000001,
+          "fcoll": 0.00410743995949074,
+          "cell_slope": 5.2846292134917725,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 634690,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 4387464,
+              "fraction": 0.0015774488406058715
+            },
+            {
+              "n_cells": 13,
+              "particles": 2055734,
+              "fraction": 0.010775226755990804
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 596,
+          "per_mpc3": 2.9023873155000004,
+          "fcoll": 0.037166736744068285,
+          "cell_slope": 3.183720256825964,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051079,
+              "fraction": 0.0030073857436025263
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527027,
+              "fraction": 0.016663892847999177
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499782,
+              "fraction": 0.08045781592154835
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 232,
+          "per_mpc3": 1.1297883510000002,
+          "fcoll": 0.02947588320131655,
+          "cell_slope": 4.0123073344664215,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051079,
+              "fraction": 0.0010218071144033893
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527027,
+              "fraction": 0.010838023071555732
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499782,
+              "fraction": 0.06773670664081909
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 61,
+          "per_mpc3": 0.29705641987500003,
+          "fcoll": 0.017415505868417246,
+          "cell_slope": 4.887227779331768,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1051079,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527027,
+              "fraction": 0.0039052720605767975
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499782,
+              "fraction": 0.04380021937912986
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s41_n192_k40": {
+      "initial": {
+        "displacement": 0.01902284730270267,
+        "density": 0.08142539623731937
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 1841,
+          "per_mpc3": 8.965260147375002,
+          "fcoll": 0.0693277429651331,
+          "cell_slope": 2.3780712290146946,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 717587,
+              "fraction": 0.017000029264744206
+            },
+            {
+              "n_cells": 41,
+              "particles": 4307013,
+              "fraction": 0.05228426289867247
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053288,
+              "fraction": 0.12336603535402729
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 571,
+          "per_mpc3": 2.7806428811250004,
+          "fcoll": 0.041800604926215276,
+          "cell_slope": 3.4798288225897265,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 717587,
+              "fraction": 0.005096246169454017
+            },
+            {
+              "n_cells": 41,
+              "particles": 4307013,
+              "fraction": 0.025709697184568517
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053288,
+              "fraction": 0.08838068502811101
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 55,
+          "per_mpc3": 0.267837755625,
+          "fcoll": 0.010778780336733218,
+          "cell_slope": 5.593740507357011,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 717587,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 41,
+              "particles": 4307013,
+              "fraction": 0.003476423219525922
+            },
+            {
+              "n_cells": 13,
+              "particles": 2053288,
+              "fraction": 0.029863321657750887
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 2542,
+          "per_mpc3": 12.378974087250002,
+          "fcoll": 0.11856248643663195,
+          "cell_slope": 1.808457381888118,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1050852,
+              "fraction": 0.041658577991953195
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527994,
+              "fraction": 0.08967078742197407
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499042,
+              "fraction": 0.19168825493929273
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 986,
+          "per_mpc3": 4.80160049175,
+          "fcoll": 0.08403340092411747,
+          "cell_slope": 2.496435703926752,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1050852,
+              "fraction": 0.01948514158035575
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527994,
+              "fraction": 0.05508484424860133
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499042,
+              "fraction": 0.15204386320838145
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 145,
+          "per_mpc3": 0.7061177193750001,
+          "fcoll": 0.03366074738679109,
+          "cell_slope": 4.312431147379122,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 1050852,
+              "fraction": 0.0012418494707151912
+            },
+            {
+              "n_cells": 34,
+              "particles": 3527994,
+              "fraction": 0.011981596340583345
+            },
+            {
+              "n_cells": 15,
+              "particles": 2499042,
+              "fraction": 0.07789825060963361
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s41_n256_k40": {
+      "initial": {
+        "displacement": 0.018680385877118205,
+        "density": 0.051770407376210525
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 332,
+          "per_mpc3": 1.6167660885000001,
+          "fcoll": 0.01611536741256714,
+          "cell_slope": 4.52324814330639,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1504560,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10399280,
+              "fraction": 0.0068918232800732355
+            },
+            {
+              "n_cells": 13,
+              "particles": 4873376,
+              "fraction": 0.0407727620442174
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 131,
+          "per_mpc3": 0.6379408361250001,
+          "fcoll": 0.011739909648895264,
+          "cell_slope": 5.2654314055254865,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1504560,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10399280,
+              "fraction": 0.00452540945142356
+            },
+            {
+              "n_cells": 13,
+              "particles": 4873376,
+              "fraction": 0.030759375020519657
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 25,
+          "per_mpc3": 0.12174443437500002,
+          "fcoll": 0.0051361918449401855,
+          "cell_slope": 5.433112009800226,
+          "by_density": [
+            {
+              "n_cells": 9,
+              "particles": 1504560,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 42,
+              "particles": 10399280,
+              "fraction": 0.0018093560323407005
+            },
+            {
+              "n_cells": 13,
+              "particles": 4873376,
+              "fraction": 0.013821014426139087
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 606,
+          "per_mpc3": 2.9510850892500002,
+          "fcoll": 0.037837207317352295,
+          "cell_slope": 3.0824785556338936,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491569,
+              "fraction": 0.0031674820163519455
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359955,
+              "fraction": 0.017076168472198713
+            },
+            {
+              "n_cells": 15,
+              "particles": 5925692,
+              "fraction": 0.08170438153046092
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 236,
+          "per_mpc3": 1.1492674605000002,
+          "fcoll": 0.03014165163040161,
+          "cell_slope": 3.9979206375486855,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491569,
+              "fraction": 0.0013963089121754205
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359955,
+              "fraction": 0.01087003458750675
+            },
+            {
+              "n_cells": 15,
+              "particles": 5925692,
+              "fraction": 0.06941653396767837
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 64,
+          "per_mpc3": 0.311665752,
+          "fcoll": 0.018166780471801758,
+          "cell_slope": 4.909562429946649,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2491569,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 34,
+              "particles": 8359955,
+              "fraction": 0.003941169539788193
+            },
+            {
+              "n_cells": 15,
+              "particles": 5925692,
+              "fraction": 0.0458748109081606
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s41_n256_k40": {
+      "initial": {
+        "displacement": 0.01902284730270267,
+        "density": 0.08142539623731937
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 1812,
+          "per_mpc3": 8.824036603500002,
+          "fcoll": 0.06865167617797852,
+          "cell_slope": 2.4179524227527995,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 1700310,
+              "fraction": 0.016425240103275285
+            },
+            {
+              "n_cells": 41,
+              "particles": 10210187,
+              "fraction": 0.05164401004604519
+            },
+            {
+              "n_cells": 13,
+              "particles": 4866719,
+              "fraction": 0.12257970924559236
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 569,
+          "per_mpc3": 2.7709033263750005,
+          "fcoll": 0.04132610559463501,
+          "cell_slope": 3.483406765081348,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 1700310,
+              "fraction": 0.0046879686645376435
+            },
+            {
+              "n_cells": 41,
+              "particles": 10210187,
+              "fraction": 0.0255027650326091
+            },
+            {
+              "n_cells": 13,
+              "particles": 4866719,
+              "fraction": 0.08732330755073388
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 54,
+          "per_mpc3": 0.26296797825,
+          "fcoll": 0.010427713394165039,
+          "cell_slope": 5.508768306883578,
+          "by_density": [
+            {
+              "n_cells": 10,
+              "particles": 1700310,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 41,
+              "particles": 10210187,
+              "fraction": 0.0035376433360133366
+            },
+            {
+              "n_cells": 13,
+              "particles": 4866719,
+              "fraction": 0.02852599461772911
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 2545,
+          "per_mpc3": 12.393583419375002,
+          "fcoll": 0.11737293004989624,
+          "cell_slope": 1.8193066247538972,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2490549,
+              "fraction": 0.041629375691865526
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362896,
+              "fraction": 0.08876135730971664
+            },
+            {
+              "n_cells": 15,
+              "particles": 5923771,
+              "fraction": 0.1896104694121363
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 963,
+          "per_mpc3": 4.689595612125,
+          "fcoll": 0.08224338293075562,
+          "cell_slope": 2.53947923737554,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2490549,
+              "fraction": 0.018366231702327478
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362896,
+              "fraction": 0.053992181655732656
+            },
+            {
+              "n_cells": 15,
+              "particles": 5923771,
+              "fraction": 0.14898313928745727
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 146,
+          "per_mpc3": 0.7109874967500001,
+          "fcoll": 0.033421993255615234,
+          "cell_slope": 4.343024653796735,
+          "by_density": [
+            {
+              "n_cells": 15,
+              "particles": 2490549,
+              "fraction": 0.001636185435420062
+            },
+            {
+              "n_cells": 34,
+              "particles": 8362896,
+              "fraction": 0.011720939731882353
+            },
+            {
+              "n_cells": 15,
+              "particles": 5923771,
+              "fraction": 0.07742230413701003
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s42_n192_k40": {
+      "initial": {
+        "displacement": 0.01761879197821667,
+        "density": 0.051055317918545576
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 325,
+          "per_mpc3": 1.5826776468750001,
+          "fcoll": 0.014214127152054399,
+          "cell_slope": 4.214198572733682,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808040,
+              "fraction": 0.0013625563090936092
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383028,
+              "fraction": 0.009215318724863268
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886820,
+              "fraction": 0.03132996258254629
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 111,
+          "per_mpc3": 0.5405452886250001,
+          "fcoll": 0.009439115171079282,
+          "cell_slope": 4.929180698825158,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808040,
+              "fraction": 0.00020296024949259937
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383028,
+              "fraction": 0.00574967807643483
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886820,
+              "fraction": 0.02196499931101006
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 21,
+          "per_mpc3": 0.10226532487500001,
+          "fcoll": 0.004193906430844907,
+          "cell_slope": 5.121383010416265,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808040,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 41,
+              "particles": 4383028,
+              "fraction": 0.002371876246284532
+            },
+            {
+              "n_cells": 12,
+              "particles": 1886820,
+              "fraction": 0.010222490751635026
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 624,
+          "per_mpc3": 3.0387410820000005,
+          "fcoll": 0.03665373060438368,
+          "cell_slope": 3.3239234706059966,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899417,
+              "fraction": 0.0031498181599858574
+            },
+            {
+              "n_cells": 37,
+              "particles": 3870017,
+              "fraction": 0.020807918931622264
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308454,
+              "fraction": 0.07627225840324303
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 259,
+          "per_mpc3": 1.2612723401250001,
+          "fcoll": 0.028886724401403358,
+          "cell_slope": 3.5463931448487482,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899417,
+              "fraction": 0.0021569527816352146
+            },
+            {
+              "n_cells": 37,
+              "particles": 3870017,
+              "fraction": 0.014998383728030135
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308454,
+              "fraction": 0.06258430967218753
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 50,
+          "per_mpc3": 0.24348886875000003,
+          "fcoll": 0.01517288773148148,
+          "cell_slope": 4.315739893924575,
+          "by_density": [
+            {
+              "n_cells": 13,
+              "particles": 899417,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 37,
+              "particles": 3870017,
+              "fraction": 0.007128909252853411
+            },
+            {
+              "n_cells": 14,
+              "particles": 2308454,
+              "fraction": 0.03456988963176221
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s42_n192_k40": {
+      "initial": {
+        "displacement": 0.017980137059347104,
+        "density": 0.08085150898873597
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 1835,
+          "per_mpc3": 8.936041483125,
+          "fcoll": 0.06868277655707465,
+          "cell_slope": 2.6421385290999932,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808596,
+              "fraction": 0.021152714087133748
+            },
+            {
+              "n_cells": 40,
+              "particles": 4241716,
+              "fraction": 0.05364550573400011
+            },
+            {
+              "n_cells": 13,
+              "particles": 2027576,
+              "fraction": 0.1190959056528584
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 600,
+          "per_mpc3": 2.921866425,
+          "fcoll": 0.04151591548213252,
+          "cell_slope": 3.579701309760158,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808596,
+              "fraction": 0.006173663980529214
+            },
+            {
+              "n_cells": 40,
+              "particles": 4241716,
+              "fraction": 0.029185122247694095
+            },
+            {
+              "n_cells": 13,
+              "particles": 2027576,
+              "fraction": 0.08140656626434718
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 46,
+          "per_mpc3": 0.22400975925000002,
+          "fcoll": 0.008808418556495948,
+          "cell_slope": 4.428999243917024,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 808596,
+              "fraction": 0.0006319595941607428
+            },
+            {
+              "n_cells": 40,
+              "particles": 4241716,
+              "fraction": 0.005076247443251741
+            },
+            {
+              "n_cells": 13,
+              "particles": 2027576,
+              "fraction": 0.01987693679546414
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 87.71671991266004,
+          "halos": 2524,
+          "per_mpc3": 12.291318094500001,
+          "fcoll": 0.11811404758029515,
+          "cell_slope": 1.9519277289831283,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 983018,
+              "fraction": 0.03975512147285197
+            },
+            {
+              "n_cells": 36,
+              "particles": 3784618,
+              "fraction": 0.09461641835450764
+            },
+            {
+              "n_cells": 14,
+              "particles": 2310252,
+              "fraction": 0.18994940811651717
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 263.1501597379801,
+          "halos": 1009,
+          "per_mpc3": 4.9136053713750005,
+          "fcoll": 0.08455997043185765,
+          "cell_slope": 2.742930943408762,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 983018,
+              "fraction": 0.017522568254090973
+            },
+            {
+              "n_cells": 36,
+              "particles": 3784618,
+              "fraction": 0.06139377871161634
+            },
+            {
+              "n_cells": 14,
+              "particles": 2310252,
+              "fraction": 0.1510350386018495
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 877.1671991266004,
+          "halos": 140,
+          "per_mpc3": 0.6817688325000001,
+          "fcoll": 0.03106209083839699,
+          "cell_slope": 3.9545049012083227,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 983018,
+              "fraction": 0.0020498098712332835
+            },
+            {
+              "n_cells": 36,
+              "particles": 3784618,
+              "fraction": 0.016901309458444685
+            },
+            {
+              "n_cells": 14,
+              "particles": 2310252,
+              "fraction": 0.06660485522791453
+            }
+          ]
+        }
+      ]
+    },
+    "PL_s42_n256_k40": {
+      "initial": {
+        "displacement": 0.01761879197821667,
+        "density": 0.051055317918545576
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 344,
+          "per_mpc3": 1.675203417,
+          "fcoll": 0.015138983726501465,
+          "cell_slope": 4.169503581838308,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1915094,
+              "fraction": 0.0013377933406924151
+            },
+            {
+              "n_cells": 41,
+              "particles": 10389750,
+              "fraction": 0.00989484828797613
+            },
+            {
+              "n_cells": 12,
+              "particles": 4472372,
+              "fraction": 0.03323135910876823
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 119,
+          "per_mpc3": 0.579503507625,
+          "fcoll": 0.010235965251922607,
+          "cell_slope": 4.704734049156522,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1915094,
+              "fraction": 0.0002046896914720635
+            },
+            {
+              "n_cells": 41,
+              "particles": 10389750,
+              "fraction": 0.006384946702278688
+            },
+            {
+              "n_cells": 12,
+              "particles": 4472372,
+              "fraction": 0.023477698187896714
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 22,
+          "per_mpc3": 0.10713510225000002,
+          "fcoll": 0.004450201988220215,
+          "cell_slope": 4.926458964243246,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1915094,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 41,
+              "particles": 10389750,
+              "fraction": 0.0030615751100844584
+            },
+            {
+              "n_cells": 12,
+              "particles": 4472372,
+              "fraction": 0.009581716368853039
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 633,
+          "per_mpc3": 3.082569078375,
+          "fcoll": 0.03762871026992798,
+          "cell_slope": 3.1711304112880194,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328593,
+              "fraction": 0.003516286444217603
+            },
+            {
+              "n_cells": 36,
+              "particles": 8978133,
+              "fraction": 0.021826141359233595
+            },
+            {
+              "n_cells": 14,
+              "particles": 5470490,
+              "fraction": 0.0780842301146698
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 261,
+          "per_mpc3": 1.2710118948750002,
+          "fcoll": 0.02961254119873047,
+          "cell_slope": 3.6015432227453004,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328593,
+              "fraction": 0.0026638403533807754
+            },
+            {
+              "n_cells": 36,
+              "particles": 8978133,
+              "fraction": 0.01538092607895205
+            },
+            {
+              "n_cells": 14,
+              "particles": 5470490,
+              "fraction": 0.0644404797376469
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 52,
+          "per_mpc3": 0.2532284235,
+          "fcoll": 0.015860557556152344,
+          "cell_slope": 4.524865764450044,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2328593,
+              "fraction": 0.0
+            },
+            {
+              "n_cells": 36,
+              "particles": 8978133,
+              "fraction": 0.0070019011747765375
+            },
+            {
+              "n_cells": 14,
+              "particles": 5470490,
+              "fraction": 0.03715060259684233
+            }
+          ]
+        }
+      ]
+    },
+    "BT10_s42_n256_k40": {
+      "initial": {
+        "displacement": 0.017980137059347104,
+        "density": 0.08085150898873597
+      },
+      "z10": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 1821,
+          "per_mpc3": 8.867864599875,
+          "fcoll": 0.06809204816818237,
+          "cell_slope": 2.604461661823606,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916275,
+              "fraction": 0.02075276252103691
+            },
+            {
+              "n_cells": 40,
+              "particles": 10055796,
+              "fraction": 0.0535343994647465
+            },
+            {
+              "n_cells": 13,
+              "particles": 4805145,
+              "fraction": 0.11743579017906848
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 587,
+          "per_mpc3": 2.8585593191250003,
+          "fcoll": 0.04095470905303955,
+          "cell_slope": 3.534967504564416,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916275,
+              "fraction": 0.006281457515231373
+            },
+            {
+              "n_cells": 40,
+              "particles": 10055796,
+              "fraction": 0.02880557640588572
+            },
+            {
+              "n_cells": 13,
+              "particles": 4805145,
+              "fraction": 0.08020694484765808
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 45,
+          "per_mpc3": 0.21913998187500003,
+          "fcoll": 0.00871354341506958,
+          "cell_slope": 4.656329282783609,
+          "by_density": [
+            {
+              "n_cells": 11,
+              "particles": 1916275,
+              "fraction": 0.0006872708770922754
+            },
+            {
+              "n_cells": 40,
+              "particles": 10055796,
+              "fraction": 0.004766504809763444
+            },
+            {
+              "n_cells": 13,
+              "particles": 4805145,
+              "fraction": 0.02017441721321625
+            }
+          ]
+        }
+      ],
+      "z8": [
+        {
+          "mass": 100000000.0,
+          "particles_at_cut": 207.92111387109892,
+          "halos": 2524,
+          "per_mpc3": 12.291318094500001,
+          "fcoll": 0.11720174551010132,
+          "cell_slope": 1.9570818497399887,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2330394,
+              "fraction": 0.03941779802042058
+            },
+            {
+              "n_cells": 36,
+              "particles": 8971544,
+              "fraction": 0.09365946374447921
+            },
+            {
+              "n_cells": 14,
+              "particles": 5475278,
+              "fraction": 0.1888835598849958
+            }
+          ]
+        },
+        {
+          "mass": 300000000.0,
+          "particles_at_cut": 623.7633416132968,
+          "halos": 994,
+          "per_mpc3": 4.840558710750001,
+          "fcoll": 0.08329778909683228,
+          "cell_slope": 2.6909433899437607,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2330394,
+              "fraction": 0.01774420977740245
+            },
+            {
+              "n_cells": 36,
+              "particles": 8971544,
+              "fraction": 0.05995913300988102
+            },
+            {
+              "n_cells": 14,
+              "particles": 5475278,
+              "fraction": 0.14944044850325408
+            }
+          ]
+        },
+        {
+          "mass": 1000000000.0,
+          "particles_at_cut": 2079.2111387109894,
+          "halos": 136,
+          "per_mpc3": 0.6622897230000001,
+          "fcoll": 0.030494272708892822,
+          "cell_slope": 3.8657620961857053,
+          "by_density": [
+            {
+              "n_cells": 14,
+              "particles": 2330394,
+              "fraction": 0.002853165602039827
+            },
+            {
+              "n_cells": 36,
+              "particles": 8971544,
+              "fraction": 0.01599055859281301
+            },
+            {
+              "n_cells": 14,
+              "particles": 5475278,
+              "fraction": 0.06602404480649202
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

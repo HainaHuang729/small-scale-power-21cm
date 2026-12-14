@@ -1,0 +1,278 @@
+{
+  "lf": {
+    "file": "pl_lf_only_chain.npz",
+    "sha256": "700e1da5819baddd752fd8efd9d0c5bf7a7cef4481b8c28d3ccedbe2cba4b542",
+    "burnin": 2000,
+    "thin": 10,
+    "shape": [
+      2000,
+      2,
+      64,
+      4
+    ],
+    "shown_columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "params": {
+      "F_STAR10": {
+        "rank_rhat": 1.0010176340521044,
+        "folded_rhat": 1.000928626448881,
+        "bulk_ess": 151481.2,
+        "iat": 1.55,
+        "tail_ess": 176476.8
+      },
+      "ALPHA_STAR": {
+        "rank_rhat": 0.9999351800732263,
+        "folded_rhat": 1.0008284938544005,
+        "bulk_ess": 173969.3,
+        "iat": 1.38,
+        "tail_ess": 190390.9
+      },
+      "M_TURN": {
+        "rank_rhat": 0.999811382035381,
+        "folded_rhat": 0.9999174837901251,
+        "bulk_ess": 141631.3,
+        "iat": 1.66,
+        "tail_ess": 161431.1
+      },
+      "t_STAR": {
+        "rank_rhat": 1.0010381075632024,
+        "folded_rhat": 1.0011138436559353,
+        "bulk_ess": 144277.9,
+        "iat": 1.62,
+        "tail_ess": 183757.6
+      }
+    },
+    "max_Rhat": 1.0011138436559353,
+    "status": "Legacy comparison only. No v4 gate or free-spectrum inference."
+  },
+  "non21": {
+    "file": "pl_lf_tau_xhi_chain.npz",
+    "sha256": "b044454c3d6b863ee0f7373a8330d436250e9ad696cbf29f3715373e82914bcf",
+    "burnin": 2000,
+    "thin": 10,
+    "shape": [
+      2000,
+      2,
+      64,
+      6
+    ],
+    "shown_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "params": {
+      "F_STAR10": {
+        "rank_rhat": 1.000307601135905,
+        "folded_rhat": 0.9998618639203193,
+        "bulk_ess": 84858.8,
+        "iat": 2.72,
+        "tail_ess": 97150.0
+      },
+      "ALPHA_STAR": {
+        "rank_rhat": 1.001577627868297,
+        "folded_rhat": 0.9996184029184512,
+        "bulk_ess": 80260.7,
+        "iat": 2.82,
+        "tail_ess": 117084.7
+      },
+      "M_TURN": {
+        "rank_rhat": 1.0003248982748307,
+        "folded_rhat": 1.0004003331935074,
+        "bulk_ess": 74732.0,
+        "iat": 3.09,
+        "tail_ess": 94581.3
+      },
+      "t_STAR": {
+        "rank_rhat": 1.0016510967896357,
+        "folded_rhat": 1.00037020042286,
+        "bulk_ess": 80030.5,
+        "iat": 2.91,
+        "tail_ess": 96641.5
+      },
+      "F_ESC10": {
+        "rank_rhat": 1.0024005605937936,
+        "folded_rhat": 0.9998355035292388,
+        "bulk_ess": 72428.4,
+        "iat": 3.05,
+        "tail_ess": 83546.8
+      },
+      "ALPHA_ESC": {
+        "rank_rhat": 1.0006911593416434,
+        "folded_rhat": 1.0025858912361116,
+        "bulk_ess": 78092.4,
+        "iat": 2.91,
+        "tail_ess": 101941.5
+      }
+    },
+    "max_Rhat": 1.0025858912361116,
+    "status": "Legacy comparison only. No v4 gate or free-spectrum inference."
+  },
+  "pl21": {
+    "file": "hera272_pl_kp10_ms0p968_80k_chain.npz",
+    "sha256": "e1ce8b680fb3b16c2d080850db0aa67efbdd0118c0a592c106c9d8e7dbea5f19",
+    "burnin": 8000,
+    "thin": 20,
+    "shape": [
+      4000,
+      2,
+      64,
+      8
+    ],
+    "shown_columns": [
+      0,
+      1,
+      4,
+      5,
+      2,
+      3
+    ],
+    "params": {
+      "F_STAR10": {
+        "rank_rhat": 1.0013334898073707,
+        "folded_rhat": 1.0000747300051356,
+        "bulk_ess": 50842.2,
+        "iat": 9.33,
+        "tail_ess": 23151.5
+      },
+      "ALPHA_STAR": {
+        "rank_rhat": 1.0030495847586958,
+        "folded_rhat": 1.0000483883477274,
+        "bulk_ess": 92647.9,
+        "iat": 5.06,
+        "tail_ess": 109377.4
+      },
+      "F_ESC10": {
+        "rank_rhat": 1.0019774130640007,
+        "folded_rhat": 1.0000819102109177,
+        "bulk_ess": 47343.1,
+        "iat": 9.85,
+        "tail_ess": 19903.1
+      },
+      "ALPHA_ESC": {
+        "rank_rhat": 1.0014548019831482,
+        "folded_rhat": 1.000049139949652,
+        "bulk_ess": 76688.9,
+        "iat": 6.17,
+        "tail_ess": 41468.0
+      },
+      "M_TURN": {
+        "rank_rhat": 1.0016269400307125,
+        "folded_rhat": 0.9998469216513627,
+        "bulk_ess": 81101.3,
+        "iat": 5.83,
+        "tail_ess": 55906.3
+      },
+      "t_STAR": {
+        "rank_rhat": 1.0038799442853263,
+        "folded_rhat": 1.0003056428630133,
+        "bulk_ess": 50900.2,
+        "iat": 9.31,
+        "tail_ess": 24553.6
+      },
+      "L_X": {
+        "rank_rhat": 1.000153988989018,
+        "folded_rhat": 0.9998024179043186,
+        "bulk_ess": 98291.5,
+        "iat": 4.77,
+        "tail_ess": 115570.7
+      },
+      "NU_X_THRESH": {
+        "rank_rhat": 1.0002852757357086,
+        "folded_rhat": 1.0018148026354803,
+        "bulk_ess": 93290.7,
+        "iat": 5.16,
+        "tail_ess": 56816.4
+      }
+    },
+    "max_Rhat": 1.0038799442853263,
+    "status": "Legacy comparison only. No v4 gate or free-spectrum inference."
+  },
+  "bt10": {
+    "file": "hera272_bt_kp10_ms2p5_80k_chain.npz",
+    "sha256": "3e7c9acfb666613ee9f601ea006ed8d8185d3c18afeebdccb59a5b6a3a5f050d",
+    "burnin": 8000,
+    "thin": 20,
+    "shape": [
+      4000,
+      2,
+      64,
+      8
+    ],
+    "shown_columns": [
+      0,
+      1,
+      4,
+      5,
+      2,
+      3
+    ],
+    "params": {
+      "F_STAR10": {
+        "rank_rhat": 1.0039777191594401,
+        "folded_rhat": 1.0004407907809807,
+        "bulk_ess": 38205.6,
+        "iat": 12.31,
+        "tail_ess": 29287.6
+      },
+      "ALPHA_STAR": {
+        "rank_rhat": 0.9999913301632225,
+        "folded_rhat": 1.0020752165955367,
+        "bulk_ess": 66739.6,
+        "iat": 6.59,
+        "tail_ess": 124574.4
+      },
+      "F_ESC10": {
+        "rank_rhat": 1.0030355304186256,
+        "folded_rhat": 1.0024620911023014,
+        "bulk_ess": 39014.5,
+        "iat": 11.97,
+        "tail_ess": 22030.5
+      },
+      "ALPHA_ESC": {
+        "rank_rhat": 1.0012230329827898,
+        "folded_rhat": 1.0006394030333667,
+        "bulk_ess": 65822.0,
+        "iat": 6.99,
+        "tail_ess": 77981.1
+      },
+      "M_TURN": {
+        "rank_rhat": 1.0001748020011654,
+        "folded_rhat": 1.0009097722771076,
+        "bulk_ess": 69725.3,
+        "iat": 6.67,
+        "tail_ess": 82880.3
+      },
+      "t_STAR": {
+        "rank_rhat": 1.00259682757155,
+        "folded_rhat": 1.0005422955749244,
+        "bulk_ess": 36578.0,
+        "iat": 12.76,
+        "tail_ess": 27297.0
+      },
+      "L_X": {
+        "rank_rhat": 1.000552148233925,
+        "folded_rhat": 1.00076431647216,
+        "bulk_ess": 63865.8,
+        "iat": 7.03,
+        "tail_ess": 76949.7
+      },
+      "NU_X_THRESH": {
+        "rank_rhat": 0.9999742604966921,
+        "folded_rhat": 0.9998793251697675,
+        "bulk_ess": 80766.9,
+        "iat": 5.99,
+        "tail_ess": 70160.3
+      }
+    },
+    "max_Rhat": 1.0039777191594401,
+    "status": "Legacy comparison only. No v4 gate or free-spectrum inference."
+  }
+}

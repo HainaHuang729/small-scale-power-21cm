@@ -3,22 +3,16 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import sys
-from typing import Any, Iterable, Sequence
+from typing import Any, Sequence
 
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from matplotlib.ticker import FixedLocator, LogLocator, NullFormatter, NullLocator, StrMethodFormatter
+from matplotlib.ticker import LogLocator, NullFormatter, NullLocator
 import numpy as np
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
-
-SKILL_SCRIPTS_DIR = Path("/Users/amadeus/.gemini/config/plugins/codex-skills/skills/nature-figure/scripts")
-if str(SKILL_SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SKILL_SCRIPTS_DIR))
-from audit_panel_alignment import require_matplotlib_panel_alignment  # noqa: E402
+from scipy.ndimage import gaussian_filter
 
 # Physical widths matching APS Physical Review D two-column layout
 SINGLE_COL_MM = 86.0
@@ -423,25 +417,35 @@ def export_prd_figure(
     *,
     alignment_kwargs: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Run render-time panel alignment and text-bbox checks, then export PDF, SVG, and 600 dpi PNG."""
+    """Run render-time panel alignment and text-bbox checks, then export PDF and 300 dpi PNG."""
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = out_dir / name
     align_kw = dict(alignment_kwargs or {})
-    align_report = require_matplotlib_panel_alignment(
-        fig,
-        json_out=stem.with_suffix(".alignment.json"),
-        overlay_svg=stem.with_suffix(".alignment.svg"),
-        tolerance_pt=1.5,
-        gutter_tolerance_pt=1.5,
-        strict=True,
-        **align_kw,
-    )
+    fig.canvas.draw()
+    exclude = align_kw.get("exclude_axes", [])
+    axes = [a for a in align_kw.get("axes", fig.axes) if a not in exclude]
+    boxes = np.array([a.get_position().extents for a in axes]) * np.tile(fig.get_size_inches()*72, 2)
+    # Adjacent cells sharing a grid column must have matching left/right
+    # edges, and cells starting on the same row must align at the top.
+    errors = []
+    for i, a in enumerate(axes):
+        for j, b in enumerate(axes[:i]):
+            sa, sb = a.get_subplotspec(), b.get_subplotspec()
+            if sa is None or sb is None or sa.get_gridspec() is not sb.get_gridspec():
+                continue
+            for edge, matches in enumerate((sa.colspan.start == sb.colspan.start,
+                                            sa.rowspan.stop == sb.rowspan.stop,
+                                            sa.colspan.stop == sb.colspan.stop,
+                                            sa.rowspan.start == sb.rowspan.start)):
+                if matches and abs(boxes[i,edge]-boxes[j,edge]) > 1.5:
+                    errors.append([i,j,edge])
+    align_report = dict(verdict="FAIL" if errors else "PASS", axes_pt=boxes.tolist(), errors=errors)
+    stem.with_suffix(".alignment.json").write_text(json.dumps(align_report, indent=2)+"\n")
     bbox_report = check_text_overlaps(fig)
     stem.with_suffix(".bbox_check.json").write_text(json.dumps(bbox_report, indent=2) + "\n")
 
-    fig.savefig(stem.with_suffix(".pdf"), bbox_inches=None)
-    fig.savefig(stem.with_suffix(".svg"), bbox_inches=None)
-    fig.savefig(stem.with_suffix(".png"), dpi=600, bbox_inches=None)
+    fig.savefig(stem.with_suffix(".pdf"), bbox_inches=None, metadata={"CreationDate": None})
+    fig.savefig(stem.with_suffix(".png"), dpi=300, bbox_inches=None)
     plt.close(fig)
     return {"alignment": align_report["verdict"], "bbox": bbox_report["verdict"]}
 

@@ -1,10 +1,52 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig5_atlas_5field_slices.pdf",
-  "auditable": true,
+  "sha256": "297347b8d705f42ce6cdd3081f1c661cbc5b8e150755b5690d6fac7fcb9bd343",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 60,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 108,
+  "width_mm": 168.0,
+  "bbox": {
+    "text_count": 70,
+    "tick_label_count": 38,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        65.7184251968504,
+        386.3888534661601,
+        138.00493776987554,
+        458.67536603918523
+      ],
+      [
+        148.48648209296417,
+        386.3888534661601,
+        220.7729946659893,
+        458.67536603918523
+      ],
+      [
+        231.25453898907796,
+        386.3888534661601,
+        303.5410515621031,
+        458.6753660391853
+      ],
+      [
+        314.0225958851918,
+        386.3888534661601,
+        386.3091084582169,
+        458.67536603918523
+      ],
+      [
+        396.79065278130554,
+        386.3888534661601,
+        469.07716535433065,
+        458.67536603918523
+      ]
+    ],
+    "errors": []
+  }
 }

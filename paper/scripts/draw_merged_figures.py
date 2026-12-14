@@ -1,20 +1,11 @@
-"""Generate streamlined physics-first Figs. 8 and 9 for the merged Track A+B PRD manuscript:
-- Fig. 8 (168 mm): End-to-end surrogate validation summary
-    (a) A3 56-run direct-21cmFAST posterior validation vs 100k prior validation
-    (b) 10D psx_8seed_ft HERA-272 benchmark & 16-draw native-21cmFAST closed-loop audit
-- Fig. 9 (168 mm): Full 10D Joint HERA-272 constraints on (k_p, m_s) & reconstructed P_lin(k)/P_PL(k)
-    (a) 3-model 10D (k_p, m_s) contours (PL_10D, BT10_10D, BT3_10D): native log-uniform k_p filled + uniform k_p (w=k_p) 68% outline
-    (b) Reconstructed physical linear matter power ratio log10[P_lin(k)/P_PL(k)] over k in [1, 30] h/Mpc
-"""
+"""Plot surrogate validation and provisional conditional posterior projections."""
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 from matplotlib.ticker import FixedLocator
 import numpy as np
 
@@ -35,23 +26,15 @@ from style_prd import (
     apply_prd_style,
     export_prd_figure,
     format_box_axes,
-    hpd_levels_2d,
     panel_header,
 )
 
-BASE = Path("/Users/amadeus/Documents/ChatGPT/论文")
-OUT_DIR = BASE / "output/merged_ab_prd_manuscript/figures"
-QA_DIR = BASE / "output/merged_ab_prd_manuscript/qa"
-
-ARCHIVE_DIR = BASE / "output/ps_models_and_chains_20261126"
-JOINT_VAL_JSON = BASE / "output/park_figure_examples/joint_sampling_validation.json"
-A3_JSON = BASE / "output/park_figure_examples/review_blockers_20261121/a3_summary.json"
-BLIND_V3_JSON = QA_DIR / "blind_test_240_v4_report.json"
-PHYSICS_JSON = QA_DIR / "mf10d_physics_summary.json"
-
-PL_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_pl_v3_norm.npz"
-BT10_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt10_v3_norm.npz"
-BT3_10D_CHAIN = ARCHIVE_DIR / "chains/chain_mf10d_bt3_v3_norm.npz"
+from products import ROOT, QA, INPUTS, OUTPUT
+OUT_DIR = OUTPUT / "figures"
+JOINT_VAL_JSON = ROOT / "validation/joint_sampling_validation.json"
+A3_JSON = ROOT / "validation/review_blockers_20261121/a3_summary.json"
+BLIND_V3_JSON = QA / "blind_test_240_v4_report.json"
+PHYSICS_JSON = QA / "mf10d_physics_summary.json"
 
 # Distinct colorblind-safe accent for BT10_10D (deep teal-green, clearly separated from Navy and Amber)
 BT10_COL = "#1b7f6e"
@@ -61,7 +44,7 @@ AMBER_FILL_68 = "#e8b48a"
 AMBER_FILL_95 = "#f7e3d2"
 
 
-def draw_fig8_validation_summary() -> dict[str, str]:
+def draw_fig1_emulation_validation() -> dict[str, str]:
     """Fig. 1 (168 mm): A3 posterior direct-21cmFAST validation + 264-box (132 2-IC families) blind & closed-loop audit."""
     jval = json.loads(JOINT_VAL_JSON.read_text())["validation"]["100000_matched"]["joint_history_logL"]
     a3 = json.loads(A3_JSON.read_text())
@@ -198,10 +181,20 @@ def draw_fig8_validation_summary() -> dict[str, str]:
     )
 
 
-def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
+def draw_fig7_10d_kpms_and_pk() -> dict[str, str]:
     """Fig. 7 (168 mm): Full 10D Joint HERA-272 (k_p, m_s) contours + fixed-sigma8 P_lin(k)/P_PL(k)."""
     from compute_10d_dual_prior import NORM_CALC
     phys = json.loads(PHYSICS_JSON.read_text())
+    for key in ("pl_10d","bt10_10d","bt3_10d"):
+        if phys[key].get("convergence",{}).get("chain_gate_pass") is not True:
+            raise ValueError(f"Missing or failed conditional chain diagnostics for {key}")
+    with np.load(INPUTS / "kpms.npz") as archive:
+        contours = dict(archive)
+    for tag in ("pl_10d", "bt10_10d", "bt3_10d"):
+        if str(contours[tag + "_sha256"]) != phys[tag]["chain_sha256"]:
+            raise ValueError(f"Chain summary and contour inputs differ for {tag}")
+    def density(key, prior):
+        return [contours[f"{key}_{prior}_{n}"] for n in range(4)]
 
     fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 98.0 * MM_TO_IN))
     gs = gridspec.GridSpec(
@@ -214,26 +207,14 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     ax_b = fig.add_subplot(gs[0, 1])
 
     model_specs = [
-        ("pl_10d", PL_10D_CHAIN, r"PL ($m_s = 0.968$)", NAVY, BAND_68, BAND_95, None, 0.968),
-        ("bt10_10d", BT10_10D_CHAIN, "BT10 (10, 2.5)", BT10_COL, TEAL_FILL_68, TEAL_FILL_95, 10.0, 2.5),
-        ("bt3_10d", BT3_10D_CHAIN, "BT3 (3, 2.0)", AMBER, AMBER_FILL_68, AMBER_FILL_95, 3.0, 2.0),
+        ("pl_10d", r"PL ($m_s = 0.968$)", NAVY, BAND_68, BAND_95, None, 0.968),
+        ("bt10_10d", "BT10 (10, 2.5)", BT10_COL, TEAL_FILL_68, TEAL_FILL_95, 10.0, 2.5),
+        ("bt3_10d", "BT3 (3, 2.0)", AMBER, AMBER_FILL_68, AMBER_FILL_95, 3.0, 2.0),
     ]
 
     # Panel (a): 10D Joint (k_p, m_s) contours (native log-uniform k_p filled + uniform k_p w=k_p 68% outline)
-    for key, path, _, col, fill68, fill95, truth_kp, truth_ms in model_specs:
-        if not path.exists():
-            continue
-        ch = np.load(path)
-        burn_idx = int(ch["burnin"]) // int(ch["thin"])
-        samples = ch["chain"][burn_idx:].reshape(-1, 10)
-        kp = samples[:, 8]
-        lkp = np.log10(kp)
-        ms = samples[:, 9]
-
-        # Native chain = log-uniform k_p prior
-        xc, yc, dens, lvls = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.20
-        )
+    for key, _, col, fill68, fill95, truth_kp, truth_ms in model_specs:
+        xc, yc, dens, lvls = density(key, "log")
         kp_grid = 10.0 ** xc
         top_lvl = float(np.max(dens)) * 1.05 + 1e-12
         ax_a.contourf(kp_grid, yc, dens, levels=[lvls[0], lvls[1], top_lvl], colors=[fill95, fill68], alpha=0.46, zorder=1.8)
@@ -241,9 +222,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
         ax_a.contour(kp_grid, yc, dens, levels=[lvls[1]], colors=[col], linewidths=1.35, linestyles=["-"], zorder=2.7)
 
         # Reweighted w = k_p => uniform k_p prior (68% outline)
-        xc_u, yc_u, dens_u, lvls_u = hpd_levels_2d(
-            lkp, ms, bounds_x=(0.0, np.log10(30.0)), bounds_y=(0.5, 4.0), bins=60, sigma=2.20, weights=kp
-        )
+        xc_u, yc_u, dens_u, lvls_u = density(key, "linear")
         ax_a.contour(10.0 ** xc_u, yc_u, dens_u, levels=[lvls_u[1]], colors=[col], linewidths=1.10, linestyles=[":"], zorder=3.2)
         if truth_kp is not None:
             ax_a.plot(truth_kp, truth_ms, marker="*", ms=7.2, mfc=col, mec="white", mew=0.45, ls="none", zorder=4.8)
@@ -259,17 +238,14 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
     ax_a.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{int(x)}"))
     ax_a.set_xlabel(r"Break wavenumber $k_p\ (h\,\mathrm{Mpc}^{-1})$", labelpad=3)
     ax_a.set_ylabel(r"Small-scale slope $m_s$", labelpad=3)
-    panel_header(ax_a, "(a)", r"10D joint $(k_p, m_s)$ posteriors")
+    panel_header(ax_a, "(a)", r"Conditional mocks (provisional)")
     format_box_axes(ax_a, top_ticks=True, right_ticks=True, minor_x=True, minor_y=False, tick_size=8.2)
 
     # Panel (b): Reconstructed physical matter power ratio log10[P_lin(k)/P_PL(k)]
-    ax_b.axvspan(1.0, 3.0, color="#edf1f5", lw=0, zorder=0.4)
-    ax_b.axvspan(5.0, 10.0, color="#f5efe8", lw=0, zorder=0.4)
+    ax_b.axvspan(np.pi*512/(250*.678), 30.0, color="#f5efe8", lw=0, zorder=0.4)
     ax_b.axhline(0.0, color=SLATE, ls="--", lw=0.85, alpha=0.85, zorder=1.2)
 
-    for key, _, _, col, fill68, _, truth_kp, truth_ms in model_specs:
-        if key not in phys:
-            continue
+    for key, _, col, fill68, _, truth_kp, truth_ms in model_specs:
         pc = phys[key]["log_uniform_kp_native"]["pk_curve"]
         kk = np.asarray(pc["k_h_Mpc"], dtype=float)
         q16 = np.asarray(pc["q16"], dtype=float)
@@ -285,8 +261,7 @@ def draw_fig9_10d_kpms_and_pk() -> dict[str, str]:
         ax_b.plot(kk, q50, color=col, lw=1.40, ls="-", zorder=3.0)
         ax_b.plot(kk, truth_curve, color=col, lw=1.15, ls="--", zorder=3.6)
 
-    ax_b.text(1.65, 1.33, r"Ly$\alpha$", fontsize=8.4, color=SLATE, ha="center", va="top")
-    ax_b.text(7.1, 1.33, "UV LF", fontsize=8.4, color=SLATE, ha="center", va="top")
+    ax_b.text(16.9, 1.39, "Above IC Nyquist", fontsize=8.4, color=SLATE, ha="center", va="top")
     ax_b.set_xscale("log")
     ax_b.set(
         xlim=(1.0, 30.0),
@@ -333,8 +308,8 @@ def main() -> None:
     apply_prd_style()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     res = {
-        "fig8_validation_summary": draw_fig8_validation_summary(),
-        "fig9_10d_kpms_and_pk": draw_fig9_10d_kpms_and_pk(),
+        "fig1_emulation_validation": draw_fig1_emulation_validation(),
+        "fig7_10d_kpms_and_pk": draw_fig7_10d_kpms_and_pk(),
     }
     print(json.dumps(res, indent=2))
 

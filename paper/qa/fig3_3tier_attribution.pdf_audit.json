@@ -1,10 +1,28 @@
 {
-  "pdf": "/Users/amadeus/Documents/ChatGPT/论文/output/merged_ab_prd_manuscript/figures/fig3_3tier_attribution.pdf",
-  "auditable": true,
+  "sha256": "7baf831c7c66f773665c8c98241bf116cbbf53298e2fc9115d316e89232092fc",
   "minimum_required_pt": 7.0,
   "minimum_found_pt": 7.0,
-  "text_run_count": 26,
-  "below_minimum_count": 0,
-  "below_minimum": [],
-  "warnings": []
+  "spans": 35,
+  "width_mm": 86.0,
+  "bbox": {
+    "text_count": 20,
+    "tick_label_count": 14,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        39.00472440944882,
+        39.98267716535433,
+        231.59055118110237,
+        194.75433070866143
+      ]
+    ],
+    "errors": []
+  }
 }
