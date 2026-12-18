@@ -58,7 +58,7 @@
     "width": "wide",
     "filename": "fig8_supp_systematics.pdf",
     "label": "fig:supp_sys",
-    "caption": "\\textbf{Native simulation checks.} (a) Per-redshift errors for 12 BT10 and 12 BT3 families, each with two ICs. (b) Template distances after changing resolution or volume. (c) Fraction of the uncapped distance retained when growth of the spectral enhancement saturates above $k_{\\max}$. (d) Distances for four additional templates in all 272 bins and in the $z=10$ slice. The dashed guide at five has no assigned confidence level.",
+    "caption": "\\textbf{Native simulation checks.} (a) Per-redshift errors for 12 BT10 and 12 BT3 families, each with two ICs. (b) Template distances after changing resolution or volume. (c) Fraction of the uncapped distance remaining when growth of the spectral enhancement saturates above $k_{\\max}$. (d) Distances for four additional templates in all 272 bins and in the $z=10$ slice. The dashed guide at five has no assigned confidence level.",
     "sha256": "fc65c82de790c000774c3f9a3e4042165d3a869f706cb440419421a821be0b5c",
     "receipt_sha256": "666e0e2c3e8f40db6d8c831d3323fcd36d6af54cf2c878762a1c6799f5294ffa"
   }
