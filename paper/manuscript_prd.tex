@@ -199,6 +199,17 @@ At $z=10$, the single bin in Fig.~\ref{fig:atlas_ps}c gives $S_B=0.79,1.26$ for 
 
 \figwide{fig7_10d_kpms_and_pk.pdf}{\textbf{Conditional mock recovery in ten dimensions.} (a) Smoothed 68\% and 95\% density contours in $(\log_{10} k_p,m_s)$ for the native log-uniform break prior (solid and dashed). Dotted lines give the 68\% contours after reweighting to a uniform break prior. Stars mark the two broken-spectrum injections. The horizontal line marks PL. (b) Pointwise median and central 68\% intervals of the fixed-$\sigma_8$ log power ratio for the native prior, with dashed input curves. Shading above $9.49\,h\,\mathrm{Mpc}^{-1}$ indicates scales beyond the emulator IC Nyquist frequency.}{fig:mf10d}
 
+The conditional HERA-272 forecasts favor enhanced small-scale power for both BT injections. The inferred break scale remains sensitive to its prior, and the forecasts assume an optical depth centered on each injected history (Table~\ref{tab:mf10d_dual}, Fig.~\ref{fig:mf10d}). Define the interval blue relative to PL by $H_+$ ($m_s>n_s$) and the nonblue interval by $H_-$ ($m_s\le n_s$). With a continuous uniform slope prior the prior probability of $H_+$ is 0.8663. For posterior fraction $p_+$ we report
+\begin{equation}
+ \mathrm{BF}_{+/-}=\frac{p_+}{1-p_+}\,\frac{n_s-0.5}{4-n_s}.
+\end{equation}
+These odds compare the blue ($H_+$) and nonblue ($H_-$) intervals rather than a zero-measure PL line.
+\begin{itemize}
+\item For PL, the conditional posterior slightly disfavors $H_+$ relative to the prior. The posterior fraction is $p_+=0.767$ (factor 0.509) under the log-uniform break prior and $0.803$ (factor 0.631) under the uniform prior. At $20\,h\,\mathrm{Mpc}^{-1}$ the native-prior median log power ratio is 0.019 with central 68\% interval $[-0.011,0.263]$.
+\item For BT10, the posterior strongly favors $H_+$ under both break priors, with $p_+=0.9966$ and $0.9945$. The corresponding interval factors are 45.1 and 27.8, with log-scale Monte Carlo errors of 0.075 and 0.109. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.435 with central 68\% interval $[0.117,0.813]$ for an input of 0.461, conditioned on the high injected optical depth.
+\item For BT3, the inferred break shifts above the input under the uniform prior and the slope pushes against the upper prior bound. Weighting by $k_p$ raises its 2.5th percentile from 2.57 to $3.46\,h\,\mathrm{Mpc}^{-1}$ (above the input 3), while the 97.5th slope percentile reaches 3.97 against a prior ceiling of 4. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.733 with central 68\% interval $[0.394,1.016]$ for an input of 0.850, and the $\log_{10} k_p$--$m_s$ correlation is 0.782. All saved BT3 draws lie in $H_+$.
+\end{itemize}
+
 \begin{table*}[!t]
 \caption{Non-21-cm 8D comparison and three conditional mock recoveries. Estimates give medians, central 68\% errors, and bracketed 95\% intervals for the break and slope. The 8D baseline fixes X-ray parameters; all conditional chains satisfy the convergence criteria of Sec.~\ref{sec:emu}. For BT3 all draws are blue; Appendix~\ref{app:targeted} checks sampling near the PL limit. The last column gives $\log_{10}(L_X/\mathrm{SFR})$.}
 \label{tab:mf10d_dual}
@@ -222,17 +233,6 @@ $\mathrm{BT3}_{\mathrm{10D}}$ ($3,\, 2.0$), rewt. & Uniform & $10.76^{+5.52}_{-4
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
-
-The conditional HERA-272 forecasts favor enhanced small-scale power for both BT injections. The inferred break scale remains sensitive to its prior, and the forecasts assume an optical depth centered on each injected history (Table~\ref{tab:mf10d_dual}, Fig.~\ref{fig:mf10d}). Define the interval blue relative to PL by $H_+$ ($m_s>n_s$) and the nonblue interval by $H_-$ ($m_s\le n_s$). With a continuous uniform slope prior the prior probability of $H_+$ is 0.8663. For posterior fraction $p_+$ we report
-\begin{equation}
- \mathrm{BF}_{+/-}=\frac{p_+}{1-p_+}\,\frac{n_s-0.5}{4-n_s}.
-\end{equation}
-These odds compare the blue ($H_+$) and nonblue ($H_-$) intervals rather than a zero-measure PL line.
-\begin{itemize}
-\item For PL, the conditional posterior slightly disfavors $H_+$ relative to the prior. The posterior fraction is $p_+=0.767$ (factor 0.509) under the log-uniform break prior and $0.803$ (factor 0.631) under the uniform prior. At $20\,h\,\mathrm{Mpc}^{-1}$ the native-prior median log power ratio is 0.019 with central 68\% interval $[-0.011,0.263]$.
-\item For BT10, the posterior strongly favors $H_+$ under both break priors, with $p_+=0.9966$ and $0.9945$. The corresponding interval factors are 45.1 and 27.8, with log-scale Monte Carlo errors of 0.075 and 0.109. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.435 with central 68\% interval $[0.117,0.813]$ for an input of 0.461, conditioned on the high injected optical depth.
-\item For BT3, the inferred break shifts above the input under the uniform prior and the slope pushes against the upper prior bound. Weighting by $k_p$ raises its 2.5th percentile from 2.57 to $3.46\,h\,\mathrm{Mpc}^{-1}$ (above the input 3), while the 97.5th slope percentile reaches 3.97 against a prior ceiling of 4. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.733 with central 68\% interval $[0.394,1.016]$ for an input of 0.850, and the $\log_{10} k_p$--$m_s$ correlation is 0.782. All saved BT3 draws lie in $H_+$.
-\end{itemize}
 
 \subsection{Observationally Conditioned Light Cones and Power-Law Controls}\label{sec:caveats}
 
