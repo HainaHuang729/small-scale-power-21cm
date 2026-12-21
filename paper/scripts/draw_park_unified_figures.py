@@ -478,11 +478,22 @@ def draw_fig3_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
         ax_t = fig.add_subplot(gs[0, col_i])
         ax_b = fig.add_subplot(gs[1, col_i])
 
-        # D0 baseline 68% contour in top panel
+        # D0 baseline 68% contour in top panel + 68% band & median in bottom panel
         d0 = chains["D0"]
         xc, yc, d, lv = contour_2d(np.log10(d0[:, 8]), d0[:, 9], 0.0, np.log10(30.0), 0.5, 4.0, bins=36, sigma=1.9)
         ax_t.contour(xc, yc, d, levels=[lv[1]], colors=[SLATE], linewidths=[0.85], linestyles=["--"], alpha=0.7, zorder=1.2)
         ax_t.axhline(NS, color=INK, ls=":", lw=0.75, alpha=0.8, zorder=1.0)
+
+        sub_d0 = d0[:: max(1, len(d0) // 4000)]
+        rat_d0 = log10_pk_ratio(k_grid, sub_d0[:, 8], sub_d0[:, 9])
+        q16_d0, q50_d0, q84_d0 = np.percentile(rat_d0, [16, 50, 84], axis=0)
+        ax_b.fill_between(k_grid, q16_d0, q84_d0, color=SLATE, alpha=0.11, lw=0, zorder=1.1)
+        ax_b.plot(k_grid, q16_d0, color=SLATE, ls="--", lw=0.55, alpha=0.55, zorder=1.3)
+        ax_b.plot(k_grid, q84_d0, color=SLATE, ls="--", lw=0.55, alpha=0.55, zorder=1.3)
+        ax_b.plot(
+            k_grid, q50_d0, color=SLATE, ls="--", lw=1.25, alpha=0.95,
+            label=r"$D_0$ (LF+$\tau_e$+$x_{\rm HI}$)", zorder=1.8,
+        )
 
         for short, lbl, col in pair:
             tr = truths[short]
@@ -516,7 +527,7 @@ def draw_fig3_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
             ax_b.plot(k_grid, q50, color=col, ls="-", lw=1.35, label=rf"{lbl} Joint", zorder=3.2)
             ax_b.plot(k_grid, q50_21, color=col, ls="-.", lw=1.0, alpha=0.85, zorder=2.8)
             rat_tr = log10_pk_ratio(k_grid, tr[8:9], tr[9:10])[0]
-            ax_b.plot(k_grid, rat_tr, color=col, ls="--", lw=1.05, zorder=4.0)
+            ax_b.plot(k_grid, rat_tr, color=col, ls=":", lw=1.45, zorder=4.2)
 
         ax_t.set_xlim(0.0, np.log10(30.0))
         ax_t.set_xticks([0.0, np.log10(3.0), np.log10(10.0), np.log10(30.0)])
@@ -537,18 +548,18 @@ def draw_fig3_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
         ax_b.set_xticks([1, 3, 10, 30])
         ax_b.set_xticklabels(["1", "3", "10", "30"])
         ax_b.text(0.0, 1.04, r"(c) Reconstructed $P_{\rm lin}(k)$" if col_i == 0 else r"(d) Reconstructed $P_{\rm lin}(k)$", transform=ax_b.transAxes, fontsize=8.8, fontweight="bold")
-        ax_b.legend(loc="upper left", fontsize=7.8, handlelength=1.8)
+        ax_b.legend(loc="upper left", fontsize=7.2, handlelength=1.7, labelspacing=0.25)
         format_box_axes(ax_b)
 
     handles = [
-        Line2D([0], [0], color=SLATE, ls="--", lw=1.0, label=r"$D_0$ (non-21-cm, 68%)"),
-        Line2D([0], [0], color=INK, ls="-.", lw=1.1, label="21-cm only (68% / med)"),
-        Line2D([0], [0], color=INK, ls="-", lw=1.35, label=r"Joint $D_1$ (68%, log-u.)"),
-        Line2D([0], [0], color=INK, ls=":", lw=1.0, label=r"Joint $D_1$ (unif. $k_p$, 68%)"),
+        Line2D([0], [0], color=SLATE, ls="--", lw=1.15, label=r"$D_0$: LF+$\tau_e$+$x_{\rm HI}$ (68%/med)"),
+        Line2D([0], [0], color=INK, ls="-.", lw=1.1, label="21-cm only (68%/med)"),
+        Line2D([0], [0], color=INK, ls="-", lw=1.35, label=r"Joint $D_1$ (68%/med, log-u.)"),
+        Line2D([0], [0], color=INK, ls=":", lw=1.25, label=r"Unif. $k_p$ (a–b) / Input (c–d)"),
     ]
     fig.legend(
         handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992),
-        ncol=4, fontsize=8.0, handlelength=2.1, columnspacing=1.2,
+        ncol=4, fontsize=7.6, handlelength=2.0, columnspacing=1.0,
     )
     save_fig(fig, "fig_park_kpms_pk")
 
