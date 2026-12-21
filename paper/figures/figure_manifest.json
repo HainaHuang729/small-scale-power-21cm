@@ -22,7 +22,7 @@
     "width": "wide",
     "filename": "fig4_park_corner.pdf",
     "label": "fig:posterior",
-    "caption": "\\textbf{Fixed-spectrum astrophysical fits.} The lower triangle compares LF alone (slate), LF with reionization data (amber), and conditional power-spectrum fits for PL (navy) and BT10 (teal). Markers indicate fiducial values. The upper panels illustrate LFs, neutral fraction, and the 24 HERA-272 bandpowers per template at $z=10$ with PL-side uncertainties. The insets illustrate the observables separately from the fixed-spectrum chains. The full 10D recovery runs have different priors and likelihood inputs.",
+    "caption": "\\textbf{Fixed-spectrum astrophysical fits.} The lower triangle compares fixed-PL LF alone (4D, slate) and LF with reionization data (6D, amber), alongside fixed-spectrum 8D conditional power-spectrum fits for PL (navy) and BT10 (teal). All four chains reach maximum split $\\widehat R=1.004$. Markers indicate fiducial values. The upper panels illustrate LFs, neutral fraction, and the 24 HERA-272 bandpowers per template at $z=10$ with PL-side uncertainties. The insets display the observables separately from the fixed-spectrum chains, and the full 10D recovery runs use different priors and likelihood inputs.",
     "sha256": "8f055483cc82eb634b8f10b939b20f6b844cb5fa10927defafd9fd41de3eb421",
     "receipt_sha256": "81c6092492825d7515dada1b8701a9f2abf923cc52c57b70ac6a8c7065030372"
   },
@@ -40,7 +40,7 @@
     "width": "wide",
     "filename": "fig6_atlas_and_ps.pdf",
     "label": "fig:atlas_ps",
-    "caption": "\\textbf{Global evolution, trough locations, and synthetic power.} (a) Atlas brightness temperature and ionized fraction for matched initial phases. (b) Trough redshift and depth in 55 runs. Lines connect one-at-a-time variations. (c) Conditional mock spectra at $k=0.24384\\,\\mathrm{Mpc}^{-1}$ versus redshift. Error bars give $\\sqrt{\\sigma_{\\rm HERA}^2+(0.2\\,\\Delta^2_{\\rm PL})^2}$ at the PL template. Values below $0.25\\,\\mathrm{mK}^2$ are clipped for display. Different galaxy parameters and resolutions enter the atlas and mock panels.",
+    "caption": "\\textbf{Global evolution, trough locations, and synthetic power.} (a) Atlas brightness temperature and ionized fraction for matched initial phases. (b) Absorption-trough redshift and depth across the 55-run atlas (50 runs with troughs below $-5\\,\\mathrm{mK}$ within the plotted window, plus the matched PL reference star). Solid curves connect fixed-$k_p$ sequences of varying $m_s$, while discrete markers show one-at-a-time astrophysical variations. (c) Conditional mock spectra at $k=0.24384\\,\\mathrm{Mpc}^{-1}$ versus redshift. Error bars give $\\sqrt{\\sigma_{\\rm HERA}^2+(0.2\\,\\Delta^2_{\\rm PL})^2}$ at the PL template. Values below $0.25\\,\\mathrm{mK}^2$ are clipped for display. Different galaxy parameters and resolutions enter the atlas and mock panels.",
     "sha256": "64e9b6c8d7e854223562e4fe5094fff5184f892223d6058e6fd8e5aa8e5db1d8",
     "receipt_sha256": "de3f3f0e9d3cfcd0080834facc74d7b41f90e486081f7eece0c016c7e863c31d"
   },
