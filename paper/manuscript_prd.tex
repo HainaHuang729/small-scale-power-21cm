@@ -24,19 +24,11 @@
 \setcounter{totalnumber}{6}
 
 \newcommand{\figwide}[3]{%
-  \begin{figure*}[!tbp]
+  \begin{figure*}[!t]
     \centering
-    \includegraphics[width=168mm,height=0.66\textheight,keepaspectratio]{#1}
+    \includegraphics[width=168mm,height=0.72\textheight,keepaspectratio]{#1}
     \caption{#2}\label{#3}
   \end{figure*}%
-}
-
-\newcommand{\figcolumn}[3]{%
-  \begin{figure}[!tbp]
-    \centering
-    \includegraphics[width=\columnwidth]{#1}
-    \caption{#2}\label{#3}
-  \end{figure}%
 }
 
 \begin{document}
@@ -50,7 +42,7 @@
 \date{December 21, 2026}
 
 \begin{abstract}
-We test how well 21-cm power spectra distinguish enhanced small-scale matter power from variations in early galaxy formation. With observed ultraviolet luminosity functions, the cosmic microwave background optical depth, and a dark-pixel bound alone, the inferred break scale remains prior-sensitive. In a ten-parameter conditional recovery with synthetic power and a truth-centered optical depth ($\tau_e$ lying $4.2$ upper-side standard deviations above the observed center), an injection at break $10\,h\,\mathrm{Mpc}^{-1}$ and slope $2.5$ yields a posterior blue-slope fraction of $0.997$ under a log-uniform break prior. Fixing the observed data and adding noiseless spectra for six galaxy histories reveals a sharp contrast: surrogate-on-surrogate fits recover all six input power ratios within their 95\% credible intervals at $20$ and $30\,h\,\mathrm{Mpc}^{-1}$, whereas numerical light cones miss the input at both scales for one of two histories sharing the same blue spectrum. Noise realizations preserve this history dependence. Moreover, refitted power-law models match the mean ionization and temperature histories of both blue-tilted histories and reduce the weighted 21-cm distance below unity on both fitted and independent phase pairs. Small-scale sensitivity therefore hinges on modeling unresolved halos.
+We jointly infer early-galaxy astrophysics and small-scale linear matter power from observed ultraviolet (UV) luminosity functions, cosmic microwave background (CMB) reionization bounds, and synthetic Hydrogen Epoch of Reionization Array (HERA-272) 21-cm power spectra within a unified ten-dimensional (10D) broken-power-law framework. Following the progression from non-21-cm data alone, to 21-cm power spectra alone, to their joint combination, we keep the observed auxiliary data fixed across four observationally consistent galaxy histories spanning a standard power law (PL), two blue-tilted (BT) histories with break $k_p=10\,h\,\mathrm{Mpc}^{-1}$ and slope $m_s=2.5$ (BT10~1 and BT10~2), and a stronger break at $(3\,h\,\mathrm{Mpc}^{-1},\,2.0)$ (BT3~1). Non-21-cm data alone leave the break scale, small-scale slope, and X-ray heating largely unconstrained (blue-slope fraction $90.2\%$ under a log-uniform $k_p$ prior, shifting to $86.3\%$ under a uniform $k_p$ prior). Synthetic 21-cm power alone tightly pins the soft X-ray luminosity and begins separating BT from PL templates, while adding UV luminosity functions and reionization anchors breaks the remaining star-formation degeneracy to yield blue-slope fractions of $69.6\%$ (PL~1), $99.9\%$ (BT10~1), $84.7\%$ (BT10~2), and $100\%$ (BT3~1). Replacing surrogate mocks with numerical \textsc{21cmFAST} light cones preserves and sharpens this history split: BT10~2 misses its injected power ratio at both $20$ and $30\,h\,\mathrm{Mpc}^{-1}$ under both break priors, and only 10--11/32 (log-uniform) or 7--8/32 (uniform) noisy realizations cover the input, versus 32/32 for BT10~1. Finally, jointly refitted PL galaxies match the mean ionization, kinetic-temperature, and spin-temperature histories of both BT10 realizations and lower their weighted 21-cm distances from $50.99$ and $7.83$ to $0.95$ and $0.47$, remaining below unity on independent initial-condition pairs. Distinguishing enhanced small-scale power from galaxy astrophysics therefore requires independent constraints on unresolved low-mass halos.
 \end{abstract}
 
 \maketitle
@@ -58,19 +50,19 @@ We test how well 21-cm power spectra distinguish enhanced small-scale matter pow
 
 \section{Introduction}\label{sec:intro}
 
-Measurements of the cosmic microwave background (CMB) precisely anchor the primordial matter power spectrum on large scales ($k \lesssim 0.2\,h\,\mathrm{Mpc}^{-1}$) \cite{Planck2015,Planck2018}. Observations of the Ly$\alpha$ forest extend direct linear-power constraints to $k \sim \mathrm{few}\,h\,\mathrm{Mpc}^{-1}$ \cite{Chabanier2019}. In contrast, smaller spatial scales ($k \gtrsim 1\text{--}30\,h\,\mathrm{Mpc}^{-1}$) remain weakly constrained directly. Departures from a nearly scale-invariant power law (PL) at these wavenumbers test slow-roll inflation and probe blue-tilted (BT) or featured primordial spectra as well as nonstandard dark-sector physics \cite{MunozDvorkin2020,Parashari23JWSTPPS,Hira24bluetilt}. Because linear perturbations at $k \sim 1\text{--}30\,h\,\mathrm{Mpc}^{-1}$ collapse into low-mass dark matter halos during cosmic dawn and the epoch of reionization (EoR), high-redshift astrophysical probes offer a primary window onto small-scale cosmology.
+Measurements of the cosmic microwave background (CMB) anchor the primordial matter power spectrum precisely on large scales ($k \lesssim 0.2\,h\,\mathrm{Mpc}^{-1}$) \cite{Planck2015,Planck2018}, and the Ly$\alpha$ forest extends direct linear-power bounds to $k \sim \mathrm{few}\,h\,\mathrm{Mpc}^{-1}$ \cite{Chabanier2019}. Smaller spatial scales ($k \gtrsim 1\text{--}30\,h\,\mathrm{Mpc}^{-1}$) remain weakly constrained directly. Departures from a nearly scale-invariant power law (PL) at these scales test inflationary dynamics and nonstandard dark-sector physics \cite{MunozDvorkin2020,Parashari23JWSTPPS,Hira24bluetilt}. Because linear perturbations at $k \sim 1\text{--}30\,h\,\mathrm{Mpc}^{-1}$ seed the low-mass dark matter halos that drive cosmic dawn and the epoch of reionization (EoR), high-redshift astrophysical probes offer a natural window onto small-scale cosmology.
 
-Over the past decade, deep Hubble Space Telescope (HST) surveys \cite{Bouwens2015,Bouwens2017} and James Webb Space Telescope (JWST) observations \cite{Donnan2024} have mapped rest-frame ultraviolet (UV) luminosity functions (LFs) across $z \sim 6\text{--}10$ and beyond. Measurements of the CMB electron-scattering optical depth \cite{Planck2018}, ionizing photon budget reconstructions \cite{Robertson2015,Finkelstein2019}, and quasar dark-pixel bounds \cite{McGreer2015} have narrowed the global timeline of cosmic reionization. At fixed star-formation efficiency, a BT small-scale power excess strongly boosts early halo abundances and UV-bright galaxy counts \cite{Parashari23JWSTPPS,Hira24bluetilt}. In realistic seminumerical models such as \textsc{21cmFAST} \cite{Mesinger2011,SunFurlanetto2016,Park2019,Murray2020}, star-formation efficiency, duty-cycle mass turnover, star-formation timescale, and ionizing escape vary across halo mass and redshift. Marginalizing over these galaxy parameters can shift stars into heavier, dimmer halos and absorb low-$k_p$ excesses. Breaks at $k_p \gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ instead alter halos smaller than those hosting currently observed UV galaxies.
+Deep Hubble Space Telescope (HST) surveys \cite{Bouwens2015,Bouwens2017} and James Webb Space Telescope (JWST) programs \cite{Donnan2024} now map rest-frame ultraviolet (UV) luminosity functions (LFs) out to $z\sim 10$ and beyond, while the CMB electron-scattering optical depth \cite{Planck2018}, ionizing-budget analyses \cite{Robertson2015,Finkelstein2019}, and quasar dark-pixel bounds \cite{McGreer2015} delimit global reionization. At fixed star-formation efficiency, a blue-tilted (BT) small-scale excess strongly boosts high-redshift halo counts and bright UV galaxies \cite{Parashari23JWSTPPS,Hira24bluetilt}. In flexible seminumerical models such as \textsc{21cmFAST} \cite{Mesinger2011,SunFurlanetto2016,Park2019,Murray2020}, however, star-formation efficiency, duty-cycle turnover mass, star-formation timescale, and ionizing escape vary with halo mass and redshift, allowing galaxies to dim and absorb low-$k_p$ excesses while leaving breaks at $k_p \gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ largely below observed UV-bright halo masses.
 
-Redshifted 21-cm interferometry traces faint, UV-unobserved atomic-cooling halos through their radiative and thermal imprint on the intergalactic medium (IGM), tracking Ly$\alpha$ coupling, X-ray heating, and ionized-bubble percolation across cosmic dawn and the EoR \cite{Greig2015,Park2019}. First-phase Hydrogen Epoch of Reionization Array (HERA) upper limits at $z \approx 7.9$ and $10.4$ already disfavor unheated-IGM models \cite{HERA2023}. Deeper observations could help constrain cosmology and astrophysics jointly. However, sampling eight astrophysical parameters jointly with $(k_p, m_s)$ across hundreds of thousands of 3D light cones is computationally prohibitive via direct simulations alone. This cost motivates validated neural surrogates \cite{Breitman2024,Breitman2026}.
+Redshifted 21-cm interferometry extends sensitivity into these fainter, UV-unobserved atomic-cooling halos via their Ly$\alpha$ coupling, X-ray heating, and ionizing imprint on the intergalactic medium (IGM) \cite{Greig2015,Park2019}. Phase-I upper limits from the Hydrogen Epoch of Reionization Array (HERA) already disfavor unheated-IGM models \cite{HERA2023}. Extracting joint constraints on cosmology and astrophysics nevertheless requires sampling eight galaxy parameters together with $(k_p,m_s)$, motivating validated neural surrogates \cite{Breitman2024,Breitman2026} paired with direct numerical light-cone verification.
 
-We first use observed galaxy counts and integral reionization constraints to study the degeneracy between halo abundance and star formation (Secs.~\ref{sec:model} and \ref{sec:lf_reion}). A 55-run parameter atlas shows how this degeneracy affects the thermal and ionization history (Sec.~\ref{sec:atlas}). Building on Ref.~\cite{MunozDvorkin2020}, we then test a continuous broken power law jointly against observed UV LFs, reionization bounds, and synthetic 21-cm power spectra, contrasting conditional recovery of a chosen universe with observationally conditioned forecasts, paired galaxy histories, numerical light cones, and matched-history PL thermal controls (Sec.~\ref{sec:mf10d}). Appendices~\ref{app:provenance} and \ref{app:targeted} cover emulation validation, systematics, and low-mass halo bounds, alongside power-law projection and sampling checks.
+This paper adopts the progressive joint-inference structure of Park \textit{et al.} \cite{Park2019} within a single, observationally conditioned ten-dimensional (10D) setup, extending it with native numerical light-cone recovery and matched-history PL controls. Section~\ref{sec:model} specifies the broken-power-law spectrum, galaxy model, observed dataset $D_0$, synthetic HERA-272 power spectra, and inference pipeline. Sections~\ref{sec:non21}--\ref{sec:joint} step cleanly from non-21-cm data alone ($D_0$), to 21-cm power spectra alone, to their joint combination ($D_1$) across four representative galaxy histories. Section~\ref{sec:native} tests these inferences on numerical \textsc{21cmFAST} light cones with independent noise realizations and checks whether refitted PL galaxies can reproduce both the mean thermal histories and 21-cm power spectra of BT10 realizations. Section~\ref{sec:conclusions} summarizes the physical conclusions, and Appendix~\ref{app:validation} collects surrogate validation, numerical systematics, and low-mass halo resolution checks.
 
-\section{Physical Model, Observations, and Inference Framework}\label{sec:model}
+\section{Model, Observations, and Inference}\label{sec:model}
 
-\subsection{Broken-Power-Law Matter Spectrum and Galaxy Model}\label{sec:bt_model}
+\subsection{Broken-Power-Law Spectrum and Galaxy Model}\label{sec:bt_model}
 
-We construct the linear matter power spectrum within \textsc{21cmFAST} (using its built-in broken-power-law spectrum option) from a continuous broken power law combined with an Eisenstein--Hu transfer function \cite{Eisenstein1998},
+We construct the linear matter power spectrum inside \textsc{21cmFAST} from a continuous broken power law combined with an Eisenstein--Hu transfer function ($T_{\rm CMB}=2.728\,\mathrm{K}$, no baryon--dark-matter relative velocity) \cite{Eisenstein1998},
 \begin{equation}
 P_{\mathrm{lin}}(k) = A(\sigma_8)\,T_{\mathrm{EH}}^2(k)
 \begin{cases}
@@ -79,165 +71,143 @@ k^{m_s}\,k_p^{\,n_s - m_s}, & k > k_p,
 \end{cases}
 \label{eq:linear_power}
 \end{equation}
-normalized individually to $\sigma_8=0.815$ in a flat Planck 2015 background ($\Omega_m=0.308$, $\Omega_b=0.0484$, $h=0.678$, $n_s=0.968$) \cite{Planck2015,Park2019}. This choice keeps the simulation background of Ref.~\cite{Park2019}. We apply the Planck 2018 optical-depth constraint without refitting the background. We use the built-in broken-power-law Eisenstein--Hu transfer function with $T_{\rm CMB}=2.728\,{\rm K}$ and no relative streaming. Write $B(k)=\max(1,k/k_p)^{m_s-n_s}$ and $I[B]=\int dk\, k^{2+n_s} T_{\rm EH}^2(k) B(k)W^2(kR_8)$ with $W(x)=3(\sin x-x\cos x)/x^3$ and $R_8=8\,h^{-1}\,\mathrm{Mpc}$. The numerical limits are $10^{-99}<kR_8<350$. For every draw and injected truth,
+normalized individually to $\sigma_8=0.815$ in the flat Planck~2015 cosmology of Ref.~\cite{Park2019} ($\Omega_m=0.308$, $\Omega_b=0.0484$, $h=0.678$, $n_s=0.968$) \cite{Planck2015}. We apply the Planck~2018 optical-depth measurement without refitting the background cosmology. Writing $B(k)=\max(1,k/k_p)^{m_s-n_s}$ and $I[B]=\int dk\,k^{2+n_s}T_{\rm EH}^2(k)B(k)W^2(kR_8)$ with spherical top-hat window $W(x)=3(\sin x-x\cos x)/x^3$ and $R_8=8\,h^{-1}\,\mathrm{Mpc}$ (integrated over $10^{-99}<kR_8<350$), every draw and injected spectrum satisfies
 \begin{equation}
-  \frac{P_{\rm lin}(k)}{P_{\rm PL}(k)}=\frac{I[1]}{I[B]}\,B(k).
-  \label{eq:ratio}
+\frac{P_{\rm lin}(k)}{P_{\rm PL}(k)} = \frac{I[1]}{I[B]}\,B(k).
+\label{eq:ratio}
 \end{equation}
-This normalization changes the amplitude below the break as well. At $m_s=n_s$ the ratio is identically unity and $k_p$ is unidentified; small-scale saturation of high-slope spectra is examined in Appendix~\ref{app:provenance}.
+Re-normalizing $\sigma_8$ shifts the amplitude slightly below $k_p$ as well. At $m_s=n_s$ the ratio reduces identically to unity and $k_p$ is unidentified.
 
-Following Park \textit{et al.} \cite{Park2019,SunFurlanetto2016}, a halo of mass $M_h$ forms stars with efficiency $f_\star(M_h)$, star-formation timescale $t_\star H(z)^{-1}$, ionizing escape fraction $f_{\mathrm{esc}}(M_h)$, and active duty fraction $f_{\mathrm{duty}}(M_h)$:
+Following Refs.~\cite{SunFurlanetto2016,Park2019}, a halo of mass $M_h$ forms stars with efficiency $f_\star(M_h)$, dynamical timescale $t_\star H(z)^{-1}$, ionizing escape fraction $f_{\rm esc}(M_h)$, and active duty fraction $f_{\rm duty}(M_h)$:
 \begin{align}
 f_\star(M_h) &= \min\!\left[1,\, f_{\star,10}\left(\frac{M_h}{10^{10}\,M_\odot}\right)^{\alpha_\star}\right],\\
 \dot{M}_\star &= \frac{f_\star(M_h)\,(\Omega_b/\Omega_m)\,M_h\,H(z)}{t_\star},\\
 f_{\mathrm{esc}}(M_h) &= \min\!\left[1,\, f_{\mathrm{esc},10}\left(\frac{M_h}{10^{10}\,M_\odot}\right)^{\alpha_{\mathrm{esc}}}\right],\\
-f_{\mathrm{duty}}(M_h) &= \exp\!\left(-\frac{M_{\mathrm{turn}}}{M_h}\right),
+f_{\mathrm{duty}}(M_h) &= \exp\!\left(-\frac{M_{\mathrm{turn}}}{M_h}\right).
 \end{align}
-mapped to UV luminosity via $\dot{M}_\star = \mathcal{K}_{\mathrm{UV}} L_{\mathrm{UV}}$ with $\mathcal{K}_{\mathrm{UV}} = 1.15\times 10^{-28}\,M_\odot\,\mathrm{yr}^{-1}\,(\mathrm{erg\,s^{-1}\,Hz^{-1}})^{-1}$, yielding the UV LF
+Star formation maps to UV luminosity via $\dot{M}_\star = \mathcal{K}_{\rm UV} L_{\rm UV}$ with $\mathcal{K}_{\rm UV}=1.15\times10^{-28}\,M_\odot\,\mathrm{yr}^{-1}\,(\mathrm{erg\,s^{-1}\,Hz^{-1}})^{-1}$, producing the UV luminosity function
 \begin{equation}
-\phi(M_{\mathrm{UV}},z) = e^{-M_{\mathrm{turn}}/M_h}\frac{dn(M_h,z)}{dM_h}\left|\frac{dM_h}{dM_{\mathrm{UV}}}\right|.
+\phi(M_{\rm UV},z) = e^{-M_{\rm turn}/M_h}\frac{dn(M_h,z)}{dM_h}\left|\frac{dM_h}{dM_{\rm UV}}\right|.
 \label{eq:lf_mapping}
 \end{equation}
-Away from the cap on $f_\star$, the UV normalization depends on $\eta_\star=\log_{10}(f_{\star,10}/t_\star)$. Once the cap is active, changing $t_\star$ and $f_{\star,10}$ at fixed $\eta_\star$ can affect the LF. We keep both parameters in the fits. Escape fractions affect reionization, while the soft X-ray luminosity per unit star-formation rate (SFR), $L_X/\mathrm{SFR}$ below $2\,\mathrm{keV}$ (in $\mathrm{erg\,s^{-1}\,M_\odot^{-1}\,yr}$), and the low-energy threshold $E_0$ control X-ray heating.
+Away from the $f_\star=1$ cap, the UV LF amplitude depends on $\eta_\star=\log_{10}(f_{\star,10}/t_\star)$, while near the cap both parameters contribute separately. Soft X-ray heating is governed by the luminosity per unit star-formation rate below $2\,\mathrm{keV}$, $L_X/\mathrm{SFR}$ (in $\mathrm{erg\,s^{-1}\,M_\odot^{-1}\,yr}$), and the low-energy attenuation threshold $E_0$.
 
-\begin{table}[!tbp]
-\caption{Ten-dimensional prior ranges. Priors are uniform in the tabulated coordinates, with $L_X/\mathrm{SFR}$ in $\mathrm{erg\,s^{-1}\,M_\odot^{-1}\,yr}$. The native break prior is uniform in $\log_{10}k_p$. We also reweight to uniform $k_p$. The 8D comparison fixes $(\log_{10}[L_X/\mathrm{SFR}],E_0)=(40.5,500\,\mathrm{eV})$. The separate history model and atlas sweeps extend $\log_{10}(M_{\rm turn}/M_\odot)$ to 11.}
-\label{tab:priors}
+\begin{table*}[!tbp]
+\caption{Ten-dimensional priors and the four observationally consistent fiducial histories used in the unified progression ($D_0 \to$ 21-cm only $\to$ Joint $D_1$). Priors are uniform in the listed coordinates; native chains adopt a log-uniform prior in $k_p$ and are reweighted by $w=k_p$ to test a uniform break prior. All four histories satisfy the pre-registered $D_0$ cuts of Sec.~\ref{sec:obs} without ranking their 21-cm power; $\tau_e$ is evaluated on the 32-node inference grid.}
+\label{tab:priors_fid}
 \footnotesize
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{4.0pt}
 \begin{ruledtabular}
-\begin{tabular}{llll}
-Coordinate & Range & Meaning & Prior \\
+\begin{tabular}{llcccc}
+Parameter & Prior range (type) & PL~1 & BT10~1 & BT10~2 & BT3~1 \\
 \hline
-$\log_{10}f_{\star,10}$ & $[-3.0,\, 0.0]$ & Star-form.\ eff. & Log \\
-$\alpha_\star$ & $[-0.5,\, 1.0]$ & Stellar mass slope & Linear \\
-$\log_{10}f_{\mathrm{esc},10}$ & $[-3.0,\, 0.0]$ & Escape norm. & Log \\
-$\alpha_{\mathrm{esc}}$ & $[-1.0,\, 0.5]$ & Escape slope & Linear \\
-$\log_{10}(M_{\mathrm{turn}}/M_\odot)$ & $[8.0,\, 10.0]$ & Duty turnover & Log \\
-$t_\star$ & $[0.01,\, 1.0]$ & Star-form.\ time & Linear \\
-$\log_{10}(L_X/\mathrm{SFR})$ & $[38.0,\, 42.0]$ & Soft X-ray lum. & Log \\
-$E_0 / \mathrm{eV}$ & $[100,\, 1500]$ & X-ray threshold & Linear \\
-$k_p / (h\,\mathrm{Mpc}^{-1})$ & $[1.0,\, 30.0]$ & Break scale & Log / linear \\
-$m_s$ & $[0.5,\, 4.0]$ & Small-scale slope & Linear \\
+$\log_{10}f_{\star,10}$ & $[-3.0,\,0.0]$ (log) & $-1.391$ & $-1.295$ & $-1.129$ & $-1.351$ \\
+$\alpha_\star$ & $[-0.5,\,1.0]$ (linear) & $0.484$ & $0.546$ & $0.418$ & $0.852$ \\
+$\log_{10}f_{\mathrm{esc},10}$ & $[-3.0,\,0.0]$ (log) & $-0.612$ & $-0.788$ & $-0.924$ & $-0.856$ \\
+$\alpha_{\mathrm{esc}}$ & $[-1.0,\,0.5]$ (linear) & $0.081$ & $-0.054$ & $0.336$ & $-0.155$ \\
+$\log_{10}(M_{\mathrm{turn}}/M_\odot)$ & $[8.0,\,10.0]$ (log) & $9.010$ & $9.107$ & $9.600$ & $9.711$ \\
+$t_\star$ & $[0.01,\,1.0]$ (linear) & $0.315$ & $0.422$ & $0.522$ & $0.967$ \\
+$\log_{10}(L_X/\mathrm{SFR})$ & $[38.0,\,42.0]$ (log) & $39.926$ & $40.617$ & $40.752$ & $40.886$ \\
+$E_0\ [\mathrm{eV}]$ & $[100,\,1500]$ (linear) & $405$ & $1386$ & $574$ & $1358$ \\
+$k_p\ [h\,\mathrm{Mpc}^{-1}]$ & $[1.0,\,30.0]$ (log / linear) & $10.0^{\rm a}$ & $10.0$ & $10.0$ & $3.0$ \\
+$m_s$ & $[0.5,\,4.0]$ (linear) & $0.968$ & $2.500$ & $2.500$ & $2.000$ \\
+\hline
+$\tau_e$ (32-node grid) & Planck~2018: $0.0544^{+0.0070}_{-0.0081}$ & $0.0558$ & $0.0588$ & $0.0538$ & $0.0657$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table}
+\begin{flushleft}\footnotesize $^{\rm a}$Unidentified at $m_s=n_s=0.968$.\end{flushleft}
+\end{table*}
 
-\subsection{Observational Datasets and HERA-272 Forecast Setup}\label{sec:obs}
+\figwide{fig_park_setup.pdf}{\textbf{Observational dataset $D_0$ and four representative fiducial histories.} (a) HST and JWST \textsc{PRIMER} UV luminosity functions at $z=6$ and $z=10$ (shifted by $-1\,\mathrm{dex}$), with downward arrows marking bins where $\phi-1\sigma\le0$. (b) Global neutral fraction $\bar{x}_{\rm HI}(z)$, optical-depth values on the 32-node grid, and the McGreer \textit{et al.} \cite{McGreer2015} dark-pixel bound at $z=5.9$. (c) Synthetic HERA-272 21-cm power spectra $\Delta^2_{21}(k,z=10)$ for PL~1, BT10~1, BT10~2, and BT3~1; the shaded band shows the total forecast uncertainty $\sigma_{\rm tot}$ around PL~1. All four histories fit $D_0$ yet span over an order of magnitude in 21-cm power at $z=10$.}{fig:setup}
 
-Our non-21-cm likelihood sums $\ln\mathcal{L}_{\mathrm{non21}} = \ln\mathcal{L}_{\mathrm{LF}} + \ln\mathcal{L}_{\tau_e} + \ln\mathcal{L}_{x_{\mathrm{HI}}}$:
+\subsection{Datasets and Fiducial Selection}\label{sec:obs}
+
+We define a single observed auxiliary dataset $D_0$ across all main-text analyses, $\ln\mathcal{L}_{D_0} = \ln\mathcal{L}_{\rm LF} + \ln\mathcal{L}_{\tau_e} + \ln\mathcal{L}_{x_{\rm HI}}$:
 \begin{itemize}
-\item \emph{UV luminosity functions}: 34 points at $M_{\mathrm{UV}}>-20$, excluding dust- and active-galactic-nucleus-dominated bright galaxies. The sample combines HST counts at $z=6,7,8$ ($15,5,4$ points \cite{Bouwens2015,Bouwens2017}, following the fitting convention of Ref.~\cite{Greig2015}) with JWST \textsc{PRIMER} counts at $z=9,10$ ($5,5$ points \cite{Donnan2024}). We use symmetric average errors; three faint $z=6$ bins with $\phi-1\sigma \le 0$ plot downward arrows while remaining Gaussian in $\phi$.
-\item \emph{CMB optical depth and dark pixels}: Split-normal Planck 2018 likelihood $\tau_e = 0.0544^{+0.0070}_{-0.0081}$ \cite{Planck2018} integrated from 32 nodes at $z=5\text{--}35$, plus the McGreer \textit{et al.} one-sided dark-pixel bound $\ln\mathcal{L}_{x_{\mathrm{HI}}} = -\frac{1}{2}[\max(0, x_{\mathrm{HI}}(5.9)-0.06)/0.05]^2$ \cite{McGreer2015}. Appendix~\ref{app:provenance} quantifies the sensitivity of this integral to low-redshift integration and He\,\textsc{ii} reionization.
+\item \emph{UV luminosity functions}: 34 points at $M_{\rm UV}>-20$ combining HST counts at $z=6,7,8$ ($15,5,4$ points \cite{Bouwens2015,Bouwens2017}, following Ref.~\cite{Greig2015}) with JWST \textsc{PRIMER} counts at $z=9,10$ ($5,5$ points \cite{Donnan2024}). Errors are symmetric averages; three faint $z=6$ bins with $\phi-1\sigma\le0$ remain Gaussian in $\phi$ and plot as upper limits.
+\item \emph{CMB optical depth and dark pixels}: The split-normal Planck~2018 constraint $\tau_e=0.0544^{+0.0070}_{-0.0081}$ \cite{Planck2018} evaluated on 32 nodes spanning $z=5\text{--}35$, together with the one-sided McGreer \textit{et al.} bound $\ln\mathcal{L}_{x_{\rm HI}}=-\frac{1}{2}[\max(0,x_{\rm HI}(5.9)-0.06)/0.05]^2$ \cite{McGreer2015}.
 \end{itemize}
 
-For synthetic 21-cm spectra we use the HERA-272 selection of 272 $(z,k)$ pairs with $5\le z\le15$ and $0.10\le k/(\mathrm{Mpc}^{-1})\le1.00$. These are spatial modes of the brightness field. Native spectra are interpolated onto the lowest 12 redshift nodes before masking. We adopt an idealized HERA-like forecast noise vector $\sigma_{\rm HERA}$. With $\sigma_{\mathrm{tot},i}^2=\sigma_{\mathrm{HERA},i}^2+\sigma_{\mathrm{model},i}^2(\theta)+\sigma_{\mathrm{emu},i}^2$, the log likelihood is
+For the 21-cm likelihood we use the HERA-272 mask of 272 $(z,k)$ bandpowers over $5\le z\le15$ and $0.10\le k/\mathrm{Mpc}^{-1}\le1.00$, paired with an idealized HERA-like thermal-noise vector $\sigma_{\rm HERA}$. Including a $20\%$ multiplicative modeling uncertainty $\sigma_{{\rm model},i}(\theta)=0.20\,\Delta^2_{21,i}(\theta)$ and a fixed per-bin out-of-fold surrogate floor $\sigma_{{\rm emu},i}$ (median $1.66\,\mathrm{mK}^2$), the total variance is $\sigma_{{\rm tot},i}^2(\theta)=\sigma_{{\rm HERA},i}^2+\sigma_{{\rm model},i}^2(\theta)+\sigma_{{\rm emu},i}^2$ and the 21-cm log likelihood is
 \begin{equation}
 \begin{aligned}
 \ln\mathcal{L}_{21}(\theta) = -\frac{1}{2}\sum_{i=1}^{272}\Biggl\{&\frac{\left[\Delta^2_{21,i}(\theta)-\Delta^{2,\mathrm{mock}}_{21,i}\right]^2}{\sigma_{\mathrm{tot},i}^2(\theta)} \\
-&+ \ln\!\left[2\pi\,\sigma_{\mathrm{tot},i}^2(\theta)\right]\Biggr\},
+&+ \ln\!\left[2\pi\,\sigma_{\mathrm{tot},i}^2(\theta)\right]\Biggr\}.
 \end{aligned}
 \label{eq:lnl_21}
 \end{equation}
-where $\sigma_{\rm model}=0.20\,\Delta^2_{21}(\theta)$ follows the prediction. The out-of-fold surrogate floor $\sigma_{\rm emu}$ is fixed per bin (median $1.66\,\mathrm{mK}^2$). Thus the log determinant varies across draws.
+We fix the observed data $D_0$ and add noiseless mock 21-cm spectra to form $D_1 = D_0 + \text{HERA-272}$. At each fixed cosmology shape---PL ($m_s=0.968$), BT10 ($k_p=10\,h\,\mathrm{Mpc}^{-1},\,m_s=2.5$), and BT3 ($3\,h\,\mathrm{Mpc}^{-1},\,2.0$)---we screen histories satisfying $\chi^2_{\rm LF}\le51$, a $\tau_e$ residual within two side-specific standard deviations of Planck~2018, and $x_{\rm HI}(5.9)\le0.16$, then select two distinct passing histories per shape without ranking their 21-cm power. Table~\ref{tab:priors_fid} and Fig.~\ref{fig:setup} present the four primary histories used in the Park-style progression (PL~1, BT10~1, BT10~2, and BT3~1); all six histories (including PL~2 and BT3~2) enter the native light-cone tests of Sec.~\ref{sec:native}.
 
-The conditional 10D recovery runs use the 27-point Park \textit{et al.} HST compilation ($15,5,4,3$ points at $z=6,7,8,10$ \cite{Park2019}), the dark-pixel term, and synthetic power and optical depth from two initial-condition (IC) realizations per truth. The Gaussian optical-depth width is 0.007 on both sides. Centers for PL, $\mathrm{BT10}=(10,2.5)$, and $\mathrm{BT3}=(3,2)$ are 0.05501, 0.08372, and 0.09550. The latter two exceed the Planck center by 4.19 and 5.87 upper-side standard deviations. Those offsets concern specific source histories. PL and BT10 share fiducial astrophysics. For BT3 the stellar parameters $(\log_{10} f_{\star,10},\alpha_\star,\log_{10}[M_{\rm turn}/M_\odot],t_\star)$ change to $(-1.749,0.908,8.010,0.504)$. All injected coordinates are supplied with the reference spectra. The observationally conditioned test in Sec.~\ref{sec:caveats} keeps the observed 34-point LF, Planck, and dark-pixel terms throughout.
+\subsection{Surrogate, Sampling, and Odds Ratio}\label{sec:inference}
 
-\subsection{Five-Field Atlas and Ten-Dimensional Inference Setup}\label{sec:emu}
+To sample the full 10D posterior efficiently, we pair a tabulated halo-mass-function UV LF evaluator with an eight-member neutral-fraction ensemble and an eight-member fine-tuned 21-cm power-spectrum decoder trained on $250\,\mathrm{cMpc}$ \textsc{21cmFAST} boxes ($512^3$ initial-condition cells, $128^3$ evolved grid) \cite{Breitman2024,Breitman2026}. Residual $k_p$-dependence along the PL line $m_s=n_s$ is removed by the smooth projection in Appendix~\ref{app:validation}. All chains evolve in $\log_{10}t_\star$ with Jacobian $+\ln t_\star$ to maintain a linear prior in $t_\star$, and importance-reweight native samples by $w=k_p$ to convert the break prior from log-uniform to uniform.
 
-To measure how small-scale matter power alters IGM thermal and ionization structure without surrogate approximations, we built a precomputed \textsc{21cmFAST} parameter atlas spanning $250\,\mathrm{cMpc}$ on $768^3$ IC and $256^3$ light-cone grids with matched random seeds. Of 57 design points, 55 yield finite outputs; two extreme corners ($E_0=100\,\mathrm{eV}$ and $(1,4.0)$) produce nonfinite spin temperatures and are excluded. The OAT reference sits at $(k_p, m_s)=(1.0\,h\,\mathrm{Mpc}^{-1}, 1.5)$ with $(\log_{10}f_{\star,10}, \alpha_\star, \log_{10}f_{\mathrm{esc},10}, \alpha_{\mathrm{esc}},$ $\log_{10}M_{\mathrm{turn}}, t_\star, \log_{10}[L_X/\mathrm{SFR}], E_0) = (-1.3, 0.5, -1.0, -0.5, 9.0, 0.5, 40.5, 500\,\mathrm{eV})$, distinct from the $M_{\mathrm{turn}}=10^{8.70}\,M_\odot$ fiducial in the 10D forecasts. Another 23 runs span $k_p \in \{1, 3, 10, 20, 30\}\,h\,\mathrm{Mpc}^{-1}$ and $m_s \in \{1.5, 2.0, 2.5, 3.25, 4.0\}$, and 31 runs perform OAT scans across all eight astrophysical parameters, each paired with a matched-seed PL reference (32 unique PL runs). Each box records global histories, $\tau_e$, and five IGM fields ($\delta$, $T_k$, $T_s$, $x_{\mathrm{HII}}$, and $\delta T_b$) over $z=35.03\text{--}6.00$.
-
-The inference uses a tabulated halo-mass-function LF and neural models for $x_{\mathrm{HI}}(z)$ and $\Delta^2_{21}(k,z)$ \cite{Breitman2024,Breitman2026}. The 10D ensemble sampler evolves in $\log_{10}t_\star$ with Jacobian $+\ln t_\star$ to preserve a linear prior in $t_\star$, and reweights native chains by $w=k_p$ to convert the break prior from log-uniform to uniform. In 56 direct history checks, the 90th percentile of $|\Delta\ln\mathcal{L}_{\rm reion}|$ is $0.056$ (likelihood ratio $\simeq 1.058$). The three tabulated 10D runs and red-tilt control run two ensembles of 64 interacting walkers for $1.6\text{--}3.2\times 10^5$ steps, storing 460,800 draws per chain after a 10\% burn-in. We require rank-normalized split and folded $\widehat R \le 1.01$ on ensemble means \cite{Vehtari2021}, length-to-autocorrelation ratios $>50$, and 24-batch Monte Carlo errors \cite{FlegalJones2010} below $0.2$ in $\ln\mathrm{BF}_{+/-}$ where both tails are sampled.
-
-\section{Non-21-cm Degeneracy: Early Galaxies and Global Reionization Alone}\label{sec:lf_reion}
-
-\subsection{UV LF Attribution and Host-Halo Dimming}\label{sec:lfresults}
-
-\figcolumn{fig2_lf.pdf}{\textbf{Observed UV luminosity functions at $z=6$--10.} Maximum-LF-likelihood curves for the PL reference and three BT models $(k_p, m_s)$ ($k_p$ in $h\,\mathrm{Mpc}^{-1}$). Open circles show the 34 fitted HST/JWST points, with downward arrows where $\phi-1\sigma\le 0$.}{fig:lf}
-
-Current high-redshift UV luminosity functions only weakly constrain the small-scale break wavenumber (Figs.~\ref{fig:lf} and \ref{fig:attribution}). At $z=10$, the PL fit ($\ln\mathcal{L}_{\rm LF}=-13.26$) maps $-20\le M_{\rm UV}\le-17.5$ to $\log_{10}(M_h/M_\odot)=10.84$--$10.19$, corresponding to $k=\pi/R(M_h)=6.19$--$10.17\,h\,\mathrm{Mpc}^{-1}$. This estimate is specific to the selected redshift and fit. The sample reaches $M_{\rm UV}=-12.75$ at $z=6$ and $-16.91$ at $z=7$, and halo variance integrates a broad window in $k$, leaving no sharp upper wavenumber boundary.
-
-\figcolumn{fig3_3tier_attribution.pdf}{\textbf{Nuisance-refitted log likelihood relative to PL.} Lines interpolate $\Delta\ln\mathcal L_{\rm PL}=-2$ on a nonuniform $10\times10$ grid relative to the best fit on the $m_s=0.968$ row. Tiers show the 34-point UV LF, the LF plus a PL-centered synthetic $\tau_e$ and dark-pixel bound, and the addition of synthetic PL 21-cm power. Counts strictly above the line are 76, 76, and 60.}{fig:attribution}
-
-Refitting the halo-to-UV-luminosity mapping absorbs large excesses in small-scale halo abundance. For BT3, $\eta_\star$ falls from $-0.93$ to $-1.45$ and $\alpha_\star$ rises from 0.55 to 0.97: a $10^{10}\,M_\odot$ halo at $z=10$ dims by 1.30 mag ($M_{\rm UV}=-16.76\to-15.46$), raising $\ln\mathcal{L}_{\rm LF}$ from $-801.74$ to $-11.30$ ($\Delta\ln\mathcal{L}_{\rm resid}=+1.96$ relative to PL). Similarly, BT10 ($P_{\rm BT}/P_{\rm PL}=5.38$ at $k=30\,h\,\mathrm{Mpc}^{-1}$) shifts from $-15.50$ to $-12.91$ ($\Delta\ln\mathcal{L}_{\rm resid}=+0.35$), whereas only extreme low-$k_p$ enhancements such as BT$(1,2.5)$ resist absorption ($-1.403\times 10^6\to -36.93$, $\Delta\ln\mathcal{L}_{\rm resid}=-23.67$). In Fig.~\ref{fig:attribution}, adding $\tau_e$ and $x_{\rm HI}$ leaves the UV-allowed region virtually unchanged, whereas adding synthetic PL 21-cm power restricts the high-slope corner.
-
-Related UV LF constraints and moderate luminosity scatter do not eliminate this degeneracy. The \textsc{GALLUMI} constraints \cite{Sabti2022ApJL,Sabti2022PRD} use different spectral parameters, luminosities, and redshift coverage, so shared galaxy samples cannot count as independent data. Adding Gaussian magnitude scatter of 0.3 and 0.5 mag and refitting three stellar parameters yields BT10 log-likelihood differences of $+0.34$ and $+0.31$ relative to PL.
-
-\subsection{Prior-Dominated 8D Posteriors vs.\ 6D Escape Constraints}\label{sec:spectrumresults}
-
-\figwide{fig4_park_corner.pdf}{\textbf{Fixed-spectrum astrophysical fits.} The lower triangle compares fixed-PL LF alone (4D, slate) and LF with reionization data (6D, amber), alongside fixed-spectrum 8D conditional power-spectrum fits for PL (navy) and BT10 (teal). All four chains reach maximum split $\widehat R=1.004$. Markers indicate fiducial values. The upper panels illustrate LFs, neutral fraction, and the 24 HERA-272 bandpowers per template at $z=10$ with PL-side uncertainties.}{fig:posterior}
-
-At a fixed matter power spectrum, adding global reionization bounds substantially tightens the ionizing escape fraction (Fig.~\ref{fig:posterior}) \cite{Finkelstein2019}. In 100k history-emulator 6D chains at fixed BT10 (independent reruns agree within $\le 0.04\,$dex), adding $\tau_e$ and $x_{\rm HI}$ narrows the 95\% interval for $\log_{10}f_{\rm esc,10}$ from $[-2.92,-0.07]$ (width $2.85\,$dex, median $-1.58$) to $[-1.78,-0.14]$ (width $1.64\,$dex, median $-1.11$). Across the same sequence, the $\tau_e$ 95\% interval tightens from $[0.031,0.136]$ to $[0.046,0.068]$ and median $x_{\rm HI}(7)$ shifts from $0.70$ to $0.33$.
-
-Without 21-cm data, the inferred break scale and small-scale slope remain dominated by the prior (Table~\ref{tab:mf10d_dual}). Across $6.40\times 10^6$ draws in the 8D non-21-cm posterior, the equal-tailed 95\% width of $k_p$ is $26.22$ versus a log-uniform prior width of $26.47\,h\,\mathrm{Mpc}^{-1}$ ($[1.11,27.33]$ vs.\ $[1.09,27.55]\,h\,\mathrm{Mpc}^{-1}$), and $27.53$ versus $27.55\,h\,\mathrm{Mpc}^{-1}$ after uniform-$k_p$ reweighting (shifting the median from $4.81$ to $14.69\,h\,\mathrm{Mpc}^{-1}$). The corresponding 95\% widths in $m_s$ are $3.10$ and $3.27$ versus a prior width of $3.33$ ($[0.59,3.91]$).
-
-\section{Physical Imprints in the 55-Run 21-cm Parameter Atlas}\label{sec:atlas}
-
-\subsection{Matched-Seed Five-Field Spatial Morphology}\label{sec:atlas_slices}
-
-\figwide{fig5_atlas_5field_slices.pdf}{\textbf{Matched-seed five-field spatial slices ($256\times 256$, $250\,\mathrm{cMpc}$) from the high-resolution \textsc{21cmFAST} parameter atlas.} Columns share common colorbars across all models for density contrast $\delta=\rho/\bar{\rho}-1$, kinetic temperature $\log_{10}(T_k/\mathrm{K})$, 21-cm spin temperature $\log_{10}(T_s/\mathrm{K})$, ionized fraction $x_{\mathrm{HII}}$, and brightness temperature $\delta T_b$ ($\mathrm{mK}$); inset badges quote slice medians ($T_k, T_s$) or means ($x_{\mathrm{HII}}, \delta T_b$). Top three rows compare Matched PL, $\mathrm{BT}\,(10, 2.5)$, and strong enhancement $\mathrm{BT}\,(10, 4.0)$ during cosmic-dawn coupling and heating ($z=14.35$). Bottom two rows compare Matched PL against $\mathrm{BT}\,(10, 2.5)$ at mid-reionization ($z=8.17$), where $\mathrm{BT}\,(10, 4.0)$ has already reached $x_{\mathrm{HII}}=1.00$.}{fig:atlas_slices}
-
-Enhanced small-scale matter power accelerates cosmic-dawn coupling, X-ray heating, and reionization at matched initial phases (Fig.~\ref{fig:atlas_slices}). At $z=14.35$ ($\delta_{\rm rms}=0.232$), earlier Ly$\alpha$ coupling deepens 21-cm absorption in BT10 despite the onset of heating, lowering median $T_s$ from $23.6$ to $11.6\,\mathrm{K}$ while raising median $T_k$ from $4.8$ to $6.0\,\mathrm{K}$. By $z=8.17$ ($\delta_{\rm rms}=0.400$), BT10 yields hotter gas and larger ionized regions than PL (median $T_k=198.3$ vs.\ $83.9\,\mathrm{K}$, $T_s=159.6$ vs.\ $74.5\,\mathrm{K}$, and mean $x_{\mathrm{HII}}=0.533$ vs.\ $0.246$).
-
-\subsection{Global Evolution, One-Parameter Responses, and HERA-272 Power Spectra}\label{sec:atlas_response}
-
-\figwide{fig6_atlas_and_ps.pdf}{\textbf{Global evolution, trough locations, and synthetic power.} (a) Atlas brightness temperature and ionized fraction for matched initial phases. (b) Absorption-trough redshift and depth across the 55-run atlas (50 runs with troughs below $-5\,\mathrm{mK}$ within the plotted window, plus the matched PL reference star). Solid curves connect fixed-$k_p$ sequences of varying $m_s$, while discrete markers show one-at-a-time astrophysical variations. (c) Conditional mock spectra at $k=0.24384\,\mathrm{Mpc}^{-1}$ versus redshift. Error bars give $\sqrt{\sigma_{\rm HERA}^2+(0.2\,\Delta^2_{\rm PL})^2}$ at the PL template. Values below $0.25\,\mathrm{mK}^2$ are clipped for display.}{fig:atlas_ps}
-
-At fixed fiducial astrophysics, stronger small-scale power shifts the global 21-cm absorption trough earlier and deepens it (Fig.~\ref{fig:atlas_ps}). Relative to matched PL ($z_{\rm trough}=11.93$, $\overline{\delta T_b}_{\min}=-80.1\,\mathrm{mK}$, $\tau_e=0.0516$, midpoint $z_{50}=6.92$), BT10 moves to $(13.86,-87.0\,\mathrm{mK},0.0654,8.26)$, BT3 to $(20.22,-106.8\,\mathrm{mK},0.1181,12.39)$, and BT$(10,4.0)$ to $(25.38,-108.2\,\mathrm{mK},0.1493,14.39)$. Around the BT$(1,1.5)$ OAT reference ($z_{\rm trough}=19.39$, $\tau_e=0.1114$), varying $\log_{10}f_{\rm esc,10}\in[-3,0]$ and $\alpha_{\rm esc}\in[-1,0.5]$ sweeps $\tau_e\in[0.0408,0.1578]$ while keeping $z_{\rm trough}\in[19.39,19.80]$. Conversely, varying $\log_{10}(L_X/\mathrm{SFR})\in[38,42]$ and $E_0\in[300,1500]\,\mathrm{eV}$ sweeps trough depth $[-179.2,-29.9]\,\mathrm{mK}$ and $z_{\rm trough}\in[16.06,23.86]$ at nearly fixed $\tau_e\in[0.1110,0.1167]$. Because X-ray heating and small-scale power shift the absorption trough along overlapping directions, separating them requires joint 10D inference.
-
-Accumulating power differences across redshift and wavenumber produces large fixed-template separations, although these distances exclude astrophysical refitting. For a set of bins $B$, define the diagonal fixed-template distance
+Every chain is initialized by sequential Monte Carlo followed by stationary replica-exchange ensemble sampling, requiring rank-normalized split and folded $\widehat R \le 1.01$ on ensemble means \cite{Vehtari2021}, length-to-autocorrelation ratios $>50$, and 24-batch Monte Carlo errors \cite{FlegalJones2010} below $0.2$ in $\ln\mathrm{BF}_{+/-}$. Defining the blue-slope interval $H_+$ ($m_s>n_s$, prior probability $0.8663$ on $[0.5,4.0]$) against the nonblue interval $H_-$ ($m_s\le n_s$), we quantify interval support from the posterior blue fraction $p_+$ via
 \begin{equation}
- S_B^2=\sum_{i\in B}\frac{(D_{{\rm BT},i}-D_{{\rm PL},i})^2}
- {\sigma_{{\rm HERA},i}^2+(0.2D_{{\rm PL},i})^2},
- \qquad D_i=\Delta^2_{21,i}.
+\mathrm{BF}_{+/-} = \frac{p_+}{1-p_+}\,\frac{n_s-0.5}{4-n_s}.
+\label{eq:bf}
 \end{equation}
-At $z=10$, the single bin in Fig.~\ref{fig:atlas_ps}c gives $S_B=0.79,1.26$ for BT10 and BT3. All 24 selected $k$ bins at that redshift give $4.97,6.62$, and all 272 bins give $30.38,30.95$. Because $S_B$ holds astrophysical parameters fixed, it measures raw template separation rather than marginalized detection significance.
 
-\section{Conditional Ten-Dimensional HERA-272 Forecasts for \texorpdfstring{$(k_p, m_s)$}{(k\_p, m\_s)}}\label{sec:mf10d}
+\section{Non-21-cm Data Alone (\texorpdfstring{$D_0$}{D0})}\label{sec:non21}
 
-\subsection{Dual-Prior Posteriors and Reconstructed Linear Power}\label{sec:mf10d_results}
+Conditioning on the observed UV LFs, Planck~2018 optical depth, and dark-pixel bound alone reproduces the classic galaxy-astrophysics degeneracies of Ref.~\cite{Park2019} while leaving small-scale cosmology prior-dominated (Table~\ref{tab:park_10d}, amber curves in Fig.~\ref{fig:corner}).
 
-\figwide{fig7_10d_kpms_and_pk.pdf}{\textbf{Conditional mock recovery in ten dimensions.} (a) Smoothed 68\% and 95\% density contours in $(\log_{10} k_p,m_s)$ for the native log-uniform break prior (solid and dashed). Dotted lines give the 68\% contours after reweighting to a uniform break prior. Stars mark the two broken-spectrum injections. The horizontal line marks PL. (b) Pointwise median and central 68\% intervals of the fixed-$\sigma_8$ log power ratio for the native prior, with dashed input curves. Shading above $9.49\,h\,\mathrm{Mpc}^{-1}$ indicates scales beyond the emulator IC Nyquist frequency.}{fig:mf10d}
+At $z=10$, the fitted UV LF range $-20\le M_{\rm UV}\le -17.5$ maps under a PL spectrum to halo masses $\log_{10}(M_h/M_\odot)=10.84\text{--}10.19$, corresponding to characteristic wavenumbers $k=\pi/R(M_h)\simeq 6.2\text{--}10.2\,h\,\mathrm{Mpc}^{-1}$. Breaks at $k_p\gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ therefore primarily enhance halos fainter than those probed directly by current HST and JWST samples. At lower $k_p$, refitting the stellar parameters shifts galaxies to lower efficiency and steeper mass slope, absorbing dramatic halo-abundance excesses by dimming a $10^{10}\,M_\odot$ host halo by $\sim 1.3\,\mathrm{mag}$ (existing \textsc{GALLUMI} UV-LF bounds \cite{Sabti2022ApJL,Sabti2022PRD} share overlapping galaxy samples and parameterizations and therefore cannot be added as independent data).
 
-The conditional HERA-272 forecasts favor enhanced small-scale power for both BT injections. The inferred break scale remains sensitive to its prior, and the forecasts assume an optical depth centered on each injected history (Table~\ref{tab:mf10d_dual}, Fig.~\ref{fig:mf10d}). Define the interval blue relative to PL by $H_+$ ($m_s>n_s$) and the nonblue interval by $H_-$ ($m_s\le n_s$). With a continuous uniform slope prior the prior probability of $H_+$ is 0.8663. For posterior fraction $p_+$ we report
-\begin{equation}
- \mathrm{BF}_{+/-}=\frac{p_+}{1-p_+}\,\frac{n_s-0.5}{4-n_s}.
-\end{equation}
-These odds compare the blue ($H_+$) and nonblue ($H_-$) intervals rather than a zero-measure PL line.
-\begin{itemize}
-\item For PL, the conditional posterior slightly disfavors $H_+$ relative to the prior. The posterior fraction is $p_+=0.767$ (factor 0.509) under the log-uniform break prior and $0.803$ (factor 0.631) under the uniform prior. At $20\,h\,\mathrm{Mpc}^{-1}$ the native-prior median log power ratio is 0.019 with central 68\% interval $[-0.011,0.263]$.
-\item For BT10, the posterior strongly favors $H_+$ under both break priors, with $p_+=0.9966$ and $0.9945$. The corresponding interval factors are 45.1 and 27.8, with log-scale Monte Carlo errors of 0.075 and 0.109. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.435 with central 68\% interval $[0.117,0.813]$ for an input of 0.461, conditioned on the high injected optical depth.
-\item For BT3, the inferred break shifts above the input under the uniform prior and the slope pushes against the upper prior bound. Weighting by $k_p$ raises its 2.5th percentile from 2.57 to $3.46\,h\,\mathrm{Mpc}^{-1}$ (above the input 3), while the 97.5th slope percentile reaches 3.97 against a prior ceiling of 4. At $20\,h\,\mathrm{Mpc}^{-1}$ the median log power ratio is 0.733 with central 68\% interval $[0.394,1.016]$ for an input of 0.850, and the $\log_{10} k_p$--$m_s$ correlation is 0.782. All saved BT3 draws lie in $H_+$.
-\end{itemize}
+Consequently, the $D_0$ marginal in $(k_p,m_s)$ closely mirrors the prior: under a log-uniform $k_p$ prior the posterior gives $k_p=4.90$ $[1.11,\,27.49]\,h\,\mathrm{Mpc}^{-1}$ and $m_s=1.69$ $[0.64,\,3.73]$ with blue fraction $p_+=90.2\%$ ($\mathrm{BF}_{+/-}=1.42$). Reweighting to a uniform $k_p$ prior shifts the median directly to $k_p=15.34$ $[1.74,\,29.17]\,h\,\mathrm{Mpc}^{-1}$ and $p_+=86.3\%$---indistinguishable from the prior fraction of $86.6\%$. Meanwhile, $\tau_e$ and $x_{\rm HI}(5.9)$ anchor the ionizing escape fraction around $\log_{10}f_{\rm esc,10}=-1.04^{+0.46}_{-0.34}$, whereas the X-ray heating sector ($\log_{10}[L_X/\mathrm{SFR}]$, $E_0$) remains essentially flat across the full prior volume because neither UV LFs nor integral reionization bounds probe the thermal state of the neutral IGM.
 
-\begin{table*}[!t]
-\caption{Non-21-cm 8D comparison and three conditional mock recoveries. Estimates give medians, central 68\% errors, and bracketed 95\% intervals for the break and slope. The 8D baseline fixes X-ray parameters; all conditional chains satisfy the convergence criteria of Sec.~\ref{sec:emu}. For BT3 all draws are blue; Appendix~\ref{app:targeted} checks sampling near the PL limit. The last column gives $\log_{10}(L_X/\mathrm{SFR})$.}
-\label{tab:mf10d_dual}
+\section{21-cm Power Spectra Alone}\label{sec:21only}
+
+Replacing $D_0$ with synthetic HERA-272 21-cm power spectra alone reverses the information hierarchy (Table~\ref{tab:park_10d}, teal dashed curves in Fig.~\ref{fig:corner}). Because the amplitude and redshift evolution of $\Delta^2_{21}(k,z)$ track Ly$\alpha$ coupling, X-ray heating, and ionized-bubble percolation across $z=5\text{--}15$, the 21-cm signal immediately collapses the broad $D_0$ flat direction in $\log_{10}(L_X/\mathrm{SFR})$ onto a narrow ridge centered near each input value (e.g., $\log_{10}[L_X/\mathrm{SFR}] \simeq 40.55$ vs.\ input $40.617$ for BT10~1). It also constrains $\log_{10}f_{\rm esc,10}$ through the timing and width of reionization.
+
+Without UV luminosity functions, however, the stellar mass slope $\alpha_\star$, normalization $\log_{10}f_{\star,10}$, and turnover mass $M_{\rm turn}$ remain substantially broader than in $D_0$ (see the upper panels of Fig.~\ref{fig:corner}, where the 21-cm-only median underpredicts the bright end of the $z=6$ and $z=10$ UV LFs). That residual freedom allows astrophysics to absorb part of the small-scale signal. Under the log-uniform break prior, HERA-272 alone yields blue-slope fractions of $75.7\%$ (PL~1), $93.0\%$ (BT10~1), $80.3\%$ (BT10~2), and $96.9\%$ (BT3~1) (Table~\ref{tab:park_10d}). The separation between the PL~1 baseline and the enhanced histories is therefore visible already in 21-cm-only inference, yet substantially weaker than when the galaxy-halo connection is anchored by observed UV LFs.
+
+\section{Joint Constraints (\texorpdfstring{$D_1 = D_0 + \text{HERA-272}$}{D1 = D0 + HERA-272})}\label{sec:joint}
+
+\figwide{fig_park_10d_corner.pdf}{\textbf{Unified 10D posterior progression for BT10~1 ($k_p=10\,h\,\mathrm{Mpc}^{-1},\,m_s=2.5$).} Lower triangle: marginalized 1D densities and 68\%/95\% 2D contours comparing non-21-cm data alone ($D_0$, amber dot-dashed), HERA-272 alone (teal dashed), and their joint combination ($D_1$, navy solid with shaded 68\%/95\% regions) under the log-uniform break prior. Stars and dotted lines mark the injected truth. Upper right: true posterior-predictive 68\%/95\% bands (320 random chain draws per stage) compared with the observed $z=6$ and $z=10$ UV LFs, global $\bar{x}_{\rm HI}(z)$, and mock $z=10$ HERA-272 bandpowers. Combining $D_0$ with 21-cm power breaks the orthogonal $(\alpha_\star, L_X)$ degeneracies and sharpens both the thermal sector and the blue-slope exclusion.}{fig:corner}
+
+Combining $D_0$ with HERA-272 harnesses the strong complementarity between UV-LF and 21-cm constraints seen in Fig.~\ref{fig:corner}. The UV LFs tighten the star-formation relation ($\alpha_\star$, $\log_{10}f_{\star,10}$), while the 21-cm spectrum pins the X-ray heating luminosity ($\log_{10}[L_X/\mathrm{SFR}]$) and tracks the ionization transition. In the upper-right posterior-predictive panels of Fig.~\ref{fig:corner}, the joint $D_1$ bands simultaneously match the observed $z=6$ and $z=10$ UV LFs, the dark-pixel-anchored $\bar{x}_{\rm HI}(z)$ history, and the mock $z=10$ HERA-272 bandpowers.
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=168mm]{fig_park_kpms_pk.pdf}
+  \caption{\textbf{Small-scale parameter posteriors and reconstructed linear power spectra.} Top row: 68\% contours in $(\log_{10}k_p,m_s)$ for (a) PL~1 and BT10~1 and (b) BT10~2 and BT3~1, comparing $D_0$ (gray dashed), 21-cm only (dot-dashed), joint $D_1$ under the log-uniform break prior (solid, shaded), and joint $D_1$ reweighted to a uniform $k_p$ prior (dotted). Stars mark the injected BT truths; the horizontal dotted line marks $m_s=n_s=0.968$. Bottom row: pointwise median and 68\% intervals of $\log_{10}[P_{\rm lin}(k)/P_{\rm PL}(k)]$ from joint $D_1$ (solid, shaded) and 21-cm-only medians (dot-dashed) versus the input spectra (dashed). Shading above $k_{\rm Ny}=9.49\,h\,\mathrm{Mpc}^{-1}$ marks wavenumbers beyond the surrogate initial-condition Nyquist frequency.}\label{fig:kpms_pk}
+\end{figure*}
+
+Across the four fiducial histories, joint inference reveals two central results (Table~\ref{tab:park_10d} and Fig.~\ref{fig:kpms_pk}):
+\begin{enumerate}
+\item \emph{Strong sensitivity depends on galaxy history---even at fixed primordial spectrum.} For PL~1, the joint posterior shifts modestly below the prior toward the scale-invariant line ($p_+=69.6\%$ log-uniform, $74.3\%$ uniform; $m_s=1.18$ $[0.55,\,3.52]$). For BT3~1, every saved draw favors a blue slope ($p_+=100\%$). Crucially, however, BT10~1 and BT10~2 share the \emph{exact same} blue-tilted spectrum $(k_p,m_s)=(10\,h\,\mathrm{Mpc}^{-1},\,2.5)$ and both pass $D_0$, yet yield sharply divergent joint posteriors: BT10~1 reaches $p_+=99.9\%$ ($99.7\%$ uniform), whereas BT10~2 yields only $p_+=84.7\%$ ($86.4\%$ uniform), nearly indistinguishable from the $D_0$ prior. Physically, BT10~2 has a higher turnover mass ($\log_{10}M_{\rm turn}=9.60$ vs.\ $9.11$) and lower optical depth ($\tau_e=0.0538$ vs.\ $0.0588$), delaying reionization and diminishing the imprint of small-scale halos on the HERA-272 window.
+\item \emph{Break scale and slope remain correlated and prior-sensitive.} Even in the strongest BT10~1 and BT3~1 recoveries, $(k_p,m_s)$ traces an elongated degeneracy ridge along constant integrated small-scale power (Fig.~\ref{fig:kpms_pk}a--b). Reweighting from log-uniform to uniform $k_p$ shifts the BT10~1 median break from $3.96$ to $9.75\,h\,\mathrm{Mpc}^{-1}$ and the median slope from $1.72$ to $2.36$, and shifts BT3~1 from $(3.54,1.96)$ to $(6.42,2.69)$. The pointwise reconstructed power ratios $\log_{10}[P_{\rm lin}(k)/P_{\rm PL}(k)]$ (Fig.~\ref{fig:kpms_pk}c--d) are correspondingly better determined than $(k_p,m_s)$ individually, though scales above $k_{\rm Ny}=9.49\,h\,\mathrm{Mpc}^{-1}$ lie beyond the surrogate initial-condition Nyquist frequency.
+\end{enumerate}
+
+\begin{table*}[!tp]
+\caption{Unified ten-dimensional progression across non-21-cm data alone ($D_0$), HERA-272 alone, and the joint combination ($D_1$) for the four fiducial histories of Table~\ref{tab:priors_fid}. Entries quote medians, central 68\% errors, and bracketed 95\% intervals for $k_p$ and $m_s$; the last column gives $\log_{10}(L_X/\mathrm{SFR})$. Native chains use a log-uniform $k_p$ prior; ``rewt.'' rows reweight by $w=k_p$ to a uniform break prior. All chains pass the mixing criteria of Sec.~\ref{sec:inference}.}
+\label{tab:park_10d}
 \scriptsize
-\setlength{\tabcolsep}{1.8pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{ruledtabular}
 \begin{tabular}{lccccccc}
-Model / Mock Truth & Prior ($k_p$) & $k_p\ (h\,\mathrm{Mpc}^{-1})$ [95\%] & $m_s$ [95\%] & $P(m_s > 0.968)$ & $\alpha_\star$ & $\log_{10}f_{\mathrm{esc},10}$ & $L_X$ \\
+Dataset / History & Prior ($k_p$) & $k_p\ [h\,\mathrm{Mpc}^{-1}]$ [95\%] & $m_s$ [95\%] & $P(m_s>0.968)$ & $\alpha_\star$ & $\log_{10}f_{\mathrm{esc},10}$ & $\log_{10}L_X$ \\
 \hline
-\texttt{UV LF+}$\tau_e$\texttt{+}$x_{\mathrm{HI}}$ (8D) & Log-unif. & $4.81$ $[1.11,\, 27.33]$ & $1.71$ $[0.66,\, 3.76]$ & \dots & \dots & \dots & Fixed $40.5$ \\
-\texttt{UV LF+}$\tau_e$\texttt{+}$x_{\mathrm{HI}}$ (8D, rewt.) & Uniform & $14.69$ $[1.73,\, 29.25]$ & $2.01$ $[0.60,\, 3.87]$ & \dots & \dots & \dots & Fixed $40.5$ \\
-\hline
-$\mathrm{PL}_{\mathrm{10D}}$ ($m_s = 0.968$) & Log-unif. & $12.09^{+11.22}_{-7.90}$ $[1.43,\, 28.83]$ & $1.39^{+1.15}_{-0.51}$ $[0.58,\, 3.62]$ & $76.7\%$ & $0.52^{+0.07}_{-0.07}$ & $-1.11^{+0.36}_{-0.20}$ & $40.48^{+0.05}_{-0.05}$ \\
-$\mathrm{PL}_{\mathrm{10D}}$ ($m_s = 0.968$), rewt. & Uniform & $19.35^{+7.29}_{-9.58}$ $[3.81,\, 29.47]$ & $1.67^{+1.22}_{-0.77}$ $[0.57,\, 3.75]$ & $80.3\%$ & $0.52^{+0.07}_{-0.07}$ & $-1.11^{+0.37}_{-0.20}$ & $40.48^{+0.05}_{-0.05}$ \\
-\hline
-$\mathrm{BT10}_{\mathrm{10D}}$ ($10,\, 2.5$) & Log-unif. & $8.12^{+8.32}_{-4.22}$ $[1.89,\, 25.48]$ & $\mathbf{2.35^{+1.01}_{-0.73}}$ $[1.20,\, 3.89]$ & $\mathbf{99.7\%}$ & $0.62^{+0.20}_{-0.12}$ & $-0.91^{+0.43}_{-0.34}$ & $40.55^{+0.17}_{-0.21}$ \\
-$\mathrm{BT10}_{\mathrm{10D}}$ ($10,\, 2.5$), rewt. & Uniform & $13.03^{+8.76}_{-6.65}$ $[3.22,\, 28.11]$ & $\mathbf{2.74^{+0.85}_{-0.88}}$ $[1.29,\, 3.93]$ & $\mathbf{99.4\%}$ & $0.56^{+0.16}_{-0.08}$ & $-0.98^{+0.44}_{-0.35}$ & $40.57^{+0.19}_{-0.21}$ \\
-\hline
-$\mathrm{BT3}_{\mathrm{10D}}$ ($3,\, 2.0$) & Log-unif. & $7.78^{+5.72}_{-3.39}$ $[2.57,\, 19.51]$ & $\mathbf{2.95^{+0.73}_{-0.72}}$ $[1.79,\, 3.95]$ & All draws & $0.75^{+0.18}_{-0.18}$ & $-1.26^{+0.44}_{-0.35}$ & $40.96^{+0.71}_{-0.44}$ \\
-$\mathrm{BT3}_{\mathrm{10D}}$ ($3,\, 2.0$), rewt. & Uniform & $10.76^{+5.52}_{-4.79}$ $[3.46,\, 21.99]$ & $\mathbf{3.28^{+0.52}_{-0.76}}$ $[1.97,\, 3.97]$ & All draws & $0.65^{+0.22}_{-0.11}$ & $-1.33^{+0.46}_{-0.37}$ & $40.95^{+0.72}_{-0.44}$ \\
+\input{park_10d_table.tex}
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
-\subsection{Observationally Conditioned Light Cones and Power-Law Controls}\label{sec:caveats}
+\section{Native Light-Cone Recovery and Matched-History Controls}\label{sec:native}
+
+\subsection{Native Numerical Light Cones and Independent Noise}\label{sec:native_noise}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=168mm]{fig_native_noise.pdf}
+  \caption{\textbf{Surrogate-on-surrogate versus native numerical light-cone recovery at $k=30\,h\,\mathrm{Mpc}^{-1}$.} Left panels (a, c): pointwise median and central 95\% credible intervals of $\log_{10}[P_{\rm lin}(30)/P_{\rm PL}(30)]$ for noiseless surrogate mocks (open squares) and native two-phase \textsc{21cmFAST} light cones (filled circles), with vertical ticks marking input values ($0.000$ PL, $0.731$ BT10, $1.032$ BT3) and gray shading showing the $D_0$ baseline 95\% interval. Right panels (b, d): fraction of 32 independent noisy realizations covering the input (navy circles) and reaching $p_+>0.95$ (amber squares), with 95\% Wilson intervals and thick segments spanning unresolved trials.}\label{fig:native}
+\end{figure*}
+
+Testing the same six observationally conditioned histories with native two-phase \textsc{21cmFAST} light cones (two matched fresh initial-condition seeds per history) confirms and sharpens the history dependence found above (Fig.~\ref{fig:native}, Table~\ref{tab:native}). When the surrogate generates and fits its own noiseless mock spectra, every pointwise 95\% credible interval contains the input power ratio at both $20$ and $30\,h\,\mathrm{Mpc}^{-1}$ under both break priors. Replacing surrogate mocks with native light cones breaks that coverage for BT10~2: its input ratio of $0.731$ at $30\,h\,\mathrm{Mpc}^{-1}$ lies above both 95\% upper limits ($0.690$ log-uniform, $0.649$ uniform), and its input of $0.461$ at $20\,h\,\mathrm{Mpc}^{-1}$ exceeds both upper limits ($0.418$ and $0.355$).
 
 \begin{table*}[!tp]
-\caption{Native mock recovery at $30\,h\,\mathrm{Mpc}^{-1}$. Each interval is the central 95\% credible interval for $\log_{10}(P/P_{\rm PL})$ in the fit to the two-phase mean. Input values are $0.000$ (PL), $0.731$ (BT10), and $1.032$ (BT3); see Appendix~\ref{app:targeted} for the surrogate-on-surrogate counterparts. In 32 independent noisy realizations per history, $C$ counts intervals containing the input and $B$ counts trials with $p_+>0.95$. Ranges include all unresolved trials, and both priors share the same realizations.}
+\caption{Native two-phase light-cone recovery at $k=30\,h\,\mathrm{Mpc}^{-1}$ across all six observationally conditioned histories (including PL~2 and BT3~2). Intervals give the central 95\% credible range of $\log_{10}[P_{\rm lin}(30)/P_{\rm PL}(30)]$ for the noiseless two-phase mean (inputs: $0.000$ PL, $0.731$ BT10, $1.032$ BT3). Across 32 independent noisy realizations sharing the same noise vectors under both priors, $C$ counts intervals covering the input and $B$ counts trials with $p_+>0.95$.}
 \label{tab:native}
 \begin{ruledtabular}
 \begin{tabular}{lcccccc}
@@ -250,8 +220,14 @@ History & Noiseless interval & $C$ & $B$ & Noiseless interval & $C$ & $B$ \\
 \end{ruledtabular}
 \end{table*}
 
+Independent thermal-noise realizations preserve this split rather than washing it out. Over 32 noisy realizations per history at $30\,h\,\mathrm{Mpc}^{-1}$, BT10~1 achieves $C=32/32$ coverage under both priors ($B=31$ and $29$ trials with $p_+>0.95$), whereas BT10~2 drops to $C=10\text{--}11/32$ (log-uniform) and $7\text{--}8/32$ (uniform) with $B=0$. Both BT3 histories maintain high detection rates ($B=32$ and $30\text{--}32$), and neither PL history produces false positives ($B=0$, $C=32/32$).
+
+\subsection{Matched-History Power-Law Controls}\label{sec:thermal}
+
+\figwide{fig_thermal_match.pdf}{\textbf{Matched-history PL thermal controls for BT10~1 (top) and BT10~2 (bottom).} Columns compare the native BT10 two-phase mean (navy solid) against the fixed-astrophysics PL control (crimson dashed) and the jointly refitted PL control (teal dot-dashed) for (a) global neutral fraction $\bar{x}_{\rm HI}(z)$, (b) mean kinetic temperature $T_k$ (bold) and spin temperature $T_s$ (light), and (c) the $z=10$ HERA-272 21-cm power spectrum with total forecast uncertainty around BT10. Jointly refitting the eight PL galaxy parameters collapses the ionization, thermal, and 21-cm power differences simultaneously, reducing the weighted 21-cm distance from $50.99$ to $0.95$ (BT10~1) and from $7.83$ to $0.47$ (BT10~2).}{fig:thermal}
+
 \begin{table*}[!tp]
-\caption{Native PL counterparts of the two BT10 histories. Columns give the rms neutral-fraction difference, fractional rms errors in the mean kinetic and spin temperatures in percent, the loss $\ell_0=\ln\mathcal L_{D_0}^{\rm BT}-\ln\mathcal L_{D_0}^{\rm PL}$, the common-variance distance $D$ [Eq.~\eqref{eq:thermal_dist}], the normalized difference $\delta_{21}$, and the combined history and data decision. Each row uses two shared phases. In the exchange rows both cosmologies take the other history's X-ray parameters at fixed stellar and escape parameters. The last two rows per history test the selected joint fit on independent phase pairs without further fitting.}
+\caption{Native two-phase PL controls for BT10~1 and BT10~2. Columns list the rms neutral-fraction residual, fractional rms errors in mean $T_k$ and $T_s$ (percent) over integer redshifts $z=6\text{--}15$, the auxiliary-data loss $\ell_0=\ln\mathcal{L}_{D_0}^{\rm BT}-\ln\mathcal{L}_{D_0}^{\rm PL}$, the common-variance 21-cm distance $D$ [Eq.~\eqref{eq:thermal_dist}], the normalized difference $\delta_{21}=\ln\mathcal{L}_{21}(p\mid y)-\ln\mathcal{L}_{21}(y\mid y)$ (zero emulator floor), and the joint pass/fail flag ($x_{\rm HI}\le0.02$, $T_k,T_s\le5\%$, $\ell_0\le2$, plus all $D_0$ cuts). Exchange rows swap only X-ray parameters; repeat rows evaluate the selected joint fit on independent initial-condition phase pairs without refitting.}
 \label{tab:thermal}
 \begin{ruledtabular}
 \begin{tabular}{clrrrrrrc}
@@ -262,47 +238,40 @@ BT10 & PL control & $x_{\rm HI}$ & $T_k$ (\%) & $T_s$ (\%) & $\ell_0$ & $D$ & $\
 \end{ruledtabular}
 \end{table*}
 
-Conditioning the forecast on observed data rather than a truth-centered optical depth reveals strong dependence on galaxy history and surrogate accuracy. We define a common dataset $D_0$ combining the 34-point LF, observed split-normal $\tau_e$, and dark-pixel term. At each fixed PL, BT10, and BT3 shape, we keep histories with $\chi^2_{\rm LF}\le51$, an absolute $\tau_e$ residual within two side-specific standard deviations, and $x_{\rm HI}(5.9)\le0.16$. This screening rule was fixed before evaluating 21-cm power. We select two distinct passing histories per shape without ranking their power, and form $D_1$ by adding noiseless power via Eq.~\eqref{eq:lnl_21} under the same ten free parameters and priors.
-
-Replacing surrogate mocks with numerical light cones exposes strong history dependence in small-scale recovery (Table~\ref{tab:native}). When the same surrogate generates and fits the mock spectra, the pointwise 95\% credible intervals contain all six input power ratios at both $20$ and $30\,h\,\mathrm{Mpc}^{-1}$ under both break priors (Appendix~\ref{app:targeted}). Generating two-phase native light cones with two matched new seeds instead misses BT10 history 2: its input of $0.731$ at $30\,h\,\mathrm{Mpc}^{-1}$ lies above both 95\% upper limits ($0.690$ and $0.649$), and $0.461$ exceeds $0.418$ and $0.355$ at $20\,h\,\mathrm{Mpc}^{-1}$. Across 32 independent noisy realizations at $30\,h\,\mathrm{Mpc}^{-1}$, 32/32 intervals contain the input for BT10 history 1 under both priors ($B=31$ and $29$ trials with $p_+>0.95$), versus 10--11/32 under the log-uniform prior and 7--8/32 under the uniform prior for history 2 ($B=0$).
-
-Refitted PL galaxies can reproduce both the mean ionization and thermal histories of the BT10 models while removing nearly all 21-cm separation (Table~\ref{tab:thermal}). For native phase-mean power vectors $y$ (BT10) and $p$ (PL), we define the common-variance distance
+Why does an identical blue-tilted spectrum produce such divergent recoverability, and is any residual 21-cm signature genuinely irreducible to galaxy astrophysics? To answer this directly in native \textsc{21cmFAST} simulations, we define the common-variance distance between a native BT10 two-phase power vector $y$ and a candidate PL power vector $p$:
 \begin{equation}
- D^2=\sum_i\frac{(p_i-y_i)^2}
- {\sigma_{{\rm HERA},i}^2+(0.2y_i)^2+\sigma_{{\rm emu},i}^2},
- \label{eq:thermal_dist}
+D^2 = \sum_{i=1}^{272}\frac{(p_i-y_i)^2}{\sigma_{{\rm HERA},i}^2+(0.2\,y_i)^2+\sigma_{{\rm emu},i}^2}.
+\label{eq:thermal_dist}
 \end{equation}
-and the normalized difference $\delta_{21}=\ln\mathcal L_{21}(p\mid y)-\ln\mathcal L_{21}(y\mid y)$ using Eq.~\eqref{eq:lnl_21} with zero emulator floor. Over integer redshifts $z=6\text{--}15$, we require rms $x_{\rm HI}$ difference $\le 0.02$, fractional rms $T_k$ and $T_s$ errors $\le 5\%$, and all observed-data cuts with $\ell_0\le 2$. Neutral-fraction-only fits pass ionization yet miss gas temperatures; history 1 reaches $\log_{10}(L_X/\mathrm{SFR})=41.99$ and heats too early. Exchanging X-ray parameters shifts fixed-parameter distances from $50.99$ to $21.46$ and $7.83$ to $26.49$. Jointly refitting all eight PL parameters yields nine (history 1) and five (history 2) passing controls out of 15, lowering the minimum distance to $0.95$ and $0.47$ ($1.05$ and $0.55$ without the emulator floor; $1.90$ and $1.85$ under tighter $0.01$ and $3\%$ tolerances, with history 1 hitting the $M_{\rm turn}=10^8\,M_\odot$ boundary). Freezing these two PL models on two independent phase pairs satisfies all tolerances with $D=0.91, 0.95$ (history 1) and $0.48, 0.43$ (history 2), even though unweighted coeval differences can remain large (53\% norm difference at $x_{\rm HI}=0.75$, falling to 3\% at $x_{\rm HI}=0.50$).
+At fixed galaxy parameters, BT10~1 and BT10~2 diverge strongly from their PL counterparts ($D=50.99$ and $7.83$), reflecting earlier Ly$\alpha$ coupling, X-ray heating, and reionization. Matching only $\bar{x}_{\rm HI}(z)$ fails to match gas temperatures (BT10~1 drives $\log_{10}[L_X/\mathrm{SFR}]=41.99$ and overheats the IGM, leaving $D=32.07$), and swapping X-ray parameters alone shifts distances to $21.46$ and $26.49$.
 
-Enhanced small-scale power shifts the abundance, heating, and ionizing output of faint halos, so the inferred sensitivity depends on how unresolved halos are modeled. Near the lower $M_{\rm turn}$ boundary, particle-simulation halo counts depend on the initial wavenumber cutoff (Appendix~\ref{app:provenance}). Current HERA upper limits \cite{HERA2023} are excluded from $D_0$, and our diagonal forecast noise represents an optimistic baseline.
+Jointly refitting all eight PL galaxy parameters removes nearly the entire signal (Fig.~\ref{fig:thermal}, Table~\ref{tab:thermal}). Nine of 15 trials for BT10~1 and five of 15 for BT10~2 satisfy every ionization, temperature, and $D_0$ tolerance simultaneously, lowering the minimum distance to $D=0.95$ (BT10~1: $x_{\rm HI}$ rms $0.0135$, $T_k$ $3.75\%$, $T_s$ $3.62\%$) and $D=0.47$ (BT10~2: $0.0083$, $4.08\%$, $4.61\%$). Without the emulator floor these become $1.05$ and $0.55$; under tighter $0.01$ and $3\%$ tolerances they rise only to $1.90$ and $1.85$ (with BT10~1 reaching the $M_{\rm turn}=10^8\,M_\odot$ boundary). Evaluating the frozen PL controls on two independent initial-condition phase pairs reproduces every pass with $D=0.91,\,0.95$ (BT10~1) and $0.48,\,0.43$ (BT10~2), even though unweighted coeval differences can remain substantial ($53\%$ norm difference at $x_{\rm HI}=0.75$, dropping to $3\%$ at $x_{\rm HI}=0.50$).
+
+While PL galaxies mimic both BT10 realizations inside our 10D parameter space (driving BT10~1 toward low $M_{\rm turn}$ and steeper star-formation efficiency), independent bounds on low-mass halo star formation and X-ray heating can break this equivalence.
 
 \section{Conclusions and Data Availability}\label{sec:conclusions}
 
-Our analysis separates three sources of information and one outstanding limitation.
+Following a unified ten-dimensional progression from non-21-cm observations alone, to 21-cm power spectra alone, to their joint combination---and verifying on numerical \textsc{21cmFAST} light cones---we establish four physical conclusions:
 \begin{enumerate}
-\item Early UV LFs and global reionization bounds alone do not isolate a small-scale break in the matter power spectrum (Sec.~\ref{sec:lf_reion}). Refitting star-formation parameters absorbs low-$k_p$ excesses by shifting galaxies into fainter halos, while breaks at $k_p \gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ lie largely below observed UV halo masses. Adding $\tau_e$ and dark-pixel bounds narrows $\log_{10}f_{\mathrm{esc},10}$ from 2.85 to 1.64 dex at fixed BT10, while the inferred $(k_p,m_s)$ remains prior-dominated.
-\item Enhanced small-scale matter power accelerates cosmic-dawn coupling, X-ray heating, and reionization, but refitted power-law galaxies can mimic both the mean histories and the 21-cm power spectrum (Secs.~\ref{sec:atlas} and \ref{sec:caveats}). Fixed-template distances measure sensitivity to entire histories. For the two BT10 histories, jointly matching the mean ionization and temperature histories reduces the weighted 21-cm distances from 50.99 and 7.83 to 0.95 and 0.47, respectively. Both distances remain below unity on independent phase pairs under the same forecast weights (including the surrogate error floor).
-\item 21-cm power spectra favor a blue small-scale slope for strongly enhanced mocks when conditioned on elevated optical depths, while the break scale stays prior-sensitive (Sec.~\ref{sec:mf10d}, Appendix~\ref{app:targeted}). For BT10 at $\tau_e=0.08372$ ($4.2$ upper-side standard deviations above the observed center), the blue-slope fraction reaches $99.7\%$ ($99.4\%$ under the uniform prior).
-\item With real observations fixed, small-scale recovery from numerical 21-cm light cones depends strongly on galaxy-formation history and unresolved-halo modeling (Sec.~\ref{sec:caveats}, Appendix~\ref{app:provenance}). While surrogate-on-surrogate fits contain all six noiseless inputs within their 95\% intervals, native light cones miss the second BT10 input at both test scales under both priors, and noise draws preserve this split. Robust small-scale constraints from 21-cm power spectra therefore require an independently calibrated model of low-mass halo star formation and heating.
+\item \emph{Observed UV LFs and global reionization bounds alone do not isolate a small-scale break.} Refitting star-formation parameters absorbs low-$k_p$ excesses by dimming host halos, while breaks at $k_p\gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ lie mainly below observed UV-bright halo masses. The $D_0$ posterior reproduces the prior in both $k_p$ and $m_s$ and leaves X-ray heating unconstrained (Sec.~\ref{sec:non21}).
+\item \emph{Adding HERA-272 21-cm power breaks the orthogonal $(\alpha_\star, L_X)$ degeneracy, but recovery depends strongly on galaxy history.} Twenty-one-centimeter power alone pins $\log_{10}(L_X/\mathrm{SFR})$, and combining it with UV LFs and $\tau_e$ yields blue-slope fractions of $69.6\%$ (PL~1), $99.9\%$ (BT10~1), $84.7\%$ (BT10~2), and $100\%$ (BT3~1) under a log-uniform $k_p$ prior. Two histories sharing the exact same BT10 spectrum produce opposite detectability, while the break scale remains prior-sensitive (Secs.~\ref{sec:21only}--\ref{sec:joint}).
+\item \emph{Numerical light cones preserve and sharpen the history split under independent noise.} While surrogate-on-surrogate fits contain all six noiseless inputs within their 95\% intervals, native two-phase light cones miss BT10~2 at both $20$ and $30\,h\,\mathrm{Mpc}^{-1}$ under both priors. Over 32 noisy realizations at $30\,h\,\mathrm{Mpc}^{-1}$, coverage is $32/32$ for BT10~1 ($B=29\text{--}31$) versus $7\text{--}11/32$ for BT10~2 ($B=0$) (Sec.~\ref{sec:native_noise}).
+\item \emph{Power-law galaxies can mimic both the mean thermal histories and 21-cm power spectra of BT10 realizations.} Jointly refitting all eight PL parameters reduces the weighted 21-cm distance from $50.99$ and $7.83$ to $0.95$ and $0.47$ while matching $\bar{x}_{\rm HI}(z)$, $T_k(z)$, and $T_s(z)$ on both fitted and independent phase pairs. Turning 21-cm power spectra into robust cosmological bounds on $k\gtrsim 10\,h\,\mathrm{Mpc}^{-1}$ therefore requires an independently calibrated model of unresolved low-mass halo star formation and heating (Sec.~\ref{sec:thermal}).
 \end{enumerate}
 
-Code, checkpoints, per-phase spectra, and archived validation tables (extra templates, surrogate-on-surrogate intervals, and three-box halo tests) are available at \url{https://github.com/HainaHuang729/small-scale-power-21cm} (see \texttt{paper/REPRODUCE.md}, which also documents the $z=0$ linear-power comparison with Planck 2018 \cite{Planck2018}). Full ordered chains and verification checksums are available from the authors upon reasonable request.
+Code, trained checkpoints, per-phase spectra, and archived validation products (including the 55-run atlas, conditional high-$\tau_e$ recoveries, surrogate-on-surrogate intervals, and three-box halo tables) are available at \url{https://github.com/HainaHuang729/small-scale-power-21cm} (see \texttt{paper/REPRODUCE.md}). Full ordered chains and checksums are available from the authors upon reasonable request.
 
 \begin{acknowledgments}
 TKC is supported by the ``Improvement on Competitiveness in Hiring New Faculties'' Funding Scheme (4937210-4937211-4937212), the Direct Grant projects (4053662, 4443786, 4053719) from The Chinese University of Hong Kong, and the Research Grants Council (RGC) Early Career Scheme (24301524). Computations were carried out on the Central High Performance Computing (CHPC) cluster and Department of Physics GPU facilities at The Chinese University of Hong Kong. We thank Edward So, Helen Chan, Anny Cheung, and Nicky Leung for their assistance.
 \end{acknowledgments}
 
 \appendix
-\section{Emulation Validation, Systematics, and Low-Mass Halos}\label{app:provenance}
+\section{Surrogate Validation, Systematics, and Low-Mass Halos}\label{app:validation}
 
-The standard emulator simulations use a $250\,\mathrm{cMpc}$ box with $512^3$ initial-condition cells and a $128^3$ evolved grid on 32 redshifts ($5\le z\le35$) and 32 log-spaced wavenumbers ($0.1\le k/(\mathrm{Mpc}^{-1})\le1$). The history emulator averages five residual multilayer perceptrons; the 10D likelihood pairs an eight-member neutral-fraction ensemble with an eight-member fine-tuned power decoder regularized along the PL row.
-
-The 32-node inference routine evaluates $\tau_e$ with a single trapezoid over $0\le z\le5$ without $z<3$ He\,\textsc{ii} nodes, whereas the dense atlas grid includes He\,\textsc{ii} double reionization. Refining $0\le z\le5$ raises $\tau_e$ by $+0.00390$ ($+0.00495$ with He\,\textsc{ii}), canceling in the truth-centered conditional runs. On the observationally conditioned native pairs, it shifts BT3 history 1 from $0.06582$ to $0.06971$ ($0.07077$ with He\,\textsc{ii}), reduces the passing BT10 history 1 PL controls from nine to seven (without He\,\textsc{ii}), and leaves both selected BT10 joint matches and all four independent phase-pair verifications passing every tolerance ($\tau_e\le0.0649$, $\ell_0\le1.95$).
-
-Table~\ref{tab:blind_240} summarizes 312 paired-IC validation boxes (120 blind and 36 posterior-drawn families). Against native two-phase means, Eq.~\eqref{eq:lnl_21} gives median $|\Delta\ln\mathcal{L}_{21}|$ of $9.886$ (PL), $16.991$ (BT10), and $17.904$ (BT3), dominated by the log determinant (MADs $0.736$, $0.564$, and $0.428$). Direct CPU evaluation reproduces stored total log likelihoods within $0.017$.
+\emph{Surrogate architecture and validation.} The simulation suite uses $250\,\mathrm{cMpc}$ \textsc{21cmFAST} boxes with $512^3$ initial-condition cells ($k_{\rm Ny}=9.49\,h\,\mathrm{Mpc}^{-1}$) and a $128^3$ evolved grid on 32 redshifts ($5\le z\le35$) and 32 log-spaced wavenumbers ($0.1\le k/\mathrm{Mpc}^{-1}\le1$). The 10D likelihood pairs an eight-member neutral-fraction ensemble with an eight-member fine-tuned power decoder regularized along the PL row. Table~\ref{tab:blind_240} summarizes 312 paired-IC validation boxes (120 blind and 36 posterior-drawn families); direct CPU evaluation reproduces stored total log likelihoods within $0.017$.
 
 \begin{table*}[!tp]
-\caption{Validation errors for paired ICs ($L_2$ neutral-fraction history errors and root-mean-square error, RMSE, in dex for power). The shared-variance column holds emulator variance fixed when substituting the native mean and includes the joint reweighting effective sample size (ESS) fraction. The last column gives empirical one- and two-standard-deviation fractions. See text for the normalized replay.}
+\caption{Paired-IC surrogate validation errors ($L_2$ neutral-fraction errors and root-mean-square error in dex for power). The shared-variance column holds emulator variance fixed when substituting the native mean and quotes the joint reweighting effective sample size (ESS) fraction. The final column gives empirical one- and two-standard-deviation coverage fractions.}
 \label{tab:blind_240}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -320,25 +289,19 @@ Closed-loop: $\mathrm{BT3}_{\mathrm{10D}}$ ($12\times 2$) & $0.0050$ & $0.0673$ 
 \end{ruledtabular}
 \end{table*}
 
-\figwide{fig8_supp_systematics.pdf}{\textbf{Native simulation checks.} (a) Per-redshift errors for 12 BT10 and 12 BT3 families, each with two ICs. (b) Template distances after changing resolution or volume. (c) Fraction of the uncapped distance remaining when growth of the spectral enhancement saturates above $k_{\max}$. (d) Distances for four additional templates in all 272 bins and in the $z=10$ slice. The dashed line marks $S_B=5$ for visual reference.}{fig:supp_sys}
-
-A 103-box supplementary suite (Fig.~\ref{fig:supp_sys}) verifies cross-machine parity ($\max|\Delta P|/\sigma=3.08\times 10^{-13}$) and tests numerical convergence. Finer grids (\texttt{B1}: $768^3/256^3$, \texttt{B2}: $1024^3/256^3$ at $250\,\mathrm{cMpc}$) shift $\tau_e$ by $-0.0029$ to $-0.0050$ ($|\tau_{e,\mathrm{B2}}-\tau_{e,\mathrm{B1}}|\le 7\times 10^{-5}$) and raise $S_B$ to $32.5\text{--}33.6$ (emulator IC Nyquist $k_{\rm Ny}=9.49\,h\,\mathrm{Mpc}^{-1}$). An $8\times$ larger volume (\texttt{B3}: $500\,\mathrm{cMpc}$) agrees within $1.8\text{--}2.6\%$ ($S_B=30.0,30.5$), and four fresh seeds yield $S_B=29.7\text{--}31.0$. Saturating the spectral enhancement at $k_{\max}=30\,h\,\mathrm{Mpc}^{-1}$ \cite{Chluba2012} preserves $97.3\%$ (BT10) and $98.3\%$ (BT3) of $S_B$. Five additional conditional recoveries under the log-uniform break prior give $p_+=99.1\%$, $99.3\%$, $97.4\%$, and $92.5\%$ for BT $(10,1.8)$, $(15,2.5)$, $(20,3.0)$, and $(20,2.5)$, and $58.2\%$ for red-tilted $(5,0.5)$.
-
-To test low-mass halo convergence near the $M_{\rm turn}=10^8\,M_\odot$ boundary reached by the first BT10-matched PL control, we evolved paired PL and BT10 collisionless simulations (ICU + gravityCU, $z=149$, FoF linking length $0.2$, $\ge 64$ particles per threshold). At fixed initial cutoff $K$, particle-resolution shifts above $10^8\,M_\odot$ stay below $7\%$ ($L=4\,h^{-1}\,\mathrm{Mpc}$) and $2.6\%$ ($L=8\,h^{-1}\,\mathrm{Mpc}$). Doubling $K$ from $40$ to $80\,h\,\mathrm{Mpc}^{-1}$ boosts the BT10/PL $n_h(>10^8\,M_\odot)$ ratio by $31\text{--}48\%$, while increasing to $120\,h\,\mathrm{Mpc}^{-1}$ reverses it by $-5.6\%$ to $-6.4\%$. Extending box size to $L=25\,h^{-1}\,\mathrm{Mpc}$ ($750^3$ particles, $K=80$) still shifts the $z=10$ PL collapsed fraction by $16.9\text{--}26.0\%$ and cross bias by up to $28.9\%$, while BT10/PL ratios above $3\times 10^8\,M_\odot$ remain within $9.3\%$. Full three-box tables are archived in \texttt{paper/REPRODUCE.md}.
-
-\section{Power-Law Projection and Sampling Validation}\label{app:targeted}
-
-At $m_s=n_s$, varying $k_p$ leaves the primordial spectrum unchanged, yet raw surrogate evaluations across $k_p=1,3,10,30\,h\,\mathrm{Mpc}^{-1}$ produce small log-likelihood ranges ($2.544$ and $1.191$ on the two PL mocks; median $0.748$, max $4.750$ across 128 near-PL draws). Projecting each power prediction, the median neutral-fraction history, and the tabulated log LF via
+\emph{Power-law projection.} At $m_s=n_s$, raw surrogate evaluations vary slightly with $k_p$ (median log-likelihood range $0.748$, maximum $4.750$ across 128 near-PL draws). Projecting each power prediction, the median neutral-fraction history, and the tabulated log LF via
 \begin{align}
 F_{\rm c}(k_p,m_s) &= F(k_p,m_s) + (1-u)^2(1+2u)\nonumber\\
-&\quad\times [F(10,n_s)-F(k_p,n_s)],\\
-u &= \min(1,|m_s-n_s|/0.0875),
+&\quad\times [F(10,n_s)-F(k_p,n_s)],
+\label{eq:pl_proj}
 \end{align}
-removes all residual $k_p$ dependence to numerical precision.
+with $u=\min(1,|m_s-n_s|/0.0875)$, removes residual $k_p$ dependence along the PL line to numerical precision.
 
-We evaluate the observationally conditioned mock posteriors with stationary replica-exchange ensembles. All seven noiseless surrogate targets ($D_0$ plus two histories each for PL, BT10, and BT3; intervals archived in \texttt{paper/REPRODUCE.md}) pass mixing checks and contain every input at both $20$ and $30\,h\,\mathrm{Mpc}^{-1}$. For the 32 noisy native realizations per history (Table~\ref{tab:native}), we apply importance reweighting with direct refits where needed (two BT3 trials remain unresolved). Correlating adjacent bins within redshift rows by $0.3$ preserves the BT10 split ($30\text{--}31$ vs.\ $10\text{--}13$ covering trials under the log-uniform prior), and stationary restarts for red-tilt $(5,0.5)$ and BT $(20,3.0)$ reach $\widehat R_{\max}=1.0039$ and $1.0023$.
+\emph{Optical-depth quadrature and cold-gas residual.} The 32-node inference grid integrates $\tau_e$ with a single trapezoid over $0\le z\le5$ without $z<3$ He\,\textsc{ii} nodes. Refining $0\le z\le5$ raises $\tau_e$ by $+0.00390$ ($+0.00495$ with He\,\textsc{ii}), shifting BT3~1 from $0.06582$ to $0.06971$ ($0.07077$ with He\,\textsc{ii}), reducing passing BT10~1 PL controls from nine to seven (without He\,\textsc{ii}), and leaving both selected BT10 joint matches and all four independent phase-pair checks passing every tolerance ($\tau_e\le0.0649$, $\ell_0\le1.95$). For BT3~2, the largest native weighted residual ($150.44$) arises predominantly ($93\%$) from $z=5.9\text{--}6$, where the light cone samples weakly heated gas ($8.2\,\mathrm{K}$ at $z=6.355$); raising $L_X$ tenfold warms the gas to $34.6\,\mathrm{K}$ and drops that two-row penalty from $140.13$ to $0.13$.
 
-For BT3 history 2, the largest native weighted residual ($150.44$) arises predominantly ($93\%$) from $z=5.9\text{--}6$, where the light cone samples weakly heated gas ($8.2\,\mathrm{K}$ at $z=6.355$, $x_{\rm HI}=0.0065$). Increasing $L_X$ tenfold raises the gas temperature to $34.6\,\mathrm{K}$ and drops the two-row penalty from $140.13$ to $0.13$, confirming weak late-time heating as the dominant source without altering interval recovery conclusions.
+\emph{Numerical convergence, saturation, and archived tests.} A 103-box supplementary suite verifies cross-machine parity ($\max|\Delta P|/\sigma=3.08\times10^{-13}$), grid refinement ($768^3/256^3$ and $1024^3/256^3$ at $250\,\mathrm{cMpc}$ shift $\tau_e$ by $-0.0029$ to $-0.0050$, agreeing between themselves to $\le7\times10^{-5}$), and volume convergence ($500\,\mathrm{cMpc}$ agrees within $1.8\text{--}2.6\%$). Saturating the small-scale spectral enhancement above $k_{\max}=30\,h\,\mathrm{Mpc}^{-1}$ \cite{Chluba2012} preserves $97.3\%$ (BT10) and $98.3\%$ (BT3) of the fixed-template distance. Archived conditional high-$\tau_e$ runs (27-point HST LF, truth-centered $\tau_e$) yield consistent ordering ($p_+=76.7\%$ PL, $99.7\%$ BT10, all draws BT3), and correlating adjacent bins within redshift rows by $0.3$ preserves the BT10 noisy-trial split ($30\text{--}31$ vs.\ $10\text{--}13$ covering trials under the log-uniform prior).
+
+\emph{Low-mass halo resolution.} Near the $M_{\rm turn}=10^8\,M_\odot$ boundary reached by the BT10~1 PL control, paired PL and BT10 collisionless runs (FoF linking length $0.2$, $\ge64$ particles per threshold) show particle-resolution shifts below $7\%$ ($L=4\,h^{-1}\,\mathrm{Mpc}$) and $2.6\%$ ($L=8\,h^{-1}\,\mathrm{Mpc}$) at fixed initial cutoff $K$. Doubling $K$ from $40$ to $80\,h\,\mathrm{Mpc}^{-1}$ boosts the BT10/PL $n_h(>10^8\,M_\odot)$ ratio by $31\text{--}48\%$, while increasing to $120\,h\,\mathrm{Mpc}^{-1}$ reverses it by $-5.6\%$ to $-6.4\%$. At $L=25\,h^{-1}\,\mathrm{Mpc}$ ($750^3$ particles, $K=80$), BT10/PL ratios above $3\times10^8\,M_\odot$ remain within $9.3\%$, though the $z=10$ PL collapsed fraction still shifts by $16.9\text{--}26.0\%$. Full three-box tables are archived in \texttt{paper/REPRODUCE.md}.
 
 \bibliography{manuscript_prd}
 \end{document}
