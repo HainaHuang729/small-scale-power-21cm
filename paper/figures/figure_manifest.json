@@ -13,7 +13,7 @@
     "width": "column",
     "filename": "fig3_3tier_attribution.pdf",
     "label": "fig:attribution",
-    "caption": "\\textbf{Nuisance-refitted log likelihood relative to PL.} Lines interpolate $\\Delta\\ln\\mathcal L_{\\rm PL}=-2$ on a nonuniform $10\\times10$ grid. Each reference is the best archived fit on the $m_s=0.968$ row. The LF uses 34 observed points. The second tier adds a PL-centered synthetic $\\tau$ and the dark-pixel bound. The third adds synthetic PL power at fixed PL covariance. Counts strictly above the line are 76, 76 and 60. Referencing each coarse grid maximum gives 21, 21 and 57. The counts depend on sampling and reference choice. No probability or confidence level is assigned to the lines.",
+    "caption": "\\textbf{Nuisance-refitted log likelihood relative to PL.} Lines interpolate $\\Delta\\ln\\mathcal L_{\\rm PL}=-2$ on a nonuniform $10\\times10$ grid. Each reference is the best fit on the $m_s=0.968$ row. The LF uses 34 observed points. The second tier adds a PL-centered synthetic $\\tau_e$ and the dark-pixel bound. The third adds synthetic PL power at fixed PL covariance. Counts strictly above the line are 76, 76, and 60. Referencing each coarse grid maximum gives 21, 21, and 57. The counts depend on sampling and reference choice. No probability or confidence level is assigned to the lines.",
     "sha256": "7baf831c7c66f773665c8c98241bf116cbbf53298e2fc9115d316e89232092fc",
     "receipt_sha256": "c61757b79ad8240df766e9af8c62ec70406eb085f0908bc05d86c11835267147"
   },
@@ -22,7 +22,7 @@
     "width": "wide",
     "filename": "fig4_park_corner.pdf",
     "label": "fig:posterior",
-    "caption": "\\textbf{Legacy fixed-spectrum astrophysical fits.} The lower triangle compares LF alone (slate), LF with reionization data (amber), and conditional power-spectrum fits for PL (navy) and BT10 (teal). Markers indicate fiducial values. The upper panels illustrate LFs, neutral fraction and the 24 production bandpowers per template at $z=10$ with PL-side uncertainties. The insets illustrate the observables separately from the older chains. The full 10D recovery runs have different priors and likelihood inputs.",
+    "caption": "\\textbf{Fixed-spectrum astrophysical fits.} The lower triangle compares LF alone (slate), LF with reionization data (amber), and conditional power-spectrum fits for PL (navy) and BT10 (teal). Markers indicate fiducial values. The upper panels illustrate LFs, neutral fraction, and the 24 HERA-272 bandpowers per template at $z=10$ with PL-side uncertainties. The insets illustrate the observables separately from the fixed-spectrum chains. The full 10D recovery runs have different priors and likelihood inputs.",
     "sha256": "8f055483cc82eb634b8f10b939b20f6b844cb5fa10927defafd9fd41de3eb421",
     "receipt_sha256": "81c6092492825d7515dada1b8701a9f2abf923cc52c57b70ac6a8c7065030372"
   },
@@ -31,7 +31,7 @@
     "width": "wide",
     "filename": "fig5_atlas_5field_slices.pdf",
     "label": "fig:atlas_slices",
-    "caption": "\\textbf{Matched-seed five-field spatial slices ($256\\times 256$, $250\\,\\mathrm{cMpc}$) from the high-resolution \\textsc{21cmFAST} parameter atlas.} Columns share common colorbars across all models for density contrast $\\delta=\\rho/\\bar{\\rho}-1$, kinetic temperature $\\log_{10}(T_k/\\mathrm{K})$, 21-cm spin temperature $\\log_{10}(T_s/\\mathrm{K})$, ionized fraction $x_{\\mathrm{HII}}$, and brightness temperature $\\delta T_b$ ($\\mathrm{mK}$); inset badges quote slice medians ($T_k, T_s$) or means ($x_{\\mathrm{HII}}, \\delta T_b$). Top three rows compare Matched PL, $\\mathrm{BT}\\,(10, 2.5)$, and strong enhancement $\\mathrm{BT}\\,(10, 4.0)$ during cosmic-dawn coupling and heating ($z=14.35$). Bottom two rows compare Matched PL against $\\mathrm{BT}\\,(10, 2.5)$ at mid-reionization ($z=8.17$, where $\\mathrm{BT}\\,(10, 4.0)$ has already reached $x_{\\mathrm{HII}}=1.00$).",
+    "caption": "\\textbf{Matched-seed five-field spatial slices ($256\\times 256$, $250\\,\\mathrm{cMpc}$) from the high-resolution \\textsc{21cmFAST} parameter atlas.} Columns share common colorbars across all models for density contrast $\\delta=\\rho/\\bar{\\rho}-1$, kinetic temperature $\\log_{10}(T_k/\\mathrm{K})$, 21-cm spin temperature $\\log_{10}(T_s/\\mathrm{K})$, ionized fraction $x_{\\mathrm{HII}}$, and brightness temperature $\\delta T_b$ ($\\mathrm{mK}$); inset badges quote slice medians ($T_k, T_s$) or means ($x_{\\mathrm{HII}}, \\delta T_b$). Top three rows compare Matched PL, $\\mathrm{BT}\\,(10, 2.5)$, and strong enhancement $\\mathrm{BT}\\,(10, 4.0)$ during cosmic-dawn coupling and heating ($z=14.35$). Bottom two rows compare Matched PL against $\\mathrm{BT}\\,(10, 2.5)$ at mid-reionization ($z=8.17$), where $\\mathrm{BT}\\,(10, 4.0)$ has already reached $x_{\\mathrm{HII}}=1.00$.",
     "sha256": "297347b8d705f42ce6cdd3081f1c661cbc5b8e150755b5690d6fac7fcb9bd343",
     "receipt_sha256": "04edbfa8af0bbb6268f7384073887eabe1e6f0d5e32a23874f4fd363967185b4"
   },
@@ -40,7 +40,7 @@
     "width": "wide",
     "filename": "fig6_atlas_and_ps.pdf",
     "label": "fig:atlas_ps",
-    "caption": "\\textbf{Global evolution, trough locations and synthetic power.} (a) Atlas brightness temperature and ionized fraction for matched initial phases. (b) Trough redshift and depth in 55 runs. Lines connect one-at-a-time variations. (c) Conditional mock spectra at $k=0.24384\\,\\mathrm{Mpc}^{-1}$ versus redshift. Error bars give $\\sqrt{\\sigma_{\\rm HERA}^2+(0.2\\,\\Delta^2_{\\rm PL})^2}$ at the PL template. Values below $0.25\\,\\mathrm{mK}^2$ are clipped for display. Different galaxy parameters and resolutions enter the atlas and mock panels.",
+    "caption": "\\textbf{Global evolution, trough locations, and synthetic power.} (a) Atlas brightness temperature and ionized fraction for matched initial phases. (b) Trough redshift and depth in 55 runs. Lines connect one-at-a-time variations. (c) Conditional mock spectra at $k=0.24384\\,\\mathrm{Mpc}^{-1}$ versus redshift. Error bars give $\\sqrt{\\sigma_{\\rm HERA}^2+(0.2\\,\\Delta^2_{\\rm PL})^2}$ at the PL template. Values below $0.25\\,\\mathrm{mK}^2$ are clipped for display. Different galaxy parameters and resolutions enter the atlas and mock panels.",
     "sha256": "64e9b6c8d7e854223562e4fe5094fff5184f892223d6058e6fd8e5aa8e5db1d8",
     "receipt_sha256": "de3f3f0e9d3cfcd0080834facc74d7b41f90e486081f7eece0c016c7e863c31d"
   },
@@ -49,7 +49,7 @@
     "width": "wide",
     "filename": "fig7_10d_kpms_and_pk.pdf",
     "label": "fig:mf10d",
-    "caption": "\\textbf{Conditional mock recovery in ten dimensions.} (a) Smoothed 68\\% and 95\\% density contours in $(\\log_{10} k_p,m_s)$ for the native log-uniform break prior (solid and dashed). Dotted lines give the 68\\% contours after reweighting to a uniform break prior. Stars mark the two broken-spectrum injections. The horizontal line marks PL. (b) Pointwise median and central 68\\% intervals of the fixed-$\\sigma_8$ log power ratio for the native prior, with dashed input curves. Shading above $9.49\\,h\\,\\mathrm{Mpc}^{-1}$ indicates scales beyond the production IC Nyquist frequency. The model links all scales. These provisional bands describe conditional synthetic spectra.",
+    "caption": "\\textbf{Conditional mock recovery in ten dimensions.} (a) Smoothed 68\\% and 95\\% density contours in $(\\log_{10} k_p,m_s)$ for the native log-uniform break prior (solid and dashed). Dotted lines give the 68\\% contours after reweighting to a uniform break prior. Stars mark the two broken-spectrum injections. The horizontal line marks PL. (b) Pointwise median and central 68\\% intervals of the fixed-$\\sigma_8$ log power ratio for the native prior, with dashed input curves. Shading above $9.49\\,h\\,\\mathrm{Mpc}^{-1}$ indicates scales beyond the emulator IC Nyquist frequency. The model links all scales. These conditional bands apply to the synthetic spectra defined in Sec.~\\ref{sec:obs}.",
     "sha256": "b84bb6f8f06fd069e2f3bd7158d8ceed01ca6e8b82b2cf53c9ff8da696d60970",
     "receipt_sha256": "864764f433acdd3226275ef14593866f1bd800654d2ee7b8cca24b803d37b321"
   },
