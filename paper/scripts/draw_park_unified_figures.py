@@ -427,56 +427,116 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
 
 
 # =============================================================================
-# FIG. 2: 10x10 Three-Tier Attribution Boundary k_p,crit(m_s)
+# FIG. 2: 10x10 Three-Tier Attribution Boundary k_p,crit(m_s) with Grid Cells
 # =============================================================================
 def draw_fig2_attribution() -> None:
     import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
     from matplotlib.lines import Line2D
     from matplotlib.ticker import NullFormatter
 
-    apply_nonlinear_style(base_fontsize=8.8)
+    apply_nonlinear_style(base_fontsize=8.6)
     report = json.loads((QA / "profile_diagnostic.json").read_text())
     tiers = report["tiers"]
 
-    fig = plt.figure(figsize=(3.55, 3.35))
-    ax = fig.add_axes([0.155, 0.155, 0.815, 0.655])
+    fig = plt.figure(figsize=(3.75, 3.35))
+    ax = fig.add_axes([0.145, 0.155, 0.675, 0.655])
+    cax = fig.add_axes([0.840, 0.155, 0.032, 0.655])
 
-    # Nonlinear-style k_Ny shading + vertical dashed reference
+    # Extract 10x10 grid and midpoint cell edges (log in k_p, linear in m_s)
+    cells_21 = tiers["lf_reion_hera272"]["cells"]
+    x = np.unique([c["kp"] for c in cells_21])
+    y = np.unique([c["ms"] for c in cells_21])
+    z21 = np.array([c["delta_pl"] for c in cells_21]).reshape(len(y), len(x))
+
+    lx = np.log10(x)
+    lx_edges = np.empty(len(lx) + 1)
+    lx_edges[1:-1] = 0.5 * (lx[:-1] + lx[1:])
+    lx_edges[0] = lx[0]
+    lx_edges[-1] = lx[-1]
+    x_edges = 10.0 ** lx_edges
+
+    y_edges = np.empty(len(y) + 1)
+    y_edges[1:-1] = 0.5 * (y[:-1] + y[1:])
+    y_edges[0] = y[0]
+    y_edges[-1] = y[-1]
+
+    # Restrained nonlinear-compatible palette on linear [-20, 0]:
+    # strongly excluded (-20) -> steel cobalt, -2 (pos 0.90) -> pale ice blue, 0 (pos 1.0) -> crisp white
+    from matplotlib.colors import Normalize
+    cmap = LinearSegmentedColormap.from_list(
+        "nl_attrib",
+        [
+            (0.00, "#1f538a"),
+            (0.45, "#4b84bd"),
+            (0.80, "#a8cae8"),
+            (0.90, "#deecf8"),
+            (1.00, "#ffffff"),
+        ],
+    )
+    norm = Normalize(vmin=-20.0, vmax=0.0)
+    mesh = ax.pcolormesh(
+        x_edges, y_edges, np.clip(z21, -20.0, 0.0),
+        cmap=cmap, norm=norm, shading="flat",
+        edgecolors="0.80", linewidth=0.45, zorder=0.5,
+    )
+
+    cb = fig.colorbar(mesh, cax=cax, extend="min")
+    cb.set_ticks([-20, -15, -10, -5, -2, 0])
+    cb.set_ticklabels([r"$\leq-20$", r"$-15$", r"$-10$", r"$-5$", r"$-2$", r"$0$"])
+    cb.ax.axhline(-2.0, color="#0d3b66", lw=1.3)
+    cb.ax.tick_params(labelsize=7.3, direction="in", length=3.2, width=0.9, color=COL_INK)
+    cb.outline.set_linewidth(1.05)
+    cb.outline.set_edgecolor(COL_INK)
+    cb.set_label(r"$\Delta\ln\mathcal{L}_{\rm PL}$ (+ HERA-272)", fontsize=8.1, fontweight="bold", labelpad=3.5)
+
+    # Nonlinear-style k_Ny vertical dashed reference
     k_ny = 9.49
-    ax.axvspan(k_ny, 30.0, color="0.82", alpha=0.30, lw=0, zorder=0)
-    ax.axvline(k_ny, color="0.25", ls="--", lw=0.95, alpha=0.9, zorder=1)
-    ax.text(k_ny * 0.95, 0.58, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom", fontsize=7.4, color="0.25")
+    ax.axvline(k_ny, color="0.20", ls="--", lw=1.0, alpha=0.9, zorder=2.5)
+    ax.text(
+        k_ny * 0.94, 0.57, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom",
+        fontsize=7.2, color="0.15",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.7), zorder=5,
+    )
 
-    ax.axhline(NS, color="0.35", ls=":", lw=0.95, zorder=1)
-    ax.text(28.5, 1.03, r"PL ($m_s=0.968$)", ha="right", va="bottom", fontsize=7.6, color="0.25")
+    ax.axhline(NS, color="0.25", ls=":", lw=1.0, zorder=2.5)
+    ax.text(
+        28.5, 1.04, r"PL ($m_s=0.968$)", ha="right", va="bottom",
+        fontsize=7.3, color="0.20",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=0.6), zorder=5,
+    )
 
     tier_styles = [
-        ("lf", "UV LF only", COL_BT3, "-", 2.1),
+        ("lf", "UV LF only", COL_BT3, "-", 2.2),
         ("lf_reion", r"UV LF + $\tau_e$ + $x_{\rm HI}$", COL_PL, "--", 1.55),
-        ("lf_reion_hera272", "+ Mock HERA-272 (PL)", COL_BT10, "-", 2.0),
+        ("lf_reion_hera272", "+ Mock HERA-272 (PL)", "#0d3b66", "-", 2.1),
     ]
     handles = []
     for key, label, col, ls, lw in tier_styles:
         t = tiers[key]
         cells = t["cells"]
-        x = np.unique([c["kp"] for c in cells])
-        y = np.unique([c["ms"] for c in cells])
         z = np.array([c["delta_pl"] for c in cells]).reshape(len(y), len(x))
         if key == "lf_reion_hera272":
-            ax.contourf(x, y, z, levels=[-1e6, -2.0], colors=[COL_BT10], alpha=0.14, zorder=1.5)
-        ax.contour(x, y, z, levels=[-2.0], colors=[col], linestyles=[ls], linewidths=lw, zorder=3.0)
+            ax.contour(x, y, z, levels=[-2.0], colors=["white"], linestyles=["-"], linewidths=lw + 1.1, zorder=3.0)
+        ax.contour(x, y, z, levels=[-2.0], colors=[col], linestyles=[ls], linewidths=lw, zorder=3.2)
         handles.append(Line2D([0], [0], color=col, ls=ls, lw=lw, label=rf"{label} ({t['n_pl']}/100)"))
 
     # Mark BT3 (inside excluded zone) vs BT10 (outside hard exclusion zone)
-    ax.plot(3.0, 2.0, marker="*", ms=8.5, mfc=COL_BT3, mec="white", mew=0.6, ls="none", zorder=6)
-    ax.text(2.75, 1.84, "BT3", ha="right", va="top", fontsize=8.0, fontweight="bold", color=COL_BT3,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=0.6), zorder=7)
-    ax.plot(10.0, 2.5, marker="*", ms=8.5, mfc=COL_BT10, mec="white", mew=0.6, ls="none", zorder=6)
-    ax.text(10.8, 2.55, "BT10", ha="left", va="bottom", fontsize=8.0, fontweight="bold", color=COL_BT10,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=0.6), zorder=7)
+    ax.plot(3.0, 2.0, marker="*", ms=9.0, mfc=COL_BT3, mec="white", mew=0.65, ls="none", zorder=6)
+    ax.text(
+        2.72, 1.83, "BT3", ha="right", va="top", fontsize=7.9, fontweight="bold", color=COL_BT3,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, pad=0.7), zorder=7,
+    )
+    ax.plot(10.0, 2.5, marker="*", ms=9.0, mfc=COL_BT10, mec="white", mew=0.65, ls="none", zorder=6)
+    ax.text(
+        10.9, 2.55, "BT10", ha="left", va="bottom", fontsize=7.9, fontweight="bold", color=COL_BT10,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, pad=0.7), zorder=7,
+    )
 
-    ax.text(1.13, 3.68, r"Excluded ($\Delta\ln\mathcal{L}<-2$)", fontsize=7.6, fontweight="bold", color=COL_BT10,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=1.0), zorder=7)
+    ax.text(
+        1.13, 3.69, r"Excluded ($\Delta\ln\mathcal{L}<-2$)", fontsize=7.4, fontweight="bold", color="#0d3b66",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=1.0), zorder=7,
+    )
 
     ax.set_xscale("log")
     ax.set(xlim=(1.0, 30.0), ylim=(0.5, 4.0))
@@ -486,14 +546,14 @@ def draw_fig2_attribution() -> None:
     ax.set_yticks(np.arange(0.5, 4.1, 0.5))
     ax.set_xlabel(r"Break wavenumber $k_p\ [h\,\mathrm{Mpc}^{-1}]$")
     ax.set_ylabel(r"Small-scale slope $m_s$")
-    format_nl_axes(ax, grid=True, minor_x=False, minor_y=True)
+    format_nl_axes(ax, grid=False, minor_x=False, minor_y=True)
 
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.56, 0.995),
-        ncol=1, fontsize=7.6, frameon=False,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.48, 0.995),
+        ncol=1, fontsize=7.5, frameon=False,
         handlelength=2.1, labelspacing=0.22,
         title=r"Refitted cells with $\Delta\ln\mathcal{L}_{\rm PL} > -2$",
-        title_fontsize=8.0,
+        title_fontsize=7.9,
     )
     save_fig(fig, "fig_park_attribution")
 
