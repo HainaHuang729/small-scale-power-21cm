@@ -1,0 +1,262 @@
+{
+  "plan": "e4e18e3d7983d1cc612321111c0e71569de9b14e0560148f60664d3874b0b793",
+  "families": {
+    "D1_bt3_0_basis_0": {
+      "job": "499990",
+      "device": "NVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "db17aed62916d9e67340f4e3390a2df3529cec3efb71e0b6dcd422ebc7bed612"
+      }
+    },
+    "D1_bt3_0_basis_1": {
+      "job": "499991",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "d5f0fc7d7c8897d7967d357977a33c6fe17d46291ed28e8f52a071dcbb1d3bde"
+      }
+    },
+    "D1_bt3_0_basis_2": {
+      "job": "499992",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "ec6485c625d83103d5c635c1c6eabd862dae5929d80ea48854dbfb973e18127a"
+      }
+    },
+    "D1_bt3_0_basis_3": {
+      "job": "499993",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "afa64bc4dd309cdddf0c4e7e2073b6612a9443929d38b9a955ea98cfe035f7b2"
+      }
+    },
+    "D1_bt3_0_basis_4": {
+      "job": "499994",
+      "device": "NVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090\nNVIDIA GeForce RTX 4090",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "02868ed7ef6a0c16c709c20839f7e5b92afd4f9ec1d8a3de7f08e0add3469739"
+      }
+    },
+    "D1_bt3_0_basis_5": {
+      "job": "499995",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "a9778fb38589efe5cd73396189c363329e307516d41bbfed5da81e1bce847231"
+      }
+    },
+    "D1_bt3_0_basis_6": {
+      "job": "499996",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "837d358edf8fc6cecf2288b35b54414ad85c662e49325a87ea2bb3b73ca2c207"
+      }
+    },
+    "D1_bt3_0_basis_7": {
+      "job": "499988",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "692a324958c185305d0f57aa86bff73891c4cac31e03c224abe6cb86564af757"
+      }
+    },
+    "D1_bt3_1_basis_0": {
+      "job": "499997",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "2bd7602c017c0fb501a5fa76e946d2bd4965d44b1a7a1a0d4dd8b97c722e93a8"
+      }
+    },
+    "D1_bt3_1_basis_1": {
+      "job": "499998",
+      "device": "NVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "cb5fb71922c89dd9ca94e8986de07664f66126e0bc24af2eb3e53ae01b2875cc"
+      }
+    },
+    "D1_bt3_1_basis_2": {
+      "job": "499999",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "b948dab2a3226b5c6f4f1bafbbd466c9c7b9608fe4c873c01c7af6b44eb0297a"
+      }
+    },
+    "D1_bt3_1_basis_3": {
+      "job": "500000",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "bcffeea1045f40d3031685f81adac69ebcaf3bceab0cfcc9c522a2ede951f2d2"
+      }
+    },
+    "D1_bt3_1_basis_4": {
+      "job": "500001",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "191de16ff3ee158b293db5b1920bac37dc14e7ddf1becbc6ccf752c7b94f6df6"
+      }
+    },
+    "D1_bt3_1_basis_5": {
+      "job": "500002",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "50b068e769a0ccb0e018079de376daf23271653cbf298c1649722fa23f2aa8cd"
+      }
+    },
+    "D1_bt3_1_basis_6": {
+      "job": "500003",
+      "device": "NVIDIA RTX A6000\nNVIDIA RTX A6000",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "c0c6a2be5735abd9072c818440ee64e8462fbf07e101fa7321415f3a7bb45be6"
+      }
+    },
+    "D1_bt3_1_basis_7": {
+      "job": "499989",
+      "device": "NVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB\nNVIDIA A800-SXM4-80GB",
+      "shared_objects": {
+        "c_21cmfast.cpython-310-x86_64-linux-gnu.so": "43228505925ab723d99d14a098466bc398af575e4e83500070af6c0782cc3ac9"
+      }
+    }
+  },
+  "files": {
+    "tasks/task_000/spectra.npz": "18fe00918c726ac21c4a95445f72e2068ff070d85d37a49d33b2f24fb3ed6ff6",
+    "tasks/task_000/report.json": "d6e1d9f353745a07b4f0c468875d4cffa51455863cbf070b0f16fb2b86368dba",
+    "tasks/task_001/spectra.npz": "859d96e6dcb894b4e0fe2e362da889993539d56d116c55573e501cb5f7ef5b89",
+    "tasks/task_001/report.json": "2e3f26d4ded01d81caccf10a649a55ead6822a124adab05fb76531a6bd973a21",
+    "tasks/task_002/spectra.npz": "e8125f8acc4082eff804db864b0f52b36652e7cc9c8232ade146fad3f231a95a",
+    "tasks/task_002/report.json": "ce5471632675333fb584f5b41094df23ad61dd4fc002b56ddbf5fc876ac0f73d",
+    "tasks/task_003/spectra.npz": "53eac28cf013703e77bd09c813641c088933fba56d218eb95d56623079887d4f",
+    "tasks/task_003/report.json": "d85e88a33e0b963fd0df18a163e716a58952f690783bc7b7b3f255d8ca476e9e",
+    "tasks/task_004/spectra.npz": "16262a255383b59d7b44e0b9e16501da3dc4ed26769fde3ba875399e89d07b18",
+    "tasks/task_004/report.json": "68ddc45817207bb21fabf62208000ac84c9bc4149bcc2283072ee9ba5c39b2ba",
+    "tasks/task_005/spectra.npz": "282afbf88ce6f1235b586681b31305d6d722da6eb5ed45fa83e4e4f5f1602a9d",
+    "tasks/task_005/report.json": "9a15ebee21545719e5316b68cc927532db9079219dfba4dbaa36d386cd4910cc",
+    "tasks/task_006/spectra.npz": "7e8ec879be6a93eb31a3ab460ec2d1b9801dc1f543db6581d2250f942f9e2834",
+    "tasks/task_006/report.json": "367ebcec8edee8d2191e74814e08d2c4e3c74c9823e4fb61831ae7cb4dac3212",
+    "tasks/task_007/spectra.npz": "983bea4d1e118b8196c8ddab5fdc48a521ad586888e34db97383b5359c04345e",
+    "tasks/task_007/report.json": "f6e1aaf084fc8d8be1495a81e1b8d1bb8694c2267ba982de363152b2f6ae4a64",
+    "tasks/task_008/spectra.npz": "8ec4e42db1dd8fbe5b654bdde7378ef3050a0d4c66e401c971362a381e89cf1f",
+    "tasks/task_008/report.json": "3a6270968c450aa2df956ef64c4dd736cc323839602ce02c323788187bda62d5",
+    "tasks/task_009/spectra.npz": "54f4104ae3de3da40d243539e2ec6dcc60e2f84f7f297f0b6d429242d2d71c1f",
+    "tasks/task_009/report.json": "db97b38f4932995a17401239bf7514e8b6f7db08de287c689fc27a5b26b88410",
+    "tasks/task_010/spectra.npz": "8d2b1c6cc41746809817df4f499fa48aaaa58f25887bc16caa2ededd594c104f",
+    "tasks/task_010/report.json": "2b18f9770b9c7fce87fc221887467448161307655e8a5ba5686ad819e83119e9",
+    "tasks/task_011/spectra.npz": "19152a8cd7af8f65d4ff7be556af6d42b2fa357c50c3d198e4601afe24b1dcfa",
+    "tasks/task_011/report.json": "0cb94afb57d239e3654c9f238d73d667178348da8cac0080747273eb4d10efd9",
+    "tasks/task_012/spectra.npz": "2ecb6c86bbd525322382e796a1ef9aa54cbd862c50e8233e83763a5a7fb682a0",
+    "tasks/task_012/report.json": "22770cec0b29965af1febe9e94411e90e89b79fc2e4052dcf5cff4dc39288ece",
+    "tasks/task_013/spectra.npz": "5874995c468eda29e778cbddc7fa95a5156910e01645543d3e39487d70b22dcb",
+    "tasks/task_013/report.json": "14fa21c33c9ae22547a9fbe5aef75afc12ac966f7644ee7efa0df9355bbd1a62",
+    "tasks/task_014/spectra.npz": "d7454377247b9f424f21d56c18235fd254d8d7b4b425b03b0db92c82d5d2edb3",
+    "tasks/task_014/report.json": "d61f91863cf2a202ec5cb3187d91d51ff70d6d2c264da39e12ce8208b55e4237",
+    "tasks/task_015/spectra.npz": "8b17efe383a3a8e1e4cbe5a5c1000824fd1565f9befd063730127bfbfc776a76",
+    "tasks/task_015/report.json": "dc092bbc0af77984e2a9f5c80340d73f1f2e51f6d69afadf4e2622717522483d",
+    "tasks/task_016/spectra.npz": "b8fde077b92d354923848af843f0a42d74b4b5ba297373f0b45c595cbc5241e4",
+    "tasks/task_016/report.json": "0ed4d167c4fd56c50a7314a5ab12d13b3cfde78c9b905531522ec0ad969f69d0",
+    "tasks/task_017/spectra.npz": "0039714dba1ab61fd4ead506ff9481d2513f23bc057f658e1113e4761b4dcfa4",
+    "tasks/task_017/report.json": "b5efb53bba055c04a34ef1e3f21596a1e0419478113a6520baf3e41f42a71230",
+    "tasks/task_018/spectra.npz": "140cc800852786163ca958af4c44667d18a5a272bd7c9c14fe1ed539f9b1517f",
+    "tasks/task_018/report.json": "c4e26522d31032516e8e56bc17cca26fa8788421640aa4c74757f919911097cb",
+    "tasks/task_019/spectra.npz": "ac25498ed9dd902941b43df52ee5c31acedd12695faf02bc834f44cf5e91b6b6",
+    "tasks/task_019/report.json": "061a126f5ffe2b59871bd6708fe11089c822941265a1078cd6e56987d514ffc1",
+    "tasks/task_020/spectra.npz": "140172e7ada5b94dd8f0a459e83b6f230da6f49a18e12104c9a1d421c679e31e",
+    "tasks/task_020/report.json": "5aebd30976aeec2403a906b31a5104c685813e74462300851fea133a69eb3469",
+    "tasks/task_021/spectra.npz": "b2946a448b9c420a274734267ca8513418b3c694051f8409fb1d3c41b5f17ed6",
+    "tasks/task_021/report.json": "e0c9e837c39ddca1cb1728e03804a2cc6bbc7ffe2756b8fa1438b9bebcb39b42",
+    "tasks/task_022/spectra.npz": "9a00948f95dabab84d0a19078bbfc1969dda7b633de5e4ff25ac6841f478a45e",
+    "tasks/task_022/report.json": "7d712e64b60730c6d450ddcaad5c0820ff006bb1dcf3000aa2a8c4094a89392b",
+    "tasks/task_023/spectra.npz": "98f0983db3bb9fe60347bc6d2aaf7a7bcaf066dea96e97f82700df0c3cdd246e",
+    "tasks/task_023/report.json": "8c27308c643c9d9f0c0e5955b0e1b4382c5f65916ad6a4fc865c30bbcb10bc23",
+    "tasks/task_024/spectra.npz": "477c1d37f6147dfa9fe5efcc0b40486ba749d8fa548610e570aa7b7108248118",
+    "tasks/task_024/report.json": "5377006d0bf22a7909393318f5cbcedbb297b2b77eee9568b7524b8dc206bc87",
+    "tasks/task_025/spectra.npz": "3c646bda32bbc2efe80254427e77051960dbd449f0c40a9b013d7386b1c8e9c8",
+    "tasks/task_025/report.json": "e35d7ea3c1df7457e5d33c63249338707173fa867aa88cb3222d940b63f2bfb4",
+    "tasks/task_026/spectra.npz": "02bc2536b212d87e502bbfab26c3788c22b2172a391f972410e65506c293e6a1",
+    "tasks/task_026/report.json": "bc0fc2897292b0177317d4ad728c7eaf926a50b742a122fd4eec354541258560",
+    "tasks/task_027/spectra.npz": "6274567671fb4593d947440da4b17261ec44e72e498747654aeef26ed82bbda5",
+    "tasks/task_027/report.json": "48c15b9b11cfd3bd0be25451c7c67cbd5adb9406ce60389dcd446cfefa5affae",
+    "tasks/task_028/spectra.npz": "d8ada4e81b8225813c26da00f2d70a7e122f929e35d19155d3f65113c4ce8d93",
+    "tasks/task_028/report.json": "35b220a7664f5fed24ebdcf85c1c56aa91dc85a07b670aaac809f15cec5ee646",
+    "tasks/task_029/spectra.npz": "3c20b09c3a153cc7242c8a21b40cd857fed8bfbd6896355cf3d77896617fb248",
+    "tasks/task_029/report.json": "71a7ba709a9b20fc07a6c4657c05f766460bab22721e03aa063cb423943961f7",
+    "tasks/task_030/spectra.npz": "628e50cfa6d0ee27962437af02274cd05dbf2ec3dc698391a5023e922f60fdae",
+    "tasks/task_030/report.json": "1bdecb86c697bf732104a71fb8e204af3f43cb049976f25239d1fbe4d7ab7a6e",
+    "tasks/task_031/spectra.npz": "b9e52770b4fa278d8798a5ea921ef01ceff42c0c687409c66edcc26e2e356bed",
+    "tasks/task_031/report.json": "1ba0973e2877079c79027a4abbda71b947fe3b8141076cf4b9703a7bc759b96a"
+  },
+  "runner": "d60c955c8c647f7384aa9aec33138f427dfc3bd1e51a20d7c2be30195c538950",
+  "sources": {
+    "attribute_lightcone.py": "8b4c99debadbcb39b0fe51b68f46d0b2a84a43aff550709ae5eb1f5e6b028991",
+    "brightness.cu": "7fe3238fce87156b9bbf2650463426dd43080cf1df99527dc3341cba047af850",
+    "brightness_patch.py": "e5f19efec1d3f7b1a549d52e1bb2947033fb455ef838cefc4e7e99f80f95d521",
+    "brightness_runtime.py": "c5a6a751e9f7af50d84b66108759afb57545548eaa00765bd34802b9abcaa6d5",
+    "build.py": "34d8faef4ff191cd14acd357dd371076125622dd0efdf75e5bff658652386208",
+    "conditional.cu": "eb198f6e0b35e5a0552184ff2b53345118c2b0f4e5317043de8e596626115e30",
+    "conditional_gk61.cu": "0ca4f2a60b6f9b57a7191210885e6c0b2050bed1ba02cf65e71c6e724f341a9a",
+    "conditional_patch.py": "1fe7edd9ac5c37caac52bbedfcf4540ee78a318a902342967ab44cec7f42cbd8",
+    "conditional_runtime.py": "c28b7d22ef17b11b5b1e6829a98852eb392967a47c7f074d8b18976d2b5d6112",
+    "coupled.py": "54219b010200e9cb588aab19e1885df2f2ca444e391bf49b3ad3fdb0ead36c27",
+    "gk61_rule.py": "0e72d2358d71058f7d1e8767b00a375d52475818a165562ff129ac0d9edd8c79",
+    "gpu_heat_runtime.py": "0d8021f3a559f73d1a72ea62cb5fa76b6a13a824035527409663778510d26dac",
+    "gpu_perturb.py": "5b4c918e5aa3fa993526ad42c6b6c7567190f10132aa9dbd5cd24078f68a5bdd",
+    "guard_runtime.cu": "25ceb57ed65156e38451e6540d7bb5e38934a7c0dbd92630a4ac142247619787",
+    "guarded_resident.py": "e0121350ec23d6a10ac4ce7555c77717c5a1b03256ade58cb050bb3f3c3b01a7",
+    "heat_seed.cu": "6be9eac4764fdcf0972d403a73655a3a1f05166b8aad4ba595063532842c50dd",
+    "heat_seed.py": "58439f7484a44b4b193adbe9ab5f1ab7c39094bbb5300b07cd6acd370726d4cb",
+    "heat_seed_patch.py": "3be1a203fc43970811419a62a28df4cfa8cc3d2641c457b66dce312b7656d2a7",
+    "heat_table_cache_patch.py": "2a79b46820ac63a1b78da9e08dc3bd856546814503fb4391ba3a66d244d836c6",
+    "hmf.cu": "2a7cdf14def2e9e235ec2dc036e5189a0f4265c9fef3476df98416edc1b8f0e4",
+    "hmf_patch.py": "7c1696cf52b1d3d9800cc7a70b7ae9c32e4f7e3381c04549c837e957cf525513",
+    "hmf_runtime.py": "2e4a0332bb50742462493f1defb261d93c1935719c9b572d48b8bacb9ad88f78",
+    "host_backed.py": "e27e2d7bcd03083c76a6e1140c44d640e51af87e1742dd1c6fcad01cc47c298e",
+    "ic.cu": "fe73a59e376cc8cc1dae5cb198edfced25bf06b2513e81382cafc456ac76b57d",
+    "ic_patch.py": "9585f34e4026b9842e7febda6a18adcacb24e9640a1621fb850406067f8d4406",
+    "ic_reference_patch.py": "93b09e8a8d5c311798533f23b4ff7a2e659084a07a0067d4126b05393be8e45f",
+    "ic_runtime.py": "3247a04077409678d7a3a7fda94942debe39251a0e2482b080aed8679e288eee",
+    "ic_seed.cu": "0d7ac5c1e402d8f0e25363093846759687a03476b2455a7beadc96b0c55d572f",
+    "ic_seed_patch.py": "998d7d4fb89a1dbdade0e6b2b6fedd65564431e7113b133e85af78dc6f57da37",
+    "ic_seed_runtime.py": "211b2046554f8fe23505c4b7b8ec9be70304fe5ac65ff387189321f3a00776e6",
+    "ion.cu": "1b5abaee7cc27c6731a490115e424c6c0f15010dc6d1a9e80a00c564c9d7ed27",
+    "ion_hook.h": "89e73996681fdf53b0b8098571661c281908ff35055d3730bc304e8086bab830",
+    "ion_patch.py": "ecd9d4c4920cc0e298da897f0e290b1bc8b91c2fda10afaa34d811a8c4c37c2d",
+    "ion_poisson.cu": "6ea3e92386330f7da73959ca7afe2294c15d593119e65db10bfae697a886b11e",
+    "ion_poisson.py": "4ebd6a094448ace5f6f753ddf9e1a6530eab4a170278bb61c00d0f88a895b6a8",
+    "ion_runtime.py": "65341323a96fd2220602bd94e61d62dbd73a3472ccf2b8da3245ea89a886ac80",
+    "mhr.cu": "7469e2fe6161a8c776cb625c0477a7d3a588332894cd8dc998a84105bde905e8",
+    "mhr_patch.py": "0496b44e4921d33f382ae1f0958f5828d67c95f0da040dc313c27371bdda7f6d",
+    "mhr_runtime.py": "12f4c493435c0e799439f0f79121a82ec90455e99a6835bf8559afa914bd7371",
+    "native_profile.py": "600f53144a0e74dc66b91c50b44ffbcdefc87a5745bb026a7aad4cf047c6f397",
+    "parallel_lzf.py": "2bef4fb1477804c9fab5fba20c20daa0888de1b21413fe53413faa318d02efba",
+    "perturb.cu": "582e5b5c02230eece920eb9d4df9ed8e31847b0951e090ad2d9fd26390cc7857",
+    "resident_filter.cu": "95c10c5f94b07522a4b941bafcebaae0e21a4ff228e8467299a910783fe0b93c",
+    "run_large_lightcone.py": "a587fc897e3ee30d39803457f40664a6fe3e696f975c186f4661e2a5cd6d65d7",
+    "sigma.cu": "387d617fb3c6acf1166208b7847f36bac57231250c47ad9cf3b8d4b06139da4e",
+    "sigma_patch.py": "7d5ae3e494afe9630bfd09e513983cd9ef26af8e9ef3e3f147f9fb2f3314c712",
+    "sigma_runtime.py": "e165a70c7aaad5537245f6cefaa2d121c0b91c5d10f6359dcacd2d974bb47fe9",
+    "trajectory_patch.py": "891138ba37261a7f88373a2f72ad4f6dca7f7d3fb3a63e21ba421260a2af11b5",
+    "unguarded_resident.py": "990f2914633208d8e998556b75a801801b8662afc923fafcda2be7a8a3b5866a",
+    "update_stabilized.cu": "f28c60ad8a82328e2d4318a190a74675c0c1e5032346ee71c18dbb3405b169a7",
+    "verify_phase3a.py": "1d054a52e7ed845091c8050acf5e6f57e90816e1c68d43037b7d7831c9273b8d",
+    "xray.cu": "43488f184b65f8f098ae4ac766512cd33328270e5f07472129128e9672de6f56",
+    "xray_patch.py": "ebf879290fc59023d1f07e55eae9a955a3a6302482559f11b6e284c5f19f6c20",
+    "xray_quadrature.cu": "c81d109519fbac248f5667143c831ca5fa714ecfcdf6190be04633c51bef5c51",
+    "xray_runtime.py": "dccf1e799a295e2463589b38f8962f711585ce1bf2a130be9092d7c9c2865310"
+  },
+  "pins": {
+    "worker": "16945cac0b3554b020708d381125143321ae99cf0cf57ec5c481844a75a06fe7",
+    "point_config.json": "51150e3a86a562e0e60aa3eb1cf62ebe212ee1dd3c2a789df861c76237bcecf4",
+    "build.py": "34d8faef4ff191cd14acd357dd371076125622dd0efdf75e5bff658652386208",
+    "run_large_lightcone.py": "a587fc897e3ee30d39803457f40664a6fe3e696f975c186f4661e2a5cd6d65d7",
+    "gk61_rule.py": "0e72d2358d71058f7d1e8767b00a375d52475818a165562ff129ac0d9edd8c79"
+  },
+  "chunk_redshifts": [
+    5.239827529949599,
+    5.763328018755427,
+    6.355080302255717,
+    7.0275904053870715,
+    7.796356273681774,
+    8.68077182987795,
+    9.705366872436342,
+    10.901533641079478,
+    12.309971557921404,
+    13.984213637018854,
+    15.995819367625323,
+    18.442201161467995
+  ]
+}

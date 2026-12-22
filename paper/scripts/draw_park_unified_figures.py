@@ -427,27 +427,26 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
 
 
 # =============================================================================
-# FIG. 2: 10x10 Three-Tier Attribution Boundary k_p,crit(m_s) with Grid Cells
+# FIG. 2: 16x12 Unified-Likelihood Profile Sensitivity Contour (PL 1 & PL 2)
 # =============================================================================
 def draw_fig2_attribution() -> None:
     import matplotlib.pyplot as plt
-    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
     from matplotlib.lines import Line2D
     from matplotlib.ticker import NullFormatter
 
-    apply_nonlinear_style(base_fontsize=8.6)
-    report = json.loads((QA / "profile_diagnostic.json").read_text())
+    apply_nonlinear_style(base_fontsize=8.5)
+    report = json.loads((QA / "unified_profile_scan.json").read_text())
     tiers = report["tiers"]
 
-    fig = plt.figure(figsize=(3.75, 3.35))
-    ax = fig.add_axes([0.145, 0.155, 0.675, 0.655])
-    cax = fig.add_axes([0.840, 0.155, 0.032, 0.655])
+    fig = plt.figure(figsize=(3.85, 3.55))
+    ax = fig.add_axes([0.140, 0.145, 0.675, 0.675])
+    cax = fig.add_axes([0.835, 0.145, 0.032, 0.675])
 
-    # Extract 10x10 grid and midpoint cell edges (log in k_p, linear in m_s)
-    cells_21 = tiers["lf_reion_hera272"]["cells"]
-    x = np.unique([c["kp"] for c in cells_21])
-    y = np.unique([c["ms"] for c in cells_21])
-    z21 = np.array([c["delta_pl"] for c in cells_21]).reshape(len(y), len(x))
+    # Extract 16x12 grid and midpoint cell edges (log in k_p, linear in m_s)
+    x = np.asarray(report["grid_kp"], dtype=float)
+    y = np.asarray(report["grid_ms"], dtype=float)
+    z21 = np.array([c["delta_pl"] for c in tiers["d0_hera_pl1_norm"]["cells"]]).reshape(len(y), len(x))
 
     lx = np.log10(x)
     lx_edges = np.empty(len(lx) + 1)
@@ -462,8 +461,6 @@ def draw_fig2_attribution() -> None:
     y_edges[-1] = y[-1]
 
     # Restrained nonlinear-compatible palette on linear [-20, 0]:
-    # strongly excluded (-20) -> steel cobalt, -2 (pos 0.90) -> pale ice blue, 0 (pos 1.0) -> crisp white
-    from matplotlib.colors import Normalize
     cmap = LinearSegmentedColormap.from_list(
         "nl_attrib",
         [
@@ -478,64 +475,82 @@ def draw_fig2_attribution() -> None:
     mesh = ax.pcolormesh(
         x_edges, y_edges, np.clip(z21, -20.0, 0.0),
         cmap=cmap, norm=norm, shading="flat",
-        edgecolors="0.80", linewidth=0.45, zorder=0.5,
+        edgecolors="0.82", linewidth=0.38, zorder=0.5,
     )
 
     cb = fig.colorbar(mesh, cax=cax, extend="min")
     cb.set_ticks([-20, -15, -10, -5, -2, 0])
     cb.set_ticklabels([r"$\leq-20$", r"$-15$", r"$-10$", r"$-5$", r"$-2$", r"$0$"])
     cb.ax.axhline(-2.0, color="#0d3b66", lw=1.3)
-    cb.ax.tick_params(labelsize=7.3, direction="in", length=3.2, width=0.9, color=COL_INK)
+    cb.ax.tick_params(labelsize=7.2, direction="in", length=3.0, width=0.9, color=COL_INK)
     cb.outline.set_linewidth(1.05)
     cb.outline.set_edgecolor(COL_INK)
-    cb.set_label(r"$\Delta\ln\mathcal{L}_{\rm PL}$ (+ HERA-272)", fontsize=8.1, fontweight="bold", labelpad=3.5)
+    cb.set_label(r"$\Delta\ln\mathcal{L}_{\rm PL}$ ($D_0$ + HERA, PL 1)", fontsize=7.9, fontweight="bold", labelpad=3.2)
 
     # Nonlinear-style k_Ny vertical dashed reference
     k_ny = 9.49
-    ax.axvline(k_ny, color="0.20", ls="--", lw=1.0, alpha=0.9, zorder=2.5)
+    ax.axvline(k_ny, color="0.22", ls="--", lw=0.95, alpha=0.88, zorder=2.5)
     ax.text(
-        k_ny * 0.94, 0.57, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom",
-        fontsize=7.2, color="0.15",
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.7), zorder=5,
+        k_ny * 0.94, 0.56, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom",
+        fontsize=6.9, color="0.18",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.6), zorder=5,
     )
 
     ax.axhline(NS, color="0.25", ls=":", lw=1.0, zorder=2.5)
     ax.text(
-        28.5, 1.04, r"PL ($m_s=0.968$)", ha="right", va="bottom",
-        fontsize=7.3, color="0.20",
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=0.6), zorder=5,
+        28.5, 1.03, r"PL ($m_s=0.968$)", ha="right", va="bottom",
+        fontsize=7.0, color="0.20",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.76, pad=0.5), zorder=5,
     )
 
+    # Interpolate each tier linearly in log10(k_p) onto a dense grid so ax.contour
+    # matches the exact log-k_p crossing values reported in the text.
+    lx_fine = np.linspace(lx[0], lx[-1], 240)
+    x_fine = 10.0 ** lx_fine
+
     tier_styles = [
-        ("lf", "UV LF only", COL_BT3, "-", 2.2),
-        ("lf_reion", r"UV LF + $\tau_e$ + $x_{\rm HI}$", COL_PL, "--", 1.55),
-        ("lf_reion_hera272", "+ Mock HERA-272 (PL)", "#0d3b66", "-", 2.1),
+        ("lf", "UV LF only", COL_BT3, "-", 2.0),
+        ("d0", r"$D_0$ (UV LF + $\tau_e$ + $x_{\rm HI}$)", COL_PL, "--", 1.45),
+        ("d0_hera_pl1_norm", "+ HERA-272 (PL 1)", "#0d3b66", "-", 2.05),
+        ("d0_hera_pl2_norm", "+ HERA-272 (PL 2)", COL_BT10_2, "-.", 1.85),
     ]
     handles = []
     for key, label, col, ls, lw in tier_styles:
         t = tiers[key]
-        cells = t["cells"]
-        z = np.array([c["delta_pl"] for c in cells]).reshape(len(y), len(x))
-        if key == "lf_reion_hera272":
-            ax.contour(x, y, z, levels=[-2.0], colors=["white"], linestyles=["-"], linewidths=lw + 1.1, zorder=3.0)
-        ax.contour(x, y, z, levels=[-2.0], colors=[col], linestyles=[ls], linewidths=lw, zorder=3.2)
-        handles.append(Line2D([0], [0], color=col, ls=ls, lw=lw, label=rf"{label} ({t['n_pl']}/100)"))
+        z_mat = np.array([c["delta_pl"] for c in t["cells"]]).reshape(len(y), len(x))
+        z_fine = np.array([np.interp(lx_fine, lx, z_mat[im]) for im in range(len(y))])
+        if key in ("d0_hera_pl1_norm", "d0_hera_pl2_norm"):
+            ax.contour(x_fine, y, z_fine, levels=[-2.0], colors=["white"], linestyles=["-"], linewidths=lw + 1.0, zorder=3.0)
+        ax.contour(x_fine, y, z_fine, levels=[-2.0], colors=[col], linestyles=[ls], linewidths=lw, zorder=3.2)
+        handles.append(Line2D([0], [0], color=col, ls=ls, lw=lw, label=label))
 
-    # Mark BT3 (inside excluded zone) vs BT10 (outside hard exclusion zone)
-    ax.plot(3.0, 2.0, marker="*", ms=9.0, mfc=COL_BT3, mec="white", mew=0.65, ls="none", zorder=6)
+    # Mark BT3 (inside sensitivity contours) vs BT10 (outside both PL 1 & PL 2 contours)
+    ax.plot(3.0, 2.0, marker="*", ms=8.8, mfc=COL_BT3, mec="white", mew=0.65, ls="none", zorder=6)
     ax.text(
-        2.72, 1.83, "BT3", ha="right", va="top", fontsize=7.9, fontweight="bold", color=COL_BT3,
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, pad=0.7), zorder=7,
+        2.72, 1.82, "BT3", ha="right", va="top", fontsize=7.8, fontweight="bold", color=COL_BT3,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.6), zorder=7,
     )
-    ax.plot(10.0, 2.5, marker="*", ms=9.0, mfc=COL_BT10, mec="white", mew=0.65, ls="none", zorder=6)
+    ax.plot(10.0, 2.5, marker="*", ms=8.8, mfc=COL_BT10, mec="white", mew=0.65, ls="none", zorder=6)
     ax.text(
-        10.9, 2.55, "BT10", ha="left", va="bottom", fontsize=7.9, fontweight="bold", color=COL_BT10,
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, pad=0.7), zorder=7,
+        10.85, 2.55, "BT10", ha="left", va="bottom", fontsize=7.8, fontweight="bold", color=COL_BT10,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.6), zorder=7,
     )
 
+    # Clean, statistically rigorous regime annotations (no "Excluded" or "wall" wording)
     ax.text(
-        1.13, 3.69, r"Excluded ($\Delta\ln\mathcal{L}<-2$)", fontsize=7.4, fontweight="bold", color="#0d3b66",
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=1.0), zorder=7,
+        1.10, 3.82, "Disfavored by\nUV LF & reion.", ha="left", va="top",
+        fontsize=6.7, fontweight="bold", color="#0d3b66", linespacing=1.12,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.88, pad=1.0), zorder=7,
+    )
+    ax.text(
+        4.15, 2.72, "Added HERA\nsensitivity", ha="center", va="center",
+        fontsize=6.6, fontweight="bold", color="#0d3b66", linespacing=1.12,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.85), zorder=7,
+    )
+    ax.text(
+        28.0, 1.72, "Weak profile\ndiscrimination", ha="right", va="center",
+        fontsize=6.8, color="0.28", linespacing=1.15,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.80, pad=0.8), zorder=7,
     )
 
     ax.set_xscale("log")
@@ -549,11 +564,11 @@ def draw_fig2_attribution() -> None:
     format_nl_axes(ax, grid=False, minor_x=False, minor_y=True)
 
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.48, 0.995),
-        ncol=1, fontsize=7.5, frameon=False,
-        handlelength=2.1, labelspacing=0.22,
-        title=r"Refitted cells with $\Delta\ln\mathcal{L}_{\rm PL} > -2$",
-        title_fontsize=7.9,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.48, 0.996),
+        ncol=2, fontsize=6.9, frameon=False,
+        handlelength=1.8, columnspacing=0.9, labelspacing=0.25,
+        title=r"Profile-likelihood sensitivity contours ($\Delta\ln\mathcal{L}_{\rm PL} = -2$)",
+        title_fontsize=7.3,
     )
     save_fig(fig, "fig_park_attribution")
 
@@ -959,28 +974,36 @@ def draw_fig6_thermal_match(ref: dict) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    apply_nonlinear_style(base_fontsize=8.6)
-    with np.load(INPUTS / "thermal_pairs.npz") as tp, np.load(INPUTS / "joint_pairs.npz") as jp:
+    apply_nonlinear_style(base_fontsize=8.5)
+    with (
+        np.load(INPUTS / "thermal_pairs.npz") as tp,
+        np.load(INPUTS / "joint_pairs.npz") as jp,
+        np.load(INPUTS / "bt3_init_pairs.npz") as b3i,
+        np.load(INPUTS / "bt3_joint_pairs.npz") as b3j,
+    ):
         z = tp["z"]
         rows_cfg = [
             ("BT10 1", tp["hist"][0].mean(0), tp["hist"][1].mean(0), jp["hist"][1].mean(0),
-             tp["ps"][0].mean(0), tp["ps"][1].mean(0), jp["ps"][1].mean(0), "50.99", "0.95"),
+             tp["ps"][0].mean(0), tp["ps"][1].mean(0), jp["ps"][1].mean(0), "50.99", "0.95", (2.5, 350.0)),
             ("BT10 2", tp["hist"][2].mean(0), tp["hist"][3].mean(0), jp["hist"][7].mean(0),
-             tp["ps"][2].mean(0), tp["ps"][3].mean(0), jp["ps"][7].mean(0), "7.83", "0.47"),
+             tp["ps"][2].mean(0), tp["ps"][3].mean(0), jp["ps"][7].mean(0), "7.83", "0.47", (2.5, 1600.0)),
+            ("BT3 1", b3i["hist"][0].mean(0), b3i["hist"][1].mean(0), b3j["hist"][2].mean(0),
+             b3i["ps"][0].mean(0), b3i["ps"][1].mean(0), b3j["ps"][2].mean(0), "118.97", "3.65", (2.5, 650.0)),
         ]
 
-    fig = plt.figure(figsize=(7.05, 4.15))
-    gs = gridspec.GridSpec(2, 3, left=0.085, right=0.985, top=0.87, bottom=0.115, wspace=0.36, hspace=0.28)
+    fig = plt.figure(figsize=(7.05, 5.55))
+    gs = gridspec.GridSpec(3, 3, left=0.085, right=0.985, top=0.905, bottom=0.088, wspace=0.35, hspace=0.22)
     zsel = (z >= 6.0) & (z <= 15.0)
     mask_idx = np.flatnonzero(ref["mask_1024"])
-    iz10 = int(np.argmin(np.abs(ref["z32"] - 10.0)))
-    sel10 = mask_idx // 32 == iz10
-    k10 = ref["k32"][mask_idx[sel10] % 32]
-    sig_h = ref["sigma_obs"][sel10]
+    iz11 = int(np.argmin(np.abs(ref["z32"] - 11.0)))
+    sel11 = mask_idx // 32 == iz11
+    k11 = ref["k32"][mask_idx[sel11] % 32]
+    sig_h = ref["sigma_obs"][sel11]
     with np.load(INPUTS / "v4_inference.npz") as vf:
-        sig_e = vf["oof_bin_floor"][sel10]
+        sig_e = vf["oof_bin_floor"][sel11]
 
-    for r_i, (name, h_bt, h_fix, h_jnt, p_bt, p_fix, p_jnt, d_fix, d_jnt) in enumerate(rows_cfg):
+    for r_i, (name, h_bt, h_fix, h_jnt, p_bt, p_fix, p_jnt, d_fix, d_jnt, t_ylim) in enumerate(rows_cfg):
+        is_bot = r_i == len(rows_cfg) - 1
         # Col 1: x_HI(z)
         ax0 = fig.add_subplot(gs[r_i, 0])
         ax0.plot(z[zsel], h_bt[zsel, 0], color=COL_PL, ls="-", lw=1.75)
@@ -988,10 +1011,12 @@ def draw_fig6_thermal_match(ref: dict) -> None:
         ax0.plot(z[zsel], h_jnt[zsel, 0], color=COL_BT10, ls="-.", lw=1.65)
         ax0.set(xlim=(6, 15), ylim=(-0.03, 1.05),
                 ylabel=rf"{name}: $\bar{{x}}_{{\rm HI}}$",
-                xlabel=r"Redshift $z$" if r_i == 1 else "")
+                xlabel=r"Redshift $z$" if is_bot else "")
         if r_i == 0:
-            ax0.set_title("(a) Ionization history", loc="left", fontsize=8.9, pad=5.0)
+            ax0.set_title("(a) Ionization history", loc="left", fontsize=8.8, pad=4.5)
         format_nl_axes(ax0, grid=True)
+        if not is_bot:
+            ax0.tick_params(labelbottom=False)
 
         # Col 2: T_k & T_s (K)
         ax1 = fig.add_subplot(gs[r_i, 1])
@@ -1001,45 +1026,50 @@ def draw_fig6_thermal_match(ref: dict) -> None:
         ax1.plot(z[zsel], h_bt[zsel, 2], color=COL_PL, ls="-", lw=1.05, alpha=0.45)
         ax1.plot(z[zsel], h_fix[zsel, 2], color=COL_BT3, ls="--", lw=0.95, alpha=0.55)
         ax1.plot(z[zsel], h_jnt[zsel, 2], color=COL_BT10, ls="-.", lw=1.05, alpha=0.65)
-        ax1.text(0.95, 0.89, r"$T_k$ (bold), $T_s$ (light)", transform=ax1.transAxes,
-                 fontsize=7.0, color="0.2", ha="right",
-                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.0))
-        ax1.set(yscale="log", xlim=(6, 15), ylim=(2.5, 1600.0) if r_i == 1 else (2.5, 350.0),
-                ylabel=r"$T_k,\ T_s\ [\mathrm{K}]$", xlabel=r"Redshift $z$" if r_i == 1 else "")
         if r_i == 0:
-            ax1.set_title("(b) Gas & spin temperatures", loc="left", fontsize=8.9, pad=5.0)
+            ax1.text(0.95, 0.87, r"$T_k$ (bold), $T_s$ (light)", transform=ax1.transAxes,
+                     fontsize=6.9, color="0.2", ha="right",
+                     bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.0))
+            ax1.set_title("(b) Gas & spin temperatures", loc="left", fontsize=8.8, pad=4.5)
+        ax1.set(yscale="log", xlim=(6, 15), ylim=t_ylim,
+                ylabel=r"$T_k,\ T_s\ [\mathrm{K}]$", xlabel=r"Redshift $z$" if is_bot else "")
         format_nl_axes(ax1, grid=True)
+        if not is_bot:
+            ax1.tick_params(labelbottom=False)
 
-        # Col 3: z=10 HERA-272 PS
+        # Col 3: z=11 HERA-272 PS
         ax2 = fig.add_subplot(gs[r_i, 2])
-        yb, yf, yj = p_bt[sel10], p_fix[sel10], p_jnt[sel10]
+        yb, yf, yj = p_bt[sel11], p_fix[sel11], p_jnt[sel11]
         sig_tot = np.sqrt(sig_h**2 + (0.2 * yb) ** 2 + sig_e**2)
-        ax2.fill_between(k10, np.maximum(yb - sig_tot, 0.1), yb + sig_tot, color="0.82", alpha=0.45, lw=0, zorder=1)
-        ax2.plot(k10, np.maximum(yb, 0.1), color=COL_PL, ls="-", lw=1.7,
-                 marker="o", ms=3.4, mfc="white", mec=COL_PL, mew=0.85, markevery=(0, 3), zorder=3)
-        ax2.plot(k10, np.maximum(yf, 0.1), color=COL_BT3, ls="--", lw=1.55,
-                 marker="^", ms=3.6, mfc="white", mec=COL_BT3, mew=0.85, markevery=(1, 3), zorder=2.5)
-        ax2.plot(k10, np.maximum(yj, 0.1), color=COL_BT10, ls="-.", lw=1.6,
-                 marker="s", ms=3.2, mfc="white", mec=COL_BT10, mew=0.85, markevery=(2, 3), zorder=3.5)
+        ax2.fill_between(k11, np.maximum(yb - sig_tot, 0.2), yb + sig_tot, color="0.82", alpha=0.48, lw=0, zorder=1)
+        ax2.plot(k11, np.maximum(yb, 0.2), color=COL_PL, ls="-", lw=1.7,
+                 marker="o", ms=3.3, mfc="white", mec=COL_PL, mew=0.85, markevery=(0, 3), zorder=3)
+        ax2.plot(k11, np.maximum(yf, 0.2), color=COL_BT3, ls="--", lw=1.55,
+                 marker="^", ms=3.5, mfc="white", mec=COL_BT3, mew=0.85, markevery=(1, 3), zorder=2.5)
+        ax2.plot(k11, np.maximum(yj, 0.2), color=COL_BT10, ls="-.", lw=1.6,
+                 marker="s", ms=3.1, mfc="white", mec=COL_BT10, mew=0.85, markevery=(2, 3), zorder=3.5)
+        badge_col = COL_BT3 if name == "BT3 1" else COL_INK
         ax2.text(
-            0.05, 0.10, rf"$D_{{\rm fixed}}={d_fix}$ $\to$ $D_{{\rm joint}}={d_jnt}$",
-            transform=ax2.transAxes, fontsize=7.8, fontweight="bold", color=COL_INK,
-            bbox=dict(boxstyle="square,pad=0.25", facecolor="white", edgecolor="0.35", lw=0.75, alpha=0.94),
+            0.04, 0.08, rf"$D_{{\rm fixed}}={d_fix}$ $\to$ $D_{{\rm joint}}={d_jnt}$",
+            transform=ax2.transAxes, fontsize=7.5, fontweight="bold", color=badge_col,
+            bbox=dict(boxstyle="square,pad=0.22", facecolor="white", edgecolor=badge_col, lw=0.75, alpha=0.94),
         )
-        ax2.set(xscale="log", yscale="log", xlim=(0.095, 1.05), ylim=(0.3, 240.0),
-                ylabel=r"$\Delta^2_{21}(z=10)\ [\mathrm{mK}^2]$",
-                xlabel=r"$k\ [\mathrm{Mpc}^{-1}]$" if r_i == 1 else "")
+        ax2.set(xscale="log", yscale="log", xlim=(0.095, 1.05), ylim=(1.5, 420.0),
+                ylabel=r"$\Delta^2_{21}(z=11)\ [\mathrm{mK}^2]$",
+                xlabel=r"$k\ [\mathrm{Mpc}^{-1}]$" if is_bot else "")
         if r_i == 0:
-            ax2.set_title(r"(c) 21-cm power ($z=10$)", loc="left", fontsize=8.9, pad=5.0)
+            ax2.set_title(r"(c) 21-cm power ($z=11$)", loc="left", fontsize=8.8, pad=4.5)
         format_nl_axes(ax2, grid=True)
+        if not is_bot:
+            ax2.tick_params(labelbottom=False)
 
     handles = [
-        Line2D([0], [0], color=COL_PL, ls="-", lw=1.75, marker="o", ms=4.2, mfc="white", mec=COL_PL, mew=0.9, label="Native BT10 (2-phase mean)"),
-        Line2D([0], [0], color=COL_BT3, ls="--", lw=1.55, marker="^", ms=4.4, mfc="white", mec=COL_BT3, mew=0.9, label="Fixed-astro PL control"),
-        Line2D([0], [0], color=COL_BT10, ls="-.", lw=1.65, marker="s", ms=4.0, mfc="white", mec=COL_BT10, mew=0.9, label=r"Joint-refit PL control (matches $x_{\rm HI}, T_k, T_s$)"),
+        Line2D([0], [0], color=COL_PL, ls="-", lw=1.75, marker="o", ms=4.1, mfc="white", mec=COL_PL, mew=0.9, label="Native BT (2-phase mean)"),
+        Line2D([0], [0], color=COL_BT3, ls="--", lw=1.55, marker="^", ms=4.3, mfc="white", mec=COL_BT3, mew=0.9, label="Fixed-astro PL control"),
+        Line2D([0], [0], color=COL_BT10, ls="-.", lw=1.65, marker="s", ms=3.9, mfc="white", mec=COL_BT10, mew=0.9, label=r"Joint-refit PL control (matches $x_{\rm HI}, T_k, T_s$)"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992), ncol=3,
-               fontsize=8.2, handlelength=2.3, columnspacing=1.4, frameon=False)
+               fontsize=8.1, handlelength=2.2, columnspacing=1.3, frameon=False)
     save_fig(fig, "fig_thermal_match")
 
 
