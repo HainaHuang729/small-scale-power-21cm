@@ -335,7 +335,7 @@ def _extract_z10_ps(vec272: np.ndarray, ref: dict) -> tuple[np.ndarray, np.ndarr
 
 
 # =============================================================================
-# FIG. 1: Setup (UV LFs, Global x_HI & tau_e, Mock HERA-272 z=10)
+# FIG. 1: Setup (UV LFs, Global x_HI & tau_e, Mock HERA z=10)
 # =============================================================================
 def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
     import matplotlib.gridspec as gridspec
@@ -393,7 +393,7 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
     ax1.set_title(r"(b) Ionization & $\tau_e$", loc="left", fontsize=9.0, pad=5.0)
     format_nl_axes(ax1, grid=True)
 
-    # Panel (c): Mock HERA-272 Delta^2_21(k, z=10)
+    # Panel (c): Mock HERA Delta^2_21(k, z=10)
     ax2 = fig.add_subplot(gs[0, 2])
     with np.load(INPUTS / "pilot.npz") as pil:
         mocks = {s: pil[f"D1_{s}_mock"] for s, *_ in CASES}
@@ -412,7 +412,7 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
         xscale="log", yscale="log", xlim=(0.095, 1.05), ylim=(0.3, 280.0),
         xlabel=r"$k\ [\mathrm{Mpc}^{-1}]$", ylabel=r"$\Delta^2_{21}(k, z=10)\ [\mathrm{mK}^2]$",
     )
-    ax2.set_title(r"(c) Mock HERA-272 ($z=10$)", loc="left", fontsize=9.0, pad=5.0)
+    ax2.set_title(r"(c) Mock HERA ($z=10$)", loc="left", fontsize=9.0, pad=5.0)
     format_nl_axes(ax2, grid=True)
 
     handles = [
@@ -511,8 +511,8 @@ def draw_fig2_attribution() -> None:
     tier_styles = [
         ("lf", "UV LF only", COL_BT3, "-", 2.0),
         ("d0", r"$D_0$ (UV LF + $\tau_e$ + $x_{\rm HI}$)", COL_PL, "--", 1.45),
-        ("d0_hera_pl1_norm", "+ HERA-272 (PL 1)", "#0d3b66", "-", 2.05),
-        ("d0_hera_pl2_norm", "+ HERA-272 (PL 2)", COL_BT10_2, "-.", 1.85),
+        ("d0_hera_pl1_norm", "+ HERA (PL 1)", "#0d3b66", "-", 2.05),
+        ("d0_hera_pl2_norm", "+ HERA (PL 2)", COL_BT10_2, "-.", 1.85),
     ]
     handles = []
     for key, label, col, ls, lw in tier_styles:
@@ -1037,7 +1037,7 @@ def draw_fig6_thermal_match(ref: dict) -> None:
         if not is_bot:
             ax1.tick_params(labelbottom=False)
 
-        # Col 3: z=11 HERA-272 PS
+        # Col 3: z=11 HERA PS
         ax2 = fig.add_subplot(gs[r_i, 2])
         yb, yf, yj = p_bt[sel11], p_fix[sel11], p_jnt[sel11]
         sig_tot = np.sqrt(sig_h**2 + (0.2 * yb) ** 2 + sig_e**2)
