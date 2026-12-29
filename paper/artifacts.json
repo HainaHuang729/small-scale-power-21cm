@@ -62,7 +62,11 @@
     "halo_box25_plan.json": "0606c0d6ddf7e3582c2f2af22d6663b78fe7227e03ff930081f41359fe030c39",
     "halo_box25_check.json": "45ae0cdd1e9383715be3643bfd870eebb8e4ee9b3bb3e5df40b5ffd0fd0eb6e7",
     "halo_box25_catalogs.npz": "5e97dea6f7219be7ac5638d959d52b44429db31dcf7ef3ecb71ea404c7be7c10",
-    "halo_box25_sources.json": "454eeedfdeb1fed5eea54f577e117dad46b270486e6223a059506e1cab4238df"
+    "halo_box25_sources.json": "454eeedfdeb1fed5eea54f577e117dad46b270486e6223a059506e1cab4238df",
+    "park_plots.npz": "391fc09bc845f4557a0040569bed63688d64c4201f5e1a1ed64793866d299cee",
+    "park_sources.json": "5614aaa8f976b9b98aee5277e2207844436c1136573f0e1223f9d8d3f395b208",
+    "bt3_init_pairs.npz": "3557c241f0b765e1262ca739fbe53058a5e31b9c8607798798555c1fadddab96",
+    "bt3_joint_pairs.npz": "c1e35ae1d7624d49d1ee007e13e82d6e5ef1ee6e842fb02f72277604bcdca66b"
   },
   "repository": {
     "validation/joint_sampling_validation.json": "dee69c5fa7e102a6cdc641504422878641229de9be09c877509d4be99fa40be8",
@@ -99,10 +103,10 @@
     "paper/scripts/power_projection.py": "659dcca6afcd83b1d423ae3e2c140c26dd60efe3c8d7bddd7127dda00788992f",
     "paper/scripts/products.py": "3b22420ff52e70b63e6b35cc13671c1898068d00ed6e9676de3bfb372cc3b9ea",
     "paper/scripts/profiles.py": "c337a4742142032c7a74aceb7f762316835df62b08fa0475113faa372606fbe4",
-    "paper/scripts/qa_audit_merged.py": "264a6cce29aa1c92ea7b686943c2eb46bfd1195a7538134a3d48c5f62a7c0df8",
-    "paper/scripts/rebuild.py": "f551c288d20b10ddbaac8a80cdf8ecc7c93e9f646cb90e09f8828fc4d9e5d435",
+    "paper/scripts/qa_audit_merged.py": "68e847ad4972e9cbe06aa54b4287c27b14c8d71d732435033520e1ce4f4551f5",
+    "paper/scripts/rebuild.py": "b3869c9bc7ef1d71cf76815b06273de7a521e2959f609747bb71ea5b0ab68219",
     "paper/scripts/replay.py": "2d46cff8163e213d20b1e6c74196d64e07f92e319c913f3a9f58262def9cca67",
-    "paper/scripts/style_prd.py": "9c7014e16f001719fe2e71436a1933f6e8180ff0f4574ca6435dda4d273a4a99",
+    "paper/scripts/style_prd.py": "159fe52581ff2f2f80ab3764dd943c624f6bd0ed5fcb4dd723edef2fa0a45322",
     "paper/scripts/pl_limit.py": "5f2460cf6243b82106899104131958d8939f03af4b2d66d97ca8cefdc7c8aaa6",
     "paper/scripts/p0_controls.py": "53b2a184cb5c67b8d21093a395a8f12251cc64a3b5ab3bd077ae9208bbb7de1f",
     "paper/scripts/bt3_bridge.py": "d3839723689fc033796eff3f57a8809e2b7b3806aa86b48ad2ad3fa97a3c6604",
@@ -183,7 +187,10 @@
     "paper/scripts/halo_box25_table.py": "c9dbebec75ad5675e70eae989ff743e68363cecb8779b1e845b0f6672274c22d",
     "paper/qa/halo_box25.json": "4ca9ffcae96aa69ca00cc238e0ffaaccbde86cf1c3218b61270e3e8bf9c725d5",
     "paper/qa/halo_box25_summary.md": "517a1bc3f5d7c4ce342f2b658ea38c608690e08d0acff11f29a72b09749ff410",
-    "paper/halo_box25.tex": "f42557435ab48267be17512914ac7ff0151c63b0661854bd0713f4f3b52a8106"
+    "paper/halo_box25.tex": "f42557435ab48267be17512914ac7ff0151c63b0661854bd0713f4f3b52a8106",
+    "paper/scripts/draw_park_unified_figures.py": "05264e6c140666adbd9ff3784d5a21aef1fd6f09c663ead37d84b8bc814b8d97",
+    "paper/qa/unified_profile_scan.json": "4b08035cf1a92284310b992be9ce6e6cdd8079f7c3c065bd586f684c9c69b887",
+    "paper/qa/park_10d_summary.json": "b39c9612dede04fc6664334fdab0c6c9c4ad14dca0ca54e002e1c10c0f302fb3"
   },
   "training_checkpoints": {
     "mf10d_ft_8seed_v4.pt": "1ec122ce9e931f8aacda0048557e745381c643362c3e6bfddc5990bef203a9ea",

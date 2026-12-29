@@ -11,7 +11,7 @@ from chain_diagnostics import convergence, diagnostics, prior_errors, split_rhat
 from compute_10d_dual_prior import K_GRID, NORM_CALC, NS_PL, _eisenstein_hu_transfer, log10_pk_ratio
 from power_projection import assemble, projection
 from products import INPUTS, PAPER, QA, ROOT, checked
-from qa_audit_merged import audit
+from qa_audit_merged import audit, audit_compiled
 
 
 @pytest.mark.parametrize("kp,ms", [(1.0, 4.0), (3.0, 2.0), (5.0, 0.5), (13.254, 3.47), (30.0, 0.968)])
@@ -127,5 +127,17 @@ def test_frozen_inputs_and_figure_receipts():
     checked(ROOT, hashes["repository"])
     checked(INPUTS, hashes["inputs"])
     items = audit(PAPER)
-    assert len(items) == 7 and items[0]["label"] == "fig:lf"
-    assert all((PAPER / "figures" / Path(i["filename"])).exists() for i in items)
+    assert [(i["label"], i["filename"]) for i in items] == [
+        ("fig:setup", "fig_park_setup.pdf"),
+        ("fig:attribution", "fig_park_attribution.pdf"),
+        ("fig:corner", "fig_park_10d_corner.pdf"),
+        ("fig:kpms_pk", "fig_park_kpms_pk.pdf"),
+        ("fig:native", "fig_park_native_noise.pdf"),
+        ("fig:thermal", "fig_thermal_match.pdf"),
+    ]
+    for item, width in zip(items, (168, 80, 168, 168, 144, 140), strict=True):
+        receipt = PAPER / "qa" / Path(item["filename"]).with_suffix(".pdf_audit.json")
+        stats = json.loads(receipt.read_text())
+        assert stats["minimum_found_pt"] >= stats["minimum_required_pt"] == 7
+        assert stats["width_mm"] == pytest.approx(width, abs=0.01)
+    audit_compiled(PAPER / "manuscript_prd.pdf", PAPER, items)

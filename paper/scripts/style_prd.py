@@ -330,22 +330,34 @@ def check_text_overlaps(fig: plt.Figure, *, pad_pt: float = -0.3) -> dict[str, A
     tick_label_count = 0
     tick_obj_ids: set[int] = set()
     texts = list(fig.texts)
-    for leg in fig.legends:
-        texts.extend(leg.get_texts())
+    legends = list(fig.legends)
     for ax in fig.axes:
         if not ax.get_visible():
             continue
         texts.extend([ax.title, ax._left_title, ax._right_title])
         if ax.axison:
             texts.extend([ax.xaxis.label, ax.yaxis.label])
-            for lbl in ax.get_xticklabels() + ax.get_yticklabels():
-                if lbl.get_visible():
-                    texts.append(lbl)
-                    tick_obj_ids.add(id(lbl))
+            for axis in (ax.xaxis, ax.yaxis):
+                if not axis.get_visible():
+                    continue
+                texts.append(axis.get_offset_text())
+                # Locators also return ticks beyond the view, especially on log axes.
+                lo, hi = sorted(axis.get_view_interval())
+                for tick in axis.get_major_ticks() + axis.get_minor_ticks():
+                    if tick.get_visible() and lo <= tick.get_loc() <= hi:
+                        texts.extend((tick.label1, tick.label2))
+                        tick_obj_ids.update((id(tick.label1), id(tick.label2)))
         texts.extend(ax.texts)
         leg = ax.get_legend()
-        if leg is not None and leg.get_visible():
+        if leg is not None:
+            legends.append(leg)
+    for leg in legends:
+        if leg.get_visible():
+            texts.append(leg.get_title())
             texts.extend(leg.get_texts())
+
+    def box(text, bb):
+        return dict(text=text, x0=float(bb.x0), y0=float(bb.y0), x1=float(bb.x1), y1=float(bb.y1))
 
     seen_ids: set[int] = set()
     for t in texts:
@@ -360,13 +372,7 @@ def check_text_overlaps(fig: plt.Figure, *, pad_pt: float = -0.3) -> dict[str, A
             continue
         if id(t) in tick_obj_ids:
             tick_label_count += 1
-        items.append({
-            "text": s,
-            "x0": float(bb.x0),
-            "y0": float(bb.y0),
-            "x1": float(bb.x1),
-            "y1": float(bb.y1),
-        })
+        items.append(box(s, bb))
 
     overlaps = []
     tol_px = pad_pt / dpi_scale  # negative allows tiny touching, positive requires clearance
@@ -386,7 +392,9 @@ def check_text_overlaps(fig: plt.Figure, *, pad_pt: float = -0.3) -> dict[str, A
 
     clippings = []
     margin_px = 0.5 / dpi_scale
-    for a in items:
+    # Include handles as well as text when checking the canvas boundary.
+    legend_boxes = [box("legend", leg.get_window_extent(renderer)) for leg in legends if leg.get_visible()]
+    for a in items + legend_boxes:
         if (
             a["x0"] < fig_bbox.x0 - margin_px
             or a["y0"] < fig_bbox.y0 - margin_px

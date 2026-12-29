@@ -5,6 +5,7 @@ inward major+minor ticks on all 4 sides, light 0.88 major grid, high-contrast
 Okabe-Ito / MODEL_COLORS palette: #222222, #C0392B, #2469AD, #009E73, #D55E00).
 
 Outputs:
+  paper/inputs/park_plots.npz            (compute mode, from the nine archived chains)
   paper/qa/park_10d_summary.json         (compute mode)
   paper/figures/fig_park_setup.pdf       (Fig. 1)
   paper/figures/fig_park_attribution.pdf (Fig. 2)
@@ -17,30 +18,27 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
+import matplotlib as mpl
 import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
-
 from compute_10d_dual_prior import log10_pk_ratio, weighted_quantiles
 from pl_limit import NS, PLUVLF, WIDTH
-from products import INPUTS, OUTPUT, QA, write_json
+from products import CHAINS, INPUTS, OUTPUT, QA, checked, write_json
+from style_prd import DOUBLE_COL_MM, MM_TO_IN, export_prd_figure
 
 LN10 = np.log(10.0)
-CHAINS_DIR = Path(
-    "/Users/amadeus/.gemini/antigravity/brain/3449557f-045d-4d9c-9ff6-502630f7153e/scratch/park_chains"
-)
-CACHE_PATH = CHAINS_DIR / "park_pp_cache.npz"
+PLOT_INPUT = "park_plots.npz"
 FIG_DIR = OUTPUT / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_PREVIEW = Path(
-    "/Users/amadeus/.gemini/antigravity/brain/3449557f-045d-4d9c-9ff6-502630f7153e/scratch/park_figs"
-)
-OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+CORNER_CHAINS = {"D0": "D0", "only21": "only21_bt10_0", "joint": "D1_bt10_0"}
+
+# Mathtext scales scripts by 0.7, including the exponents on log ticks.
+# Keep a small margin over 7 pt and use the final TeX widths without tight cropping.
+MATH_PT = 10.4
+TICK_PT = 8.4
+COMPACT_PT = 7.6
 
 # Exact sibling nonlinear-BT palette (cosmology_plot_style.py)
 COL_PL = "#222222"      # Crisp charcoal/black (PL reference)
@@ -81,17 +79,14 @@ CORNER_SPECS = [
     (4, r"$\log_{10}M_{\rm turn}$", (8.0, 10.0), [8.2, 9.0, 9.8], False),
     (5, r"$t_\star$", (0.01, 1.0), [0.2, 0.5, 0.8], False),
     (2, r"$\log_{10}f_{\rm esc,10}$", (-3.0, 0.0), [-2.5, -1.5, -0.5], False),
-    (6, r"$\log_{10}L_X$", (38.0, 42.0), [38.5, 40.0, 41.5], False),
+    (6, r"$\log_{10}L_X$", (38.0, 42.0), [39.0, 40.0, 41.0], False),
     (8, r"$\log_{10}k_p$", (0.0, 1.477), [0.0, 0.7, 1.4], True),
     (9, r"$m_s$", (0.5, 4.0), [1.0, 2.0, 3.0, 4.0], False),
 ]
 
 
-def apply_nonlinear_style(base_fontsize: float = 8.8) -> None:
-    """Apply the exact cosmology_plot_style.py aesthetic from the sibling nonlinear paper."""
-    import matplotlib as mpl
-
-    mpl.use("Agg")
+def apply_nonlinear_style() -> None:
+    """Keep the nonlinear-BT styling at the manuscript's physical dimensions."""
     mpl.rcParams.update(
         {
             "font.family": "serif",
@@ -99,19 +94,19 @@ def apply_nonlinear_style(base_fontsize: float = 8.8) -> None:
             "mathtext.fontset": "stix",
             "text.usetex": False,
             "axes.unicode_minus": False,
-            "font.size": base_fontsize,
-            "axes.labelsize": base_fontsize + 1.4,
+            "font.size": MATH_PT,
+            "axes.labelsize": MATH_PT,
             "axes.labelweight": "bold",
-            "axes.titlesize": base_fontsize + 1.2,
+            "axes.titlesize": MATH_PT,
             "axes.titleweight": "bold",
             "axes.linewidth": 1.15,
             "axes.edgecolor": COL_INK,
-            "legend.fontsize": base_fontsize - 0.6,
+            "legend.fontsize": MATH_PT,
             "legend.frameon": False,
             "legend.handlelength": 2.0,
             "legend.borderaxespad": 0.4,
-            "xtick.labelsize": base_fontsize + 0.3,
-            "ytick.labelsize": base_fontsize + 0.3,
+            "xtick.labelsize": TICK_PT,
+            "ytick.labelsize": TICK_PT,
             "xtick.color": COL_INK,
             "ytick.color": COL_INK,
             "xtick.direction": "in",
@@ -131,6 +126,7 @@ def apply_nonlinear_style(base_fontsize: float = 8.8) -> None:
             "errorbar.capsize": 1.8,
             "figure.dpi": 150,
             "savefig.dpi": 300,
+            "savefig.bbox": None,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "svg.fonttype": "none",
@@ -176,18 +172,13 @@ def format_nl_axes(
     ax.tick_params(which="major", length=maj_len, width=lw, **kw)
     ax.tick_params(which="minor", length=min_len, width=max(0.75, lw * 0.78), direction="in", top=True, right=True, color=COL_INK)
 
+    for axis in (ax.xaxis, ax.yaxis):
+        if axis.get_scale() == "log":
+            axis.set_tick_params(which="major", labelsize=MATH_PT)
+
     if grid:
         ax.set_axisbelow(True)
         ax.grid(True, which="major", color="0.88", linestyle="-", linewidth=0.55)
-
-
-def panel_badge(ax, text: str, loc=(0.04, 0.94), ha="left", va="top", fontsize: float = 8.6, weight: str = "bold") -> None:
-    ax.text(
-        loc[0], loc[1], text, transform=ax.transAxes,
-        ha=ha, va=va, fontsize=fontsize, fontweight=weight, color=COL_INK,
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.4),
-        zorder=8,
-    )
 
 
 def eval_uvlf_curves(uvlf: PLUVLF, theta10: np.ndarray, z_target: float, muv_grid: np.ndarray) -> np.ndarray:
@@ -312,14 +303,10 @@ def contour_2d(x, y, xlo, xhi, ylo, yhi, w=None, bins=40, sigma=1.7):
 
 
 def save_fig(fig, name: str) -> None:
-    import matplotlib.pyplot as plt
-
-    pdf = FIG_DIR / f"{name}.pdf"
-    png = OUT_PREVIEW / f"{name}.png"
-    fig.savefig(pdf, format="pdf", bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(png, format="png", dpi=180, bbox_inches="tight", pad_inches=0.04)
-    plt.close(fig)
-    print(f"Saved {pdf.name} & preview PNG")
+    """Keep the physical canvas fixed so the layout audit sees the exported page."""
+    result = export_prd_figure(fig, FIG_DIR, name)
+    if set(result.values()) != {"PASS"}:
+        raise ValueError(f"Failed layout for {name}: {result}")
 
 
 def _extract_z10_ps(vec272: np.ndarray, ref: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -342,9 +329,9 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    apply_nonlinear_style(base_fontsize=8.6)
-    fig = plt.figure(figsize=(7.05, 2.55))
-    gs = gridspec.GridSpec(1, 3, left=0.075, right=0.99, top=0.79, bottom=0.19, wspace=0.36)
+    apply_nonlinear_style()
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 65 * MM_TO_IN))
+    gs = gridspec.GridSpec(1, 3, left=0.075, right=0.975, top=0.78, bottom=0.205, wspace=0.43)
 
     # Panel (a): UV LFs at z=6 and z=10
     ax0 = fig.add_subplot(gs[0, 0])
@@ -367,30 +354,27 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
                 continue
             curve = cache[f"setup_lf{z_val}_{short}"]
             ax0.plot(muv, curve + offset, color=col, ls=ls, lw=1.45, zorder=3)
-    ax0.text(-19.9, -1.55, r"$z=6$", fontsize=8.6, fontweight="bold", color=COL_INK,
+    ax0.text(-19.85, -1.65, r"$z=6$", fontsize=8.6, fontweight="bold", color=COL_INK,
              bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=0.8))
-    ax0.text(-19.9, -5.65, r"$z=10\ (-1\,\mathrm{dex})$", fontsize=8.0, fontweight="bold", color=COL_INK,
+    ax0.text(-18.9, -5.65, r"$z=10\ (-1\,\mathrm{dex})$", fontsize=8.0, fontweight="bold", color=COL_INK,
              bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=0.8))
     ax0.set(xlim=(-20.4, -13.0), ylim=(-6.2, -1.05), xlabel=r"$M_{\rm UV}$", ylabel=r"$\log_{10}\phi\ [\mathrm{Mpc}^{-3}\,\mathrm{mag}^{-1}]$")
     ax0.set_title("(a) UV LFs (HST+JWST)", loc="left", fontsize=9.0, pad=5.0)
     format_nl_axes(ax0, grid=True)
 
-    # Panel (b): Global x_HI(z) + dark pixel + tau_e badges
+    # Panel (b): Global x_HI(z) and dark pixel bound. The common legend gives tau_e.
     ax1 = fig.add_subplot(gs[0, 1])
     z32 = ref["z32"]
-    for short, lbl, _, _, col, ls, mk in CASES:
+    for short, _, _, _, col, ls, _ in CASES:
         xh = cache[f"setup_xh_{short}"]
-        tau = float(cache[f"setup_tau_{short}"])
-        ax1.plot(z32, xh, color=col, ls=ls, lw=1.55, label=rf"{lbl} ($\tau_e={tau:.3f}$)")
+        ax1.plot(z32, xh, color=col, ls=ls, lw=1.55)
     ax1.errorbar([5.9], [0.06], yerr=[[0.0], [0.05]], fmt="v", ms=4.2, color=COL_INK, elinewidth=0.95, capsize=2.2, zorder=6)
     ax1.axvspan(5.0, 5.9, color="0.82", alpha=0.35, lw=0, zorder=0)
     ax1.axvline(5.9, color="0.45", ls=":", lw=0.8, zorder=1)
-    ax1.text(5.18, 0.175, "McGreer+15", fontsize=6.6, color="0.2", ha="left",
-             bbox=dict(facecolor="white", edgecolor="none", alpha=0.88, pad=0.9), zorder=7)
-    ax1.set(xlim=(5.0, 16.0), ylim=(-0.03, 1.05), xlabel=r"Redshift $z$", ylabel=r"$\bar{x}_{\rm HI}(z)$")
-    ax1.legend(loc="lower right", bbox_to_anchor=(0.99, 0.01), fontsize=6.9, handlelength=1.8, labelspacing=0.22,
-               frameon=True, facecolor="white", framealpha=0.82, edgecolor="none")
-    ax1.set_title(r"(b) Ionization & $\tau_e$", loc="left", fontsize=9.0, pad=5.0)
+    ax1.annotate("McGreer+15", xy=(5.9, 0.06), xytext=(10.5, 0.17), fontsize=COMPACT_PT,
+                 color="0.2", arrowprops=dict(arrowstyle="-", color="0.35", lw=0.7, shrinkB=4))
+    ax1.set(xlim=(5.0, 16.0), xticks=[6, 8, 10, 12, 14, 16], ylim=(-0.03, 1.05), xlabel=r"Redshift $z$", ylabel=r"$\bar{x}_{\rm HI}(z)$")
+    ax1.set_title(r"(b) Ionization history", loc="left", fontsize=9.0, pad=5.0)
     format_nl_axes(ax1, grid=True)
 
     # Panel (c): Mock HERA Delta^2_21(k, z=10)
@@ -416,12 +400,13 @@ def draw_fig1_setup(cache: dict, obs34: dict, ref: dict) -> None:
     format_nl_axes(ax2, grid=True)
 
     handles = [
-        Line2D([0], [0], color=col, ls=ls, lw=1.6, marker=mk, ms=4.2, mfc="white", mec=col, mew=0.9, label=lbl)
-        for _, lbl, _, _, col, ls, mk in CASES
+        Line2D([0], [0], color=col, ls=ls, lw=1.6, marker=mk, ms=4.2, mfc="white", mec=col, mew=0.9,
+               label=rf"{lbl} ($\tau_e={cache['setup_tau_' + short]:.3f}$)")
+        for short, lbl, _, _, col, ls, mk in CASES
     ]
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.995),
-        ncol=4, fontsize=8.8, handlelength=2.4, columnspacing=1.8, frameon=False,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+        ncol=4, fontsize=MATH_PT, handlelength=1.9, handletextpad=0.45, columnspacing=1.1, frameon=False,
     )
     save_fig(fig, "fig_park_setup")
 
@@ -435,13 +420,13 @@ def draw_fig2_attribution() -> None:
     from matplotlib.lines import Line2D
     from matplotlib.ticker import NullFormatter
 
-    apply_nonlinear_style(base_fontsize=8.5)
+    apply_nonlinear_style()
     report = json.loads((QA / "unified_profile_scan.json").read_text())
     tiers = report["tiers"]
 
-    fig = plt.figure(figsize=(3.85, 3.55))
-    ax = fig.add_axes([0.140, 0.145, 0.675, 0.675])
-    cax = fig.add_axes([0.835, 0.145, 0.032, 0.675])
+    fig = plt.figure(figsize=(80 * MM_TO_IN, 86 * MM_TO_IN))
+    ax = fig.add_axes([0.160, 0.15, 0.596, 0.652])
+    cax = fig.add_axes([0.780, 0.15, 0.033, 0.652])
 
     # Extract 16x12 grid and midpoint cell edges (log in k_p, linear in m_s)
     x = np.asarray(report["grid_kp"], dtype=float)
@@ -482,24 +467,24 @@ def draw_fig2_attribution() -> None:
     cb.set_ticks([-20, -15, -10, -5, -2, 0])
     cb.set_ticklabels([r"$\leq-20$", r"$-15$", r"$-10$", r"$-5$", r"$-2$", r"$0$"])
     cb.ax.axhline(-2.0, color="#0d3b66", lw=1.3)
-    cb.ax.tick_params(labelsize=7.2, direction="in", length=3.0, width=0.9, color=COL_INK)
+    cb.ax.tick_params(labelsize=COMPACT_PT, direction="in", length=3.0, width=0.9, color=COL_INK)
     cb.outline.set_linewidth(1.05)
     cb.outline.set_edgecolor(COL_INK)
-    cb.set_label(r"$\Delta\ln\mathcal{L}_{\rm PL}$ ($D_0$ + HERA, PL 1)", fontsize=7.9, fontweight="bold", labelpad=3.2)
+    cb.set_label(r"$\Delta\ln\mathcal{L}_{\rm PL}$ ($D_0$ + HERA, PL 1)", fontsize=MATH_PT, fontweight="bold", labelpad=1.5)
 
     # Nonlinear-style k_Ny vertical dashed reference
     k_ny = 9.49
     ax.axvline(k_ny, color="0.22", ls="--", lw=0.95, alpha=0.88, zorder=2.5)
     ax.text(
-        k_ny * 0.94, 0.56, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom",
-        fontsize=6.9, color="0.18",
+        k_ny * 0.91, 0.62, r"$k_{\rm Ny}=9.49$", rotation=90, ha="right", va="bottom",
+        fontsize=MATH_PT, color="0.18",
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.6), zorder=5,
     )
 
     ax.axhline(NS, color="0.25", ls=":", lw=1.0, zorder=2.5)
     ax.text(
-        28.5, 1.03, r"PL ($m_s=0.968$)", ha="right", va="bottom",
-        fontsize=7.0, color="0.20",
+        26.6, 1.03, r"$m_s=0.968$", ha="right", va="bottom",
+        fontsize=MATH_PT, color="0.20",
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.76, pad=0.5), zorder=5,
     )
 
@@ -510,7 +495,7 @@ def draw_fig2_attribution() -> None:
 
     tier_styles = [
         ("lf", "UV LF only", COL_BT3, "-", 2.0),
-        ("d0", r"$D_0$ (UV LF + $\tau_e$ + $x_{\rm HI}$)", COL_PL, "--", 1.45),
+        ("d0", r"$D_0$ (LF + $\tau_e$ + $x_{\rm HI}$)", COL_PL, "--", 1.45),
         ("d0_hera_pl1_norm", "+ HERA (PL 1)", "#0d3b66", "-", 2.05),
         ("d0_hera_pl2_norm", "+ HERA (PL 2)", COL_BT10_2, "-.", 1.85),
     ]
@@ -538,18 +523,18 @@ def draw_fig2_attribution() -> None:
 
     # Clean, statistically rigorous regime annotations (no "Excluded" or "wall" wording)
     ax.text(
-        1.10, 3.82, "Disfavored by\nUV LF & reion.", ha="left", va="top",
-        fontsize=6.7, fontweight="bold", color="#0d3b66", linespacing=1.12,
+        1.15, 3.80, "Disfavored by\nLF + reion.", ha="left", va="top",
+        fontsize=COMPACT_PT, fontweight="bold", color="#0d3b66", linespacing=1.12,
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.88, pad=1.0), zorder=7,
     )
     ax.text(
-        4.15, 2.72, "Added HERA\nsensitivity", ha="center", va="center",
-        fontsize=6.6, fontweight="bold", color="#0d3b66", linespacing=1.12,
+        4.85, 2.93, "HERA\ngain", ha="center", va="center",
+        fontsize=COMPACT_PT, fontweight="bold", color="#0d3b66", linespacing=1.12,
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.85), zorder=7,
     )
     ax.text(
-        28.0, 1.72, "Weak profile\ndiscrimination", ha="right", va="center",
-        fontsize=6.8, color="0.28", linespacing=1.15,
+        25.85, 1.80, "Weak\nsensitivity", ha="right", va="center",
+        fontsize=COMPACT_PT, color="0.28", linespacing=1.15,
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.80, pad=0.8), zorder=7,
     )
 
@@ -564,11 +549,11 @@ def draw_fig2_attribution() -> None:
     format_nl_axes(ax, grid=False, minor_x=False, minor_y=True)
 
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.48, 0.996),
-        ncol=2, fontsize=6.9, frameon=False,
-        handlelength=1.8, columnspacing=0.9, labelspacing=0.25,
-        title=r"Profile-likelihood sensitivity contours ($\Delta\ln\mathcal{L}_{\rm PL} = -2$)",
-        title_fontsize=7.3,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+        ncol=2, fontsize=MATH_PT, frameon=False,
+        handlelength=1.5, handletextpad=0.4, columnspacing=0.9, labelspacing=0.25,
+        title=r"Profile sensitivity ($\Delta\ln\mathcal{L}_{\rm PL} = -2$)",
+        title_fontsize=MATH_PT,
     )
     save_fig(fig, "fig_park_attribution")
 
@@ -577,7 +562,6 @@ def draw_fig2_attribution() -> None:
 # FIG. 3: Park (2019) Fig. 4 style 8x8 Corner + 2x2 Posterior Predictive (BT10 1)
 # =============================================================================
 def draw_fig3_corner(
-    chains: dict[str, np.ndarray],
     truth: np.ndarray,
     cache: dict,
     ref: dict,
@@ -588,19 +572,19 @@ def draw_fig3_corner(
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
-    apply_nonlinear_style(base_fontsize=8.2)
+    apply_nonlinear_style()
     n_p = len(CORNER_SPECS)
-    fig = plt.figure(figsize=(7.05, 6.95))
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 162 * MM_TO_IN))
     gs = gridspec.GridSpec(
         n_p, n_p, figure=fig,
-        left=0.088, right=0.985, top=0.905, bottom=0.068,
-        wspace=0.075, hspace=0.075,
+        left=0.087, right=0.983, top=0.894, bottom=0.079,
+        wspace=0.10, hspace=0.105,
     )
 
     series = [
-        ("D0", chains["D0"], COL_ORANGE, "-.", 1.15, 2.0),
-        ("only21", chains["only21_bt10_0"], COL_BT10_2, "--", 1.20, 2.6),
-        ("joint", chains["D1_bt10_0"], COL_BT10, "-", 1.45, 3.2),
+        ("D0", COL_ORANGE, "-.", 1.15, 2.0),
+        ("only21", COL_BT10_2, "--", 1.20, 2.6),
+        ("joint", COL_BT10, "-", 1.45, 3.2),
     ]
 
     for i in range(n_p):
@@ -612,9 +596,8 @@ def draw_fig3_corner(
             ax = fig.add_subplot(gs[i, j])
 
             if i == j:
-                for tag, arr, col, ls, lw, zo in series:
-                    vx = np.log10(arr[:, idx_x]) if log_x else arr[:, idx_x]
-                    xc, yy = smooth_1d(vx, xlo, xhi)
+                for tag, col, ls, lw, zo in series:
+                    xc, yy = cache[f"corner_{tag}_{i}"]
                     if tag == "joint":
                         ax.fill_between(xc, 0, yy, color=BAND_J95, alpha=0.88, lw=0, zorder=1.0)
                     ax.plot(xc, yy, color=col, ls=ls, lw=lw, zorder=zo)
@@ -624,13 +607,11 @@ def draw_fig3_corner(
                     ax.spines[s].set_visible(False)
                 ax.spines["bottom"].set_linewidth(1.0)
                 ax.spines["bottom"].set_color(COL_INK)
-                ax.tick_params(axis="x", top=False, direction="in", length=3.0, width=0.9, labelsize=7.1, color=COL_INK)
+                ax.tick_params(axis="x", top=False, direction="in", length=3.0, width=0.9, labelsize=COMPACT_PT, color=COL_INK)
                 ax.tick_params(axis="y", left=False, right=False)
             else:
-                for tag, arr, col, ls, lw, zo in series:
-                    vx = np.log10(arr[:, idx_x]) if log_x else arr[:, idx_x]
-                    vy = np.log10(arr[:, idx_y]) if log_y else arr[:, idx_y]
-                    xc, yc, d, lv = contour_2d(vx, vy, xlo, xhi, ylo, yhi)
+                for tag, col, ls, lw, zo in series:
+                    xc, yc, d, lv = contour_grid(cache, f"corner_{tag}_{i}_{j}")
                     if tag == "joint" and lv[1] > lv[0]:
                         top_l = float(d.max()) * 1.05 + 1e-12
                         ax.contourf(xc, yc, d, levels=[lv[0], lv[1], top_l], colors=[BAND_J95, BAND_J68], alpha=0.85, zorder=1.5)
@@ -639,19 +620,24 @@ def draw_fig3_corner(
                         ax.contour(xc, yc, d, levels=[lv[1]], colors=[col], linewidths=[0.95], linestyles=[ls], zorder=zo)
                 ax.plot(tx, ty, marker="*", ms=4.5, mfc=COL_INK, mec="white", mew=0.35, ls="none", zorder=4.2)
                 ax.set(xlim=(xlo, xhi), ylim=(ylo, yhi), xticks=xticks, yticks=yticks)
-                format_nl_axes(ax, grid=False, minor_x=False, minor_y=False, lw=0.95, maj_len=2.8, min_len=1.6, tick_size=7.0)
+                format_nl_axes(ax, grid=False, minor_x=False, minor_y=False, lw=0.95, maj_len=2.8, min_len=1.6, tick_size=COMPACT_PT)
 
+            # The top tick in the last row would touch the zero in the row above.
+            if i == n_p - 1 and j == 0:
+                ax.set_yticks(yticks[:-1])
+            ax.xaxis.set_major_formatter("{x:g}")
+            ax.yaxis.set_major_formatter("{x:g}")
             if i < n_p - 1:
                 ax.set_xticklabels([])
             else:
-                ax.set_xlabel(lbl_x, fontsize=8.4, fontweight="bold", labelpad=2.5)
+                ax.set_xlabel(lbl_x, fontsize=MATH_PT, fontweight="bold", labelpad=2.0)
             if j > 0 or i == 0:
                 if i != j:
                     ax.set_yticklabels([])
             else:
-                ax.set_ylabel(lbl_y, fontsize=8.4, fontweight="bold", labelpad=2.5)
+                ax.set_ylabel(lbl_y, fontsize=MATH_PT, fontweight="bold", labelpad=2.0)
 
-    # Upper-right 2x2 TRUE posterior-predictive inset
+    # Upper-right 2x2 posterior-predictive inset
     muv = cache["muv_pp"]
     z32 = ref["z32"]
     mask_idx = np.flatnonzero(ref["mask_1024"])
@@ -674,13 +660,13 @@ def draw_fig3_corner(
 
     ins_gs = gridspec.GridSpec(
         2, 2, figure=fig,
-        left=0.585, right=0.980, top=0.892, bottom=0.542,
-        wspace=0.40, hspace=0.48,
+        left=0.605, right=0.973, top=0.864, bottom=0.554,
+        wspace=0.65, hspace=0.95,
     )
 
     for (r, c), z_val, key_lf in [((0, 0), 6, "lf6"), ((0, 1), 10, "lf10")]:
         ax = fig.add_subplot(ins_gs[r, c])
-        for tag, _, col, ls, lw, zo in series:
+        for tag, col, ls, lw, zo in series:
             mat = pp[tag][key_lf]
             q16, q50, q84 = np.nanpercentile(mat, [16, 50, 84], axis=0)
             if tag == "joint":
@@ -699,12 +685,12 @@ def draw_fig3_corner(
         ax.errorbar(mx, lp, yerr=[lo, up], fmt="o", ms=2.6, mfc="white", mec=COL_INK, mew=0.7,
                     ecolor=COL_INK, elinewidth=0.65, capsize=1.3, uplims=~lo_pos, zorder=6)
         ax.set(xlim=(-20.3, -13.2), ylim=(-5.2, -1.2) if z_val == 6 else (-5.2, -2.5),
-               xlabel=r"$M_{\rm UV}$", ylabel=r"$\log_{10}\phi$")
+               xticks=[-20, -17, -14], xlabel=r"$M_{\rm UV}$", ylabel=r"$\log_{10}\phi$")
         ax.set_title(rf"UV LF ($z={z_val}$)", fontsize=8.4, fontweight="bold", pad=3.0)
-        format_nl_axes(ax, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=7.0)
+        format_nl_axes(ax, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=COMPACT_PT)
 
     ax_x = fig.add_subplot(ins_gs[1, 0])
-    for tag, _, col, ls, lw, zo in series:
+    for tag, col, ls, lw, zo in series:
         mat = pp[tag]["xh"]
         q02, q16, q50, q84, q97 = np.percentile(mat, [2.5, 16, 50, 84, 97.5], axis=0)
         if tag == "joint":
@@ -715,10 +701,10 @@ def draw_fig3_corner(
     ax_x.errorbar([5.9], [0.06], yerr=[[0.0], [0.05]], fmt="v", ms=3.2, color=COL_INK, elinewidth=0.8, capsize=1.6, zorder=6)
     ax_x.set(xlim=(5.0, 15.0), ylim=(-0.03, 1.05), xlabel=r"Redshift $z$", ylabel=r"$\bar{x}_{\rm HI}$")
     ax_x.set_title("Neutral fraction", fontsize=8.4, fontweight="bold", pad=3.0)
-    format_nl_axes(ax_x, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=7.0)
+    format_nl_axes(ax_x, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=COMPACT_PT)
 
     ax_p = fig.add_subplot(ins_gs[1, 1])
-    for tag, _, col, ls, lw, zo in series:
+    for tag, col, ls, lw, zo in series:
         mat = np.maximum(pp[tag]["ps10"], 0.1)
         q02, q16, q50, q84, q97 = np.percentile(mat, [2.5, 16, 50, 84, 97.5], axis=0)
         if tag == "joint":
@@ -730,7 +716,7 @@ def draw_fig3_corner(
     ax_p.set(xscale="log", yscale="log", xlim=(0.095, 1.05), ylim=(0.3, 120.0),
              xlabel=r"$k\ [\mathrm{Mpc}^{-1}]$", ylabel=r"$\Delta^2_{21}\ [\mathrm{mK}^2]$")
     ax_p.set_title(r"21-cm PS ($z=10$)", fontsize=8.4, fontweight="bold", pad=3.0)
-    format_nl_axes(ax_p, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=7.0)
+    format_nl_axes(ax_p, grid=True, lw=1.05, maj_len=3.6, min_len=2.0, tick_size=COMPACT_PT)
 
     handles = [
         Line2D([0], [0], color=COL_ORANGE, ls="-.", lw=1.5, label=r"Non-21-cm ($D_0$)"),
@@ -739,13 +725,13 @@ def draw_fig3_corner(
         Line2D([0], [0], marker="*", color="none", mfc=COL_INK, mec="white", mew=0.35, ms=7.2, label="BT10 1 truth"),
     ]
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992),
-        ncol=4, fontsize=8.5, handlelength=2.2, columnspacing=1.5, frameon=False,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+        ncol=4, fontsize=MATH_PT, handlelength=2.0, columnspacing=1.3, frameon=False,
     )
     fig.text(
-        0.53, 0.946,
+        0.5, 0.927,
         r"BT10 1 ($k_p=10\,h\,\mathrm{Mpc}^{-1},\ m_s=2.5$): 10D marginals and posterior-predictive 68/95% bands",
-        ha="center", fontsize=8.2, color="0.25",
+        ha="center", fontsize=MATH_PT, color="0.25",
     )
     save_fig(fig, "fig_park_10d_corner")
 
@@ -753,15 +739,15 @@ def draw_fig3_corner(
 # =============================================================================
 # FIG. 4: 2x2 (k_p, m_s) Contours & Reconstructed P_lin(k)/P_PL(k) (with D_0)
 # =============================================================================
-def draw_fig4_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarray]) -> None:
+def draw_fig4_kpms_pk(cache: dict[str, np.ndarray], truths: dict[str, np.ndarray]) -> None:
     import matplotlib.gridspec as gridspec
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    apply_nonlinear_style(base_fontsize=8.6)
-    fig = plt.figure(figsize=(7.05, 5.15))
-    gs = gridspec.GridSpec(2, 2, left=0.09, right=0.985, top=0.875, bottom=0.09, wspace=0.18, hspace=0.40)
-    k_grid = np.geomspace(1.0, 30.0, 75)
+    apply_nonlinear_style()
+    fig = plt.figure(figsize=(DOUBLE_COL_MM * MM_TO_IN, 126 * MM_TO_IN))
+    gs = gridspec.GridSpec(2, 2, left=0.085, right=0.98, top=0.883, bottom=0.103, wspace=0.18, hspace=0.50)
+    k_grid = cache["power_k"]
     k_ny = 9.49
 
     panels = [
@@ -769,17 +755,14 @@ def draw_fig4_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
         (1, [("bt10_1", "BT10 2", COL_BT10_2), ("bt3_0", "BT3 1", COL_BT3)]),
     ]
 
-    d0 = chains["D0"]
-    sub_d0 = d0[:: max(1, len(d0) // 4000)]
-    rat_d0 = log10_pk_ratio(k_grid, sub_d0[:, 8], sub_d0[:, 9])
-    q16_d0, q50_d0, q84_d0 = np.percentile(rat_d0, [16, 50, 84], axis=0)
+    q16_d0, q50_d0, q84_d0 = cache["power_D0"]
 
     for col_i, pair in panels:
         ax_t = fig.add_subplot(gs[0, col_i])
         ax_b = fig.add_subplot(gs[1, col_i])
 
         # D0 baseline 68% contour in top panel
-        xc, yc, d, lv = contour_2d(np.log10(d0[:, 8]), d0[:, 9], 0.0, np.log10(30.0), 0.5, 4.0, bins=36, sigma=1.9)
+        xc, yc, d, lv = contour_grid(cache, "D0")
         ax_t.contour(xc, yc, d, levels=[lv[1]], colors=[COL_GRAY], linewidths=[1.05], linestyles=["--"], alpha=0.85, zorder=1.2)
         ax_t.axhline(NS, color="0.35", ls=":", lw=0.85, zorder=1.0)
 
@@ -791,31 +774,25 @@ def draw_fig4_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
 
         for short, lbl, col in pair:
             tr = truths[short]
-            o21 = chains[f"only21_{short}"]
-            jnt = chains[f"D1_{short}"]
 
             # Top: 2D (log10 k_p, m_s)
-            xc, yc, d, lv = contour_2d(np.log10(o21[:, 8]), o21[:, 9], 0.0, np.log10(30.0), 0.5, 4.0, bins=36, sigma=1.9)
+            xc, yc, d, lv = contour_grid(cache, f"only21_{short}")
             ax_t.contour(xc, yc, d, levels=[lv[1]], colors=[col], linewidths=[1.05], linestyles=["-."], alpha=0.9, zorder=2.2)
 
-            xc, yc, d, lv = contour_2d(np.log10(jnt[:, 8]), jnt[:, 9], 0.0, np.log10(30.0), 0.5, 4.0, bins=38, sigma=1.7)
+            xc, yc, d, lv = contour_grid(cache, f"D1_{short}")
             top_l = float(d.max()) * 1.05 + 1e-12
             ax_t.contourf(xc, yc, d, levels=[lv[1], top_l], colors=[col], alpha=0.17, zorder=2.5)
             ax_t.contour(xc, yc, d, levels=[lv[1]], colors=[col], linewidths=[1.55], zorder=3.0)
 
-            xc, yc, d, lv = contour_2d(np.log10(jnt[:, 8]), jnt[:, 9], 0.0, np.log10(30.0), 0.5, 4.0, w=jnt[:, 8], bins=36, sigma=1.9)
+            xc, yc, d, lv = contour_grid(cache, f"linear_D1_{short}")
             ax_t.contour(xc, yc, d, levels=[lv[1]], colors=[col], linewidths=[1.05], linestyles=[":"], alpha=0.95, zorder=3.3)
 
             if tr[9] > NS:
                 ax_t.plot(np.log10(tr[8]), tr[9], marker="*", ms=8.0, mfc=col, mec="white", mew=0.55, ls="none", zorder=5.0)
 
             # Bottom: reconstructed log10(P_lin/P_PL)
-            sub_j = jnt[:: max(1, len(jnt) // 4000)]
-            sub_21 = o21[:: max(1, len(o21) // 4000)]
-            rat_j = log10_pk_ratio(k_grid, sub_j[:, 8], sub_j[:, 9])
-            rat_21 = log10_pk_ratio(k_grid, sub_21[:, 8], sub_21[:, 9])
-            q16, q50, q84 = np.percentile(rat_j, [16, 50, 84], axis=0)
-            q50_21 = np.percentile(rat_21, 50, axis=0)
+            q16, q50, q84 = cache[f"power_D1_{short}"]
+            q50_21 = cache[f"power_only21_{short}"][1]
             ax_b.fill_between(k_grid, q16, q84, color=col, alpha=0.18, lw=0, zorder=2.0)
             ax_b.plot(k_grid, q50, color=col, ls="-", lw=1.65, label=rf"{lbl} Joint", zorder=3.2)
             ax_b.plot(k_grid, q50_21, color=col, ls="-.", lw=1.15, alpha=0.9, zorder=2.8)
@@ -834,7 +811,7 @@ def draw_fig4_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
         ax_b.axvspan(k_ny, 30.0, color="0.82", alpha=0.28, lw=0, zorder=0)
         ax_b.axvline(k_ny, color="0.25", ls="--", lw=0.95, zorder=1.0)
         ax_b.axhline(0.0, color="0.35", ls=":", lw=0.8, zorder=1.0)
-        ax_b.text(k_ny * 0.94, 1.38, r"$k_{\rm Ny}$", rotation=90, ha="right", va="top", fontsize=7.5, color="0.25")
+        ax_b.text(k_ny * 0.94, 1.38, r"$k_{\rm Ny}$", rotation=90, ha="right", va="top", fontsize=MATH_PT, color="0.25")
         ax_b.set(
             xscale="log", xlim=(1.0, 30.0), ylim=(-0.20, 1.48),
             xlabel=r"Wavenumber $k\ [h\,\mathrm{Mpc}^{-1}]$",
@@ -843,20 +820,20 @@ def draw_fig4_kpms_pk(chains: dict[str, np.ndarray], truths: dict[str, np.ndarra
         ax_b.set_xticks([1, 3, 10, 30])
         ax_b.set_xticklabels(["1", "3", "10", "30"])
         ax_b.set_title(r"(c) Reconstructed $P_{\rm lin}(k)$" if col_i == 0 else r"(d) Reconstructed $P_{\rm lin}(k)$",
-                       loc="left", fontsize=9.0, pad=5.0)
-        ax_b.legend(loc="upper left", fontsize=7.5, handlelength=1.8, labelspacing=0.25,
+                       loc="left", fontsize=MATH_PT, pad=5.0)
+        ax_b.legend(loc="upper left", fontsize=MATH_PT, handlelength=1.8, labelspacing=0.25,
                     frameon=True, facecolor="white", framealpha=0.82, edgecolor="none")
         format_nl_axes(ax_b, grid=True, minor_x=True, minor_y=True)
 
     handles = [
-        Line2D([0], [0], color=COL_GRAY, ls="--", lw=1.3, label=r"$D_0$: LF+$\tau_e$+$x_{\rm HI}$ (68%/med)"),
-        Line2D([0], [0], color=COL_INK, ls="-.", lw=1.25, label="21-cm only (68%/med)"),
-        Line2D([0], [0], color=COL_INK, ls="-", lw=1.6, label=r"Joint $D_1$ (68%/med, log-u.)"),
-        Line2D([0], [0], color=COL_INK, ls=":", lw=1.5, label=r"Unif. $k_p$ (a–b) / Input (c–d)"),
+        Line2D([0], [0], color=COL_GRAY, ls="--", lw=1.3, label=r"$D_0$ (LF + $\tau_e$ + $x_{\rm HI}$)"),
+        Line2D([0], [0], color=COL_INK, ls="-.", lw=1.25, label="21-cm only"),
+        Line2D([0], [0], color=COL_INK, ls="-", lw=1.6, label=r"Joint $D_1$"),
+        Line2D([0], [0], color=COL_INK, ls=":", lw=1.5, label=r"Uniform $k_p$ (a–b) / input (c–d)"),
     ]
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992),
-        ncol=4, fontsize=7.7, handlelength=2.1, columnspacing=1.0, frameon=False,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+        ncol=4, fontsize=MATH_PT, handlelength=1.9, handletextpad=0.5, columnspacing=0.95, frameon=False,
     )
     save_fig(fig, "fig_park_kpms_pk")
 
@@ -870,17 +847,17 @@ def draw_fig5_native_noise() -> None:
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
-    apply_nonlinear_style(base_fontsize=8.5)
+    apply_nonlinear_style()
     data = json.loads((QA / "noise_summary.json").read_text())
     labels = ("PL 1", "PL 2", "BT10 1", "BT10 2", "BT3 1", "BT3 2")
     priors = ("log", "linear")
-    prior_titles = (r"Log-uniform $k_p$ prior", r"Uniform $k_p$ prior")
+    prior_titles = (r"Log-uniform $k_p$", r"Uniform $k_p$")
 
-    fig = plt.figure(figsize=(7.05, 5.25))
+    fig = plt.figure(figsize=(144 * MM_TO_IN, 107 * MM_TO_IN))
     gs = gridspec.GridSpec(
         2, 2, figure=fig, width_ratios=[1.28, 1.0],
-        left=0.10, right=0.985, top=0.875, bottom=0.10,
-        wspace=0.14, hspace=0.30,
+        left=0.097, right=0.98, top=0.856, bottom=0.11,
+        wspace=0.14, hspace=0.25,
     )
 
     for row, (prior, ptitle) in enumerate(zip(priors, prior_titles)):
@@ -937,8 +914,8 @@ def draw_fig5_native_noise() -> None:
 
         p_l = ("a", "c")[row]
         p_r = ("b", "d")[row]
-        ax_l.set_title(f"({p_l}) Noiseless intervals — {ptitle}", loc="left", fontsize=8.6, pad=4.5)
-        ax_r.set_title(f"({p_r}) 32 noisy trials — {ptitle}", loc="left", fontsize=8.6, pad=4.5)
+        ax_l.set_title(f"({p_l}) Noiseless — {ptitle}", loc="left", fontsize=MATH_PT, pad=4.5)
+        ax_r.set_title(f"({p_r}) 32 trials — {ptitle}", loc="left", fontsize=MATH_PT, pad=4.5)
         format_nl_axes(ax_l, grid=True, minor_x=True, minor_y=False)
         format_nl_axes(ax_r, grid=True, minor_x=True, minor_y=False)
         ax_l.yaxis.grid(False)
@@ -952,16 +929,16 @@ def draw_fig5_native_noise() -> None:
             ax_r.tick_params(labelbottom=False)
 
     handles = [
-        Line2D([0], [0], color=COL_GRAY, lw=1.45, marker="s", mfc="white", mec=COL_GRAY, mew=1.0, ms=4.5, label="Emulator mock"),
-        Line2D([0], [0], color=COL_PL, lw=1.45, marker="o", mfc=COL_PL, mec=COL_PL, ms=4.5, label="Native light cone"),
+        Line2D([0], [0], color=COL_GRAY, lw=1.45, marker="s", mfc="white", mec=COL_GRAY, mew=1.0, ms=4.5, label="Emulator"),
+        Line2D([0], [0], color=COL_PL, lw=1.45, marker="o", mfc=COL_PL, mec=COL_PL, ms=4.5, label="Native"),
         Line2D([0], [0], color=COL_BT3, lw=0, marker="|", ms=9, mew=2.0, label="Input"),
         Patch(facecolor="0.84", edgecolor="0.55", lw=0.6, label=r"$D_0$ 95%"),
         Line2D([0], [0], color=COL_BT10, lw=1.2, marker="o", mfc="white", mec=COL_BT10, mew=1.1, ms=4.6, label="Covers input"),
         Line2D([0], [0], color=COL_BT3, lw=1.2, marker="^", mfc="white", mec=COL_BT3, mew=1.1, ms=4.8, label=r"$p_+ > 0.95$"),
     ]
     fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992),
-        ncol=6, fontsize=7.6, handlelength=1.4, handletextpad=0.45, columnspacing=1.0, frameon=False,
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+        ncol=6, fontsize=MATH_PT, handlelength=1.25, handletextpad=0.40, columnspacing=0.75, frameon=False,
     )
     save_fig(fig, "fig_park_native_noise")
 
@@ -974,7 +951,7 @@ def draw_fig6_thermal_match(ref: dict) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    apply_nonlinear_style(base_fontsize=8.5)
+    apply_nonlinear_style()
     with (
         np.load(INPUTS / "thermal_pairs.npz") as tp,
         np.load(INPUTS / "joint_pairs.npz") as jp,
@@ -991,8 +968,8 @@ def draw_fig6_thermal_match(ref: dict) -> None:
              b3i["ps"][0].mean(0), b3i["ps"][1].mean(0), b3j["ps"][2].mean(0), "118.97", "3.65", (2.5, 650.0)),
         ]
 
-    fig = plt.figure(figsize=(7.05, 5.55))
-    gs = gridspec.GridSpec(3, 3, left=0.085, right=0.985, top=0.905, bottom=0.088, wspace=0.35, hspace=0.22)
+    fig = plt.figure(figsize=(140 * MM_TO_IN, 116 * MM_TO_IN))
+    gs = gridspec.GridSpec(3, 3, left=0.098, right=0.97, top=0.87, bottom=0.115, wspace=0.50, hspace=0.21)
     zsel = (z >= 6.0) & (z <= 15.0)
     mask_idx = np.flatnonzero(ref["mask_1024"])
     iz11 = int(np.argmin(np.abs(ref["z32"] - 11.0)))
@@ -1010,8 +987,8 @@ def draw_fig6_thermal_match(ref: dict) -> None:
         ax0.plot(z[zsel], h_fix[zsel, 0], color=COL_BT3, ls="--", lw=1.55)
         ax0.plot(z[zsel], h_jnt[zsel, 0], color=COL_BT10, ls="-.", lw=1.65)
         ax0.set(xlim=(6, 15), ylim=(-0.03, 1.05),
-                ylabel=rf"{name}: $\bar{{x}}_{{\rm HI}}$",
-                xlabel=r"Redshift $z$" if is_bot else "")
+                ylabel=rf"{name}   $\bar{{x}}_{{\rm HI}}$",
+                xticks=[6, 9, 12, 15], xlabel=r"Redshift $z$" if is_bot else "")
         if r_i == 0:
             ax0.set_title("(a) Ionization history", loc="left", fontsize=8.8, pad=4.5)
         format_nl_axes(ax0, grid=True)
@@ -1027,12 +1004,12 @@ def draw_fig6_thermal_match(ref: dict) -> None:
         ax1.plot(z[zsel], h_fix[zsel, 2], color=COL_BT3, ls="--", lw=0.95, alpha=0.55)
         ax1.plot(z[zsel], h_jnt[zsel, 2], color=COL_BT10, ls="-.", lw=1.05, alpha=0.65)
         if r_i == 0:
-            ax1.text(0.95, 0.87, r"$T_k$ (bold), $T_s$ (light)", transform=ax1.transAxes,
-                     fontsize=6.9, color="0.2", ha="right",
+            ax1.text(0.96, 0.82, r"$T_k$ bold, $T_s$ light", transform=ax1.transAxes,
+                     fontsize=MATH_PT, color="0.2", ha="right",
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.0))
-            ax1.set_title("(b) Gas & spin temperatures", loc="left", fontsize=8.8, pad=4.5)
+            ax1.set_title("(b) Temperatures", loc="left", fontsize=8.8, pad=4.5)
         ax1.set(yscale="log", xlim=(6, 15), ylim=t_ylim,
-                ylabel=r"$T_k,\ T_s\ [\mathrm{K}]$", xlabel=r"Redshift $z$" if is_bot else "")
+                ylabel=r"$T_k,\ T_s\ [\mathrm{K}]$", xticks=[6, 9, 12, 15], xlabel=r"Redshift $z$" if is_bot else "")
         format_nl_axes(ax1, grid=True)
         if not is_bot:
             ax1.tick_params(labelbottom=False)
@@ -1050,49 +1027,75 @@ def draw_fig6_thermal_match(ref: dict) -> None:
                  marker="s", ms=3.1, mfc="white", mec=COL_BT10, mew=0.85, markevery=(2, 3), zorder=3.5)
         badge_col = COL_BT3 if name == "BT3 1" else COL_INK
         ax2.text(
-            0.04, 0.08, rf"$D_{{\rm fixed}}={d_fix}$ $\to$ $D_{{\rm joint}}={d_jnt}$",
-            transform=ax2.transAxes, fontsize=7.5, fontweight="bold", color=badge_col,
+            0.5, 0.095, rf"$D$  {d_fix} → {d_jnt}", ha="center",
+            transform=ax2.transAxes, fontsize=TICK_PT, color=badge_col,
             bbox=dict(boxstyle="square,pad=0.22", facecolor="white", edgecolor=badge_col, lw=0.75, alpha=0.94),
         )
         ax2.set(xscale="log", yscale="log", xlim=(0.095, 1.05), ylim=(1.5, 420.0),
-                ylabel=r"$\Delta^2_{21}(z=11)\ [\mathrm{mK}^2]$",
+                ylabel=r"$\Delta^2_{21}\ [\mathrm{mK}^2]$",
                 xlabel=r"$k\ [\mathrm{Mpc}^{-1}]$" if is_bot else "")
         if r_i == 0:
-            ax2.set_title(r"(c) 21-cm power ($z=11$)", loc="left", fontsize=8.8, pad=4.5)
+            ax2.set_title(r"(c) Power at $z=11$", loc="left", fontsize=8.8, pad=4.5)
         format_nl_axes(ax2, grid=True)
         if not is_bot:
             ax2.tick_params(labelbottom=False)
 
     handles = [
-        Line2D([0], [0], color=COL_PL, ls="-", lw=1.75, marker="o", ms=4.1, mfc="white", mec=COL_PL, mew=0.9, label="Native BT (2-phase mean)"),
-        Line2D([0], [0], color=COL_BT3, ls="--", lw=1.55, marker="^", ms=4.3, mfc="white", mec=COL_BT3, mew=0.9, label="Fixed-astro PL control"),
-        Line2D([0], [0], color=COL_BT10, ls="-.", lw=1.65, marker="s", ms=3.9, mfc="white", mec=COL_BT10, mew=0.9, label=r"Joint-refit PL control (matches $x_{\rm HI}, T_k, T_s$)"),
+        Line2D([0], [0], color=COL_PL, ls="-", lw=1.75, marker="o", ms=4.1, mfc="white", mec=COL_PL, mew=0.9, label="Native BT (two phases)"),
+        Line2D([0], [0], color=COL_BT3, ls="--", lw=1.55, marker="^", ms=4.3, mfc="white", mec=COL_BT3, mew=0.9, label="Fixed-astro PL"),
+        Line2D([0], [0], color=COL_BT10, ls="-.", lw=1.65, marker="s", ms=3.9, mfc="white", mec=COL_BT10, mew=0.9, label=r"Joint PL refit ($x_{\rm HI}, T_k, T_s$)"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.992), ncol=3,
-               fontsize=8.1, handlelength=2.2, columnspacing=1.3, frameon=False)
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3,
+               fontsize=MATH_PT, handlelength=2.0, columnspacing=1.1, frameon=False)
     save_fig(fig, "fig_thermal_match")
 
 
-def load_all_chains() -> tuple[dict[str, np.ndarray], dict[str, dict]]:
-    chain_files = {
-        "D0": CHAINS_DIR / "D0.npz",
-        "only21_pl_0": CHAINS_DIR / "only21_pl_0.npz",
-        "only21_bt10_0": CHAINS_DIR / "only21_bt10_0.npz",
-        "only21_bt10_1": CHAINS_DIR / "only21_bt10_1.npz",
-        "only21_bt3_0": CHAINS_DIR / "only21_bt3_0.npz",
-        "D1_pl_0": CHAINS_DIR / "D1_pl_0.npz",
-        "D1_bt10_0": CHAINS_DIR / "D1_bt10_0.npz",
-        "D1_bt10_1": CHAINS_DIR / "D1_bt10_1.npz",
-        "D1_bt3_0": CHAINS_DIR / "D1_bt3_0.npz",
-    }
+def load_all_chains(directory: Path) -> tuple[dict[str, np.ndarray], dict[str, dict]]:
+    sources = json.loads((INPUTS / "park_sources.json").read_text())
+    checked(directory, sources)
+    chain_files = {Path(name).stem: directory / name for name in sources}
     chains, metas = {}, {}
     for key, path in chain_files.items():
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing chain: {path}")
         arr, meta = load_flat_chain(path)
         chains[key] = arr
         metas[key] = meta
     return chains, metas
+
+
+def freeze_marginals(chains: dict, payload: dict) -> None:
+    """Store the original density grids and power percentiles, never the private draws."""
+    def store_contour(name, *args, **kwargs):
+        x, y, density, levels = contour_2d(*args, **kwargs)
+        payload[f"{name}_x"] = x
+        payload[f"{name}_y"] = y
+        payload[f"{name}_density"] = density
+        payload[f"{name}_levels"] = levels
+
+    for tag, key in CORNER_CHAINS.items():
+        arr = chains[key]
+        values = [np.log10(arr[:, k]) if log else arr[:, k] for k, _, _, _, log in CORNER_SPECS]
+        for i, vy in enumerate(values):
+            ylim = CORNER_SPECS[i][2]
+            payload[f"corner_{tag}_{i}"] = smooth_1d(vy, *ylim)
+            for j in range(i):
+                store_contour(f"corner_{tag}_{i}_{j}", values[j], vy, *CORNER_SPECS[j][2], *ylim)
+
+    k = payload["power_k"] = np.geomspace(1.0, 30.0, 75)
+    for key, arr in chains.items():
+        kp, ms = arr[:, 8], arr[:, 9]
+        args = (np.log10(kp), ms, 0.0, np.log10(30.0), 0.5, 4.0)
+        joint = key.startswith("D1_")
+        if joint:
+            store_contour(f"linear_{key}", *args, w=kp, bins=36, sigma=1.9)
+        store_contour(key, *args, bins=38 if joint else 36, sigma=1.7 if joint else 1.9)
+        # Preserve the published power projection stride and pointwise percentiles.
+        stride = max(1, len(arr) // 4000)
+        ratio = log10_pk_ratio(k, kp[::stride], ms[::stride])
+        payload[f"power_{key}"] = np.percentile(ratio, [16, 50, 84], axis=0)
+
+
+def contour_grid(cache, name):
+    return tuple(cache[f"{name}_{field}"] for field in ("x", "y", "density", "levels"))
 
 
 def run_compute(chains: dict[str, np.ndarray], metas: dict[str, dict], truths: dict[str, np.ndarray], ref: dict) -> None:
@@ -1108,7 +1111,6 @@ def run_compute(chains: dict[str, np.ndarray], metas: dict[str, dict], truths: d
             "log": summarize_chain(arr, "log"),
             "linear": summarize_chain(arr, "linear"),
         }
-    write_json(QA / "park_10d_summary.json", summary)
 
     z32 = ref["z32"]
     mask_idx = np.flatnonzero(ref["mask_1024"])
@@ -1132,7 +1134,7 @@ def run_compute(chains: dict[str, np.ndarray], metas: dict[str, dict], truths: d
 
     rng = np.random.default_rng(20261221)
     n_pp = 320
-    for tag, cname in [("D0", "D0"), ("only21", "only21_bt10_0"), ("joint", "D1_bt10_0")]:
+    for tag, cname in CORNER_CHAINS.items():
         arr = chains[cname]
         sub = arr[rng.integers(0, len(arr), size=n_pp)]
         payload[f"pp_{tag}_lf6"] = eval_uvlf_curves(uvlf, sub, 6.0, muv_pp)
@@ -1141,38 +1143,46 @@ def run_compute(chains: dict[str, np.ndarray], metas: dict[str, dict], truths: d
         ps, _ = surr.predict_ps_and_sig(sub)
         payload[f"pp_{tag}_ps10"] = ps[:, sel10]
 
-    np.savez_compressed(CACHE_PATH, **payload)
-    print(f"Wrote cache {CACHE_PATH}")
+    freeze_marginals(chains, payload)
+    dest = OUTPUT / "inputs" / PLOT_INPUT
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(dest, **payload)
+    write_json(OUTPUT / "qa/park_10d_summary.json", summary)
+    print(f"Wrote plot inputs to {dest}")
 
 
-def run_plot(chains: dict[str, np.ndarray], truths: dict[str, np.ndarray], ref: dict, obs34: dict) -> None:
-    with np.load(CACHE_PATH) as c:
-        cache = dict(c)
+@mpl.rc_context()
+def run_plot(source: Path = INPUTS / PLOT_INPUT) -> None:
+    with np.load(source) as c, np.load(INPUTS / "ref_bundle_v3.npz") as r:
+        cache, ref = dict(c), dict(r)
+    obs34 = json.loads((INPUTS / "obs_34.json").read_text())
+    truths = load_truths()
 
     draw_fig1_setup(cache, obs34, ref)
     draw_fig2_attribution()
-    draw_fig3_corner(chains, truths["bt10_0"], cache, ref, obs34)
-    draw_fig4_kpms_pk(chains, truths)
+    draw_fig3_corner(truths["bt10_0"], cache, ref, obs34)
+    draw_fig4_kpms_pk(cache, truths)
     draw_fig5_native_noise()
     draw_fig6_thermal_match(ref)
-    print("ALL_6_NONLINEAR_STYLE_FIGURES_DONE")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=("all", "compute", "plot"), default="all")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mode", choices=("all", "compute", "plot"), default="plot")
+    ap.add_argument("--chains", type=Path, default=CHAINS, help="Archived inputs for compute/all")
     args = ap.parse_args()
 
-    with np.load(INPUTS / "ref_bundle_v3.npz") as r:
-        ref = dict(r)
-    obs34 = json.loads((INPUTS / "obs_34.json").read_text())
-    truths = load_truths()
-    chains, metas = load_all_chains()
-
+    source = INPUTS / PLOT_INPUT
     if args.mode in ("all", "compute"):
-        run_compute(chains, metas, truths, ref)
+        chains, metas = load_all_chains(args.chains)
+        with np.load(INPUTS / "ref_bundle_v3.npz") as r:
+            run_compute(chains, metas, load_truths(), dict(r))
+        source = OUTPUT / "inputs" / PLOT_INPUT
     if args.mode in ("all", "plot"):
-        run_plot(chains, truths, ref, obs34)
+        from qa_audit_merged import audit
+
+        run_plot(source)
+        audit(OUTPUT, generate=True)
 
 
 if __name__ == "__main__":
