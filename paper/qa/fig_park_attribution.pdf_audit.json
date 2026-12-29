@@ -1,0 +1,34 @@
+{
+  "sha256": "18f611869b30a9f731825391e9f00d36752b9ac9d3e00db09b74bdea5307aed2",
+  "minimum_required_pt": 7.0,
+  "minimum_found_pt": 7.28,
+  "spans": 68,
+  "width_mm": 80.0,
+  "bbox": {
+    "text_count": 36,
+    "tick_label_count": 21,
+    "overlap_count": 0,
+    "clipping_count": 0,
+    "overlaps": [],
+    "clippings": [],
+    "verdict": "PASS"
+  },
+  "alignment": {
+    "verdict": "PASS",
+    "axes_pt": [
+      [
+        36.28346456692913,
+        36.56692913385827,
+        171.43937007874015,
+        195.5111811023622
+      ],
+      [
+        176.88188976377953,
+        44.13570303712036,
+        184.36535433070867,
+        195.5111811023622
+      ]
+    ],
+    "errors": []
+  }
+}

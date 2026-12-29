@@ -1,20 +1,53 @@
 # Reproducing the 21-cm analysis
 
-The starting snapshot was `8a34e9d`. The frozen historical reductions are identified by `20261212-v4-plinv`. The [independent follow-up](P0_PROTOCOL.md) has separate inputs, diagnostics and a generated Table X. All commands below start in the repository root and use Python 3.12. The two standard jobs run on CPU without cluster credentials, a simulator checkout or the original training files.
+Use Python 3.12 and run the commands from the repository root. The standard jobs run on CPU without cluster credentials, a simulator checkout, original training files or private chains.
 
 ## Standard jobs
 
 ```sh
 python -m pip install -r paper/requirements.txt
-python paper/scripts/rebuild.py
+python -m pytest -q paper/tests
 python paper/scripts/forecast.py --benchmark bt10
-```
-
-The first job stages all outputs before replacing any files. The second prints the ten reference coordinates, the LF, optical-depth and dark-pixel terms, the power quadratic and log normalization and their sum. At the supplied BT10 truth the CPU total is about −817.7465. Other choices are `pl`, `bt3` and `observed`. Use `--theta` followed by ten numbers in [Table I](manuscript_prd.pdf) order. The observed option uses the PL coordinates by default and omits synthetic power.
-
-```sh
 python paper/scripts/rebuild.py --inputs paper/inputs --out /tmp/prd
 python paper/scripts/qa_audit_merged.py --out /tmp/prd
+```
+
+The tests verify the published figures and the checked-in manuscript. Rebuild checks the [input and source hashes](artifacts.json), draws into a temporary directory, checks the layout and PDF text, then publishes the validated files under `--out`. The audit reopens these products independently. `PRD_INPUTS` and `PRD_OUTPUT` provide defaults for the two directory options. Fixed source reports in `paper/qa` come from the checkout.
+
+### Manuscript figures
+
+| Figure | Plotted quantities | Numerical source |
+|---|---|---|
+| 1 | UV luminosity functions, neutral fractions, optical depths and synthetic power at redshift 10 | `obs_34.json`, `pilot.npz`, `ref_bundle_v3.npz`, `park_plots.npz` |
+| 2 | Four profile contours on the 16 × 12 grid | [Unified scan](qa/unified_profile_scan.json) |
+| 3 | Marginal densities, contours and predictive bands for BT10 1 | `park_plots.npz`, the observations and mock inputs from Fig. 1 |
+| 4 | Break and slope contours, reconstructed power medians and central 68% bands | `park_plots.npz` and injected parameters in `pilot.npz` |
+| 5 | Noiseless intervals and 32 noise trials for each history and prior | [Noise summary](qa/noise_summary.json) |
+| 6 | Two-phase means and fixed versus joint PL controls | `thermal_pairs.npz`, `joint_pairs.npz`, `bt3_init_pairs.npz`, `bt3_joint_pairs.npz`, `ref_bundle_v3.npz` and `v4_inference.npz` |
+
+The [figure manifest](figures/figure_manifest.json) records filenames, captions, labels, PDF hashes and audit hashes for both TeX macros and explicit floats. The [report](qa/QA_REPORT.md) covers the six figures in source order. The separate pilot power projection and historical noise comparison are still built. The older numbered PDFs are historical products.
+
+The renderer uses fixed canvases of 168, 80, 168, 168, 144 and 140 mm. It checks visible labels and legends for overlap and clipping, and grid panels for shared edges. PyMuPDF measures actual text including math scripts against the 7 pt floor. For the final paper, rebuild in place, compile with pdfLaTeX and compare the embedded figure streams with the individual PDFs. This also measures text after TeX scaling.
+
+```sh
+python paper/scripts/rebuild.py
+(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex)
+python paper/scripts/qa_audit_merged.py --manuscript paper/manuscript_prd.pdf
+```
+
+For separate 300 dpi previews and layout details, use `PRD_OUTPUT=/tmp/preview python paper/scripts/draw_park_unified_figures.py --mode plot`. The archival reduction is optional. With access to the nine chains listed in [park_sources.json](inputs/park_sources.json), regenerate it outside the checkout.
+
+```sh
+PRD_OUTPUT=/tmp/park python paper/scripts/draw_park_unified_figures.py --mode all --chains "$PARK_CHAINS"
+```
+
+This verifies the raw SHA-256 hashes before computing `inputs/park_plots.npz`, `qa/park_10d_summary.json` and the figures under `/tmp/park`. Use `--mode compute` to omit rendering. The compact archive contains numerical curves, predictive values, smoothed density grids, contour levels and power percentiles. Figure 3 uses 320 predictive draws per stage with seed 20261221 and pointwise 68% and 95% joint bands. Figure 4 preserves the original power projection stride of `max(1, n_draws // 4000)`. See the [chain summaries](qa/park_10d_summary.json) for sample counts and the two priors. Use the frozen arrays for routine builds. Recomputing neural predictions or rendering on another platform can produce small floating-point or PDF byte differences.
+
+### Forecast and historical diagnostics
+
+The historical reductions from snapshot `8a34e9d` are identified by `20261212-v4-plinv`. The [independent follow-up](P0_PROTOCOL.md) has separate inputs and diagnostics. The forecast command prints the ten reference coordinates, the LF, optical-depth and dark-pixel terms, the power quadratic and log normalization and their sum. At the supplied BT10 truth the CPU total is about −817.7465. Other choices are `pl`, `bt3` and `observed`. Use `--theta` followed by ten numbers in [Table I](manuscript_prd.pdf) order. The observed option uses the PL coordinates by default and omits synthetic power.
+
+```sh
 python paper/scripts/forecast.py --inputs paper/inputs --benchmark observed
 python paper/scripts/replay.py
 python paper/scripts/p0_controls.py
@@ -33,15 +66,11 @@ python paper/scripts/halo_box25_audit.py
 python paper/scripts/halo_box25_table.py
 python paper/scripts/noise_release.py
 python paper/scripts/noise_table.py
-python -m pytest -q paper/tests
-(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex)
 ```
-
-`PRD_INPUTS` and `PRD_OUTPUT` also set the numerical input directory and output root. Fixed source reports in `paper/qa`, atlas LF data and validation records are resolved from this checkout. The [artifact manifest](artifacts.json) identifies the released scripts, inputs, original training checkpoints and production sources by SHA-256. Rebuild checks the compact inputs and source tree before drawing. The [figure manifest](figures/figure_manifest.json) stores TeX order, captions, PDF and audit hashes. The audit reads PDF text with PyMuPDF and checks the Matplotlib overlap and shared-edge reports. Use the same package versions for byte comparison. PDF rendering, floating-point results and stochastic trajectories may differ across platforms.
 
 ## Power-law limit
 
-The default evaluator uses a local projection to enforce pivot invariance at `m_s = n_s = 0.968`. Use `--legacy-v4` (or `Likelihood(pl_width=0)`) for the original likelihood. Replay, the two archived SMC pilots and matched-history reproduction explicitly use that setting. The trained tensors, old chains, data selection and original figures are unchanged.
+The default evaluator uses a local projection to enforce pivot invariance at `m_s = n_s = 0.968`. Use `--legacy-v4` (or `Likelihood(pl_width=0)`) for the original likelihood. Replay, the two archived SMC pilots and matched-history reproduction explicitly use that setting. The trained tensors, historical chains and data selection are unchanged.
 
 For each power member, the neutral-fraction history and the tabulated log luminosity function, subtract the difference between the field at the requested pivot and at 10, both evaluated at the PL slope with identical galaxy coordinates. Multiply this subtraction by `(1-u)^2(1+2u)`, where `u = min(1, |m_s−n_s|/0.0875)`. Apply physical bounds after projection. The width is one LF slope cell. The original PL mocks use pivot 10. This construction removes the intercept at PL, retains the first-order slope response and has zero taper derivative at both ends. At the exact limit evaluate only the canonical row. The width and anchor are modelling choices. The projection alone gives no calibration of the nearby emulator bias.
 
